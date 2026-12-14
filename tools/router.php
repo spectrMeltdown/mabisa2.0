@@ -23,6 +23,11 @@ if ($uri === '' || $uri === '/') {
 
 $path = realpath($ROOT . $uri);
 
+// A directory is served with its index.php, the way Apache does it.
+if ($path !== false && is_dir($path)) {
+    $path = realpath($path . '/index.php');
+}
+
 if ($path === false || str_starts_with($path, $ROOT . DIRECTORY_SEPARATOR) === false || !is_file($path)) {
     http_response_code(404);
     header('Content-Type: text/plain');
