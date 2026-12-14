@@ -75,7 +75,6 @@ CREATE TABLE `maintenance_area_indicators` (
   `area_description` varchar(200) NOT NULL,
   `indicator_code` varchar(6) NOT NULL,
   `indicator_description` text NOT NULL,
-  `relevance_def` text NOT NULL,
   `min_requirement` tinyint(1) NOT NULL DEFAULT 0,
   `trail` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -84,6 +83,7 @@ CREATE TABLE `maintenance_area_mininumreqs` (
   `keyctr` bigint(20) NOT NULL,
   `indicator_keyctr` bigint(20) NOT NULL,
   `reqs_code` varchar(10) NOT NULL,
+  `relevance_definition` text NOT NULL,
   `description` text NOT NULL,
   `sub_mininumreqs` tinyint(1) NOT NULL DEFAULT 0,
   `trail` text NOT NULL
@@ -149,7 +149,8 @@ CREATE TABLE `notifications` (
   `title` varchar(255) NOT NULL,
   `message` text NOT NULL,
   `is_read` tinyint(1) DEFAULT 0,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `file_link` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `permissions` (
