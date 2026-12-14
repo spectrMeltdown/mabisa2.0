@@ -3,3 +3,65 @@
 This is a remake of MABISA (Mabilisang Aksyon Barangay Information System of Aloran). A full-stack web app designed to help the secretaries of the municipal of Aloran to easily submit their SGLGB documents to the DILG of Aloran.
 
 Note that the databases synced here are safe for public use as they contain mock/fake or publicly available data (real database is secure on server).
+
+## Requirements
+
+- PHP 8.2 (pinned in `.mise.toml`; the code needs PHP 8.0+)
+- MariaDB 10.11 (provided by the Docker Compose file)
+- Node 22 (only needed for the asset tooling in `tools/`)
+
+## Local setup
+
+```sh
+# 1. Install the pinned toolchain (optional, if you use mise)
+mise install
+
+# 2. Create your local environment file
+cp .env.example .env
+
+# 3. Start the database (schema and seed are applied on first boot)
+docker compose up -d
+
+# 4. Create the first super admin account
+#    The password is generated locally and printed once.
+php tools/create_admin.php
+
+# 5. Serve the app
+php -S 0.0.0.0:8000 tools/router.php
+```
+
+The app is then available at <http://localhost:8000/mabisa2.0/>.
+
+`tools/router.php` serves the app under the `/mabisa2.0` prefix so the absolute
+paths used by the redirects and the asset links resolve the same way they do on
+the Apache deployment.
+
+### Database configuration
+
+`core/db/db.php` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASS`
+from the environment (`.env`). Missing values are a hard error: the app never
+falls back to a default credential.
+
+To reset the database from scratch:
+
+```sh
+docker compose down -v && docker compose up -d
+```
+
+## Project layout
+
+| Path         | Contents                                                       |
+| ------------ | -------------------------------------------------------------- |
+| `app/Admin`  | Admin pages and the `api/` endpoints they call                 |
+| `app/api`    | JSON endpoints used by the browser                              |
+| `core/`      | Shared code: `core/db` (PDO setup), `core/common` (helpers)     |
+| `assets/`    | CSS, JS, images and vendored libraries                         |
+| `database/`  | Canonical schema (`schema.sql`) and reference data (`seed.sql`)  |
+| `docs/`      | Requirements, backlog and reference notes                       |
+| `tools/`     | Dev tooling: dev server router, admin bootstrap script, assets  |
+
+## Documentation
+
+- `docs/req.md` - requirements for the role and user flows
+- `docs/backlog.md` - work items, grouped by priority
+- `docs/todo.md` - feature level notes and known gaps
