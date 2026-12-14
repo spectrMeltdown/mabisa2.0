@@ -107,6 +107,7 @@ INSERT INTO `roles` (`id`, `name`, `allow_bar`, `bar_perms`, `gen_perms`, `last_
 (25, 'aud', 1, 63, 64, '2025-03-03 12:58:40'),
 (26, 'sec2', 1, 98, 99, '2025-03-04 05:22:00');
 
-INSERT INTO `user_roles` (`user_id`, `permissions_id`, `user_roles_barangay_id`, `last_modified`) VALUES
-(1, 1, NULL, '2025-01-29 09:41:16');
+-- The permissions of a user are not seeded: they belong to an account that
+-- does not exist yet. `php tools/create_admin.php` creates the super admin
+-- together with its permission row.
 
