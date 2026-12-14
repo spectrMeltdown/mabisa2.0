@@ -31,22 +31,22 @@ $('#cancel-btn').on('click', async () => {
   if (confirm) {
     history.back();
   } else {
-    // console.log('cancelled');
+    //
   }
 });
 
 // handle role changes
 $('#roleSelect').on('change', async e => {
-  // console.log('event fired');
+  //
   $('#roleSelect').prop('disabled', true); // Disable select
   if (loading) return;
   toggleLoading();
-  // console.log('not loading');
+  //
 
   // id of the role
   /** @type {string} */
   let selectedOption = e.target.value;
-  // console.log('Current selected option is: ' + selectedOption);
+  //
 
   // reset divs
   $('#genPermList').empty();
@@ -68,7 +68,6 @@ $('#roleSelect').on('change', async e => {
     await new Promise((res, rej) => {
       // 5-second timeout if ajax never completes
       setTimeout(() => {
-        console.log('Request timed out');
         rej('Timeout');
       }, 5000);
 
@@ -80,7 +79,6 @@ $('#roleSelect').on('change', async e => {
           id: currentUserID,
         },
         success: permissions => {
-          console.log('Permissions are : ' + permissions);
           let testPermissions = JSON.parse(permissions);
 
           // if super admin, just display "all permissions are granted"
@@ -88,10 +86,8 @@ $('#roleSelect').on('change', async e => {
             !testPermissions.available ||
             testPermissions.available.length == 0
           ) {
-            console.log('blank global permissions!');
             $('#genPermNoPerm').css('display', 'block');
           } else if (permissions == '"Super Admin"') {
-            console.log('Super admin');
             if (!$('#superAdminLabel').length) {
               $('#genPermList').append(`
             <li class="m-1" id="superAdminLabel">
@@ -142,13 +138,12 @@ $('#roleSelect').on('change', async e => {
           res();
         },
         error: res => {
-          console.error('Error: ' + JSON.stringify(res));
           rej();
         },
       }).then(() => {
         // after all the js is done, then check the boxes with ids defined in itemsCheckViaJS
         for (const item of itemsCheckViaJS) {
-          // console.log(item + ' checked!');
+          //
           $('#' + item).prop('checked', true);
         }
         itemsCheckViaJS = [];
@@ -159,7 +154,6 @@ $('#roleSelect').on('change', async e => {
     await new Promise((resolve, rej) => {
       // 5-second timeout if ajax never completes
       setTimeout(() => {
-        console.log('Request timed out');
         rej('Timeout');
       }, 5000);
       $.ajax({
@@ -170,7 +164,6 @@ $('#roleSelect').on('change', async e => {
           id: currentUserID,
         },
         success: res => {
-          console.log('bar permissions are : ' + res);
           if (!res) {
             rej();
             return;
@@ -189,7 +182,7 @@ $('#roleSelect').on('change', async e => {
                 data: 'barangay',
                 title: 'Barangay',
                 render: function(data /*, type, row */) {
-                  // console.log('Type is: ' + type);
+                  //
                   if (Array.isArray(data)) {
                     return data
                       .map(ind => {
@@ -199,8 +192,8 @@ $('#roleSelect').on('change', async e => {
                   } else if (typeof data == 'object') {
                     return data.name;
                   }
-                  // console.log('Not array in render');
-                  // console.log(typeof data);
+                  //
+                  //
                   return data; // Default display if not an array
                 },
               },
@@ -208,9 +201,9 @@ $('#roleSelect').on('change', async e => {
                 data: 'indicators',
                 title: 'Indicators',
                 render: function(data, type, row) {
-                  // console.log(data);
+                  //
                   if (Array.isArray(data)) {
-                    // console.log('ARRAY!');
+                    //
                     return data
                       .map(ind => {
                         const uniqueID = `${row['barangay']['id']}--${row['indicators']['id']}--${ind}`;
@@ -222,7 +215,7 @@ $('#roleSelect').on('change', async e => {
                       })
                       .join('<br>');
                   } else if (typeof data === 'object') {
-                    // console.log('OBJECT!');
+                    //
                     const uniqueID = `${row['barangay']['id']}--${row['indicators']['id']}`;
                     return generateCollapsibleText(
                       data.code,
@@ -237,9 +230,8 @@ $('#roleSelect').on('change', async e => {
                 data: 'available_perms',
                 title: 'Permissions',
                 render: function(data, type, row) {
-                  console.log('render function ran');
                   if (Array.isArray(data)) {
-                    // console.log('data was array!');
+                    //
                     let uniqueID = `${row['barangay']['id']}--${row['indicators']['id']}`;
                     let selectAllBtn = '';
                     // if (registeredIDs.some(id => id != uniqueID)) {
@@ -253,23 +245,23 @@ $('#roleSelect').on('change', async e => {
                           let uniqueIDVal = uniqueID + `--${val}`;
                           let userTaken = false;
                           let anotherTaken = false;
-                          // console.log('the perms:');
-                          // console.log(row['taken_perms']);
-                          // console.log(row['current_perms']);
+                          //
+                          //
+                          //
                           if (
                             Array.isArray(row['taken_perms']) &&
                             row['taken_perms'].some((
                               /** @type {string} */ perm,
                             ) => {
-                              // console.log('current perm to check: ');
-                              // console.log(val);
-                              // console.log('current perm taken perm: ');
-                              // console.log(perm);
+                              //
+                              //
+                              //
+                              //
                               return perm.includes(val);
                             })
                           ) {
                             anotherTaken = true;
-                            // console.log('another taken: ' + anotherTaken);
+                            //
                           } else if (
                             Array.isArray(row['current_perms']) &&
                             row['current_perms'].some((
@@ -277,7 +269,7 @@ $('#roleSelect').on('change', async e => {
                             ) => perm.includes(val))
                           ) {
                             userTaken = true;
-                            // console.log('user taken: ' + userTaken);
+                            //
                           }
                           if (anotherTaken || userTaken) {
                             itemsCheckViaJS.push(uniqueIDVal);
@@ -303,8 +295,8 @@ $('#roleSelect').on('change', async e => {
                         .join('<br>')
                     );
                   }
-                  // console.log('unknown data');
-                  // console.log(typeof data);
+                  //
+                  //
                   return data; // Default display if not an array
                 },
               },
@@ -340,23 +332,17 @@ $('#roleSelect').on('change', async e => {
           resolve();
         },
         error: res => {
-          console.error('Error: ' + JSON.stringify(res));
           rej();
         },
       }).then(() => {
         // save the check state
         $(document).on('change', 'input[type="checkbox"].perm-checkbox', e => {
-          console.log('checkbox event fired');
           let checkboxID = $(e.target).attr('id');
-          console.log('id is: ' + checkboxID);
           let checked = $(e.target).prop('checked');
-          console.log('checked is: ' + checked);
           if (checkboxID) {
             if (checked == true) {
-              console.log('adding checkboxID: ' + checkboxID);
               barPermsForm.set(checkboxID, true);
             } else {
-              console.log('removing checkboxID: ' + checkboxID);
               barPermsForm.delete(checkboxID);
             }
           }
@@ -364,8 +350,6 @@ $('#roleSelect').on('change', async e => {
 
         // for select all checkboxes
         $(document).on('change', '[id^="selectAllBarBtn-"]', e => {
-          console.log('select all checkbox event fired');
-          console.log(e.target);
           let uniqueID = $(e.target)
             .attr('id')
             .replace('selectAllBarBtn-', '');
@@ -387,14 +371,13 @@ $('#roleSelect').on('change', async e => {
 
         // after all the js is done, then check the boxes with ids defined in itemsCheckViaJS
         for (const item of itemsCheckViaJS) {
-          // console.log(item + ' checked!');
+          //
           $('#' + item).prop('checked', true);
         }
         itemsCheckViaJS = [];
       });
     });
   } catch (error) {
-    console.log('Error from outer try catch on ajax: ' + error);
   }
   toggleLoading();
   $('#roleSelect').prop('disabled', false); // Disable select
@@ -402,7 +385,7 @@ $('#roleSelect').on('change', async e => {
 
 // show/hide in password field
 document.getElementById('passEye').addEventListener('click', function() {
-  // console.log('eye toggled');
+  //
   const passwordInput = document.getElementById('pass');
   const icon = this.children[0];
 
@@ -420,10 +403,10 @@ document.getElementById('passEye').addEventListener('click', function() {
 
 // show/hide password in confirm pass field
 document.getElementById('confirmPassEye').addEventListener('click', function() {
-  // console.log('eye toggled (confirm pass)');
+  //
   const passwordInput = document.getElementById('confirmPass');
   const icon = this.children[0];
-  // console.log(icon.classList);
+  //
   // Toggle the input type
   if (passwordInput.type === 'password') {
     passwordInput.type = 'text';
@@ -457,7 +440,7 @@ $('#save-user-btn').on('click', async () => {
   });
   let ok = true;
 
-  // console.log($("#username").val());
+  //
   // get input values
   /** @type {string} */
   const username = $('#username')
@@ -486,7 +469,7 @@ $('#save-user-btn').on('click', async () => {
   /** @type {int} */
   const role = $('#roleSelect').val();
   // const roleName = $('#roleSelect option:selected').text();
-  // console.log(roleName);
+  //
   // toggleLoading();
   // return;
 
@@ -584,7 +567,6 @@ $('#save-user-btn').on('click', async () => {
     addError($('#mobileNum'), 'Mobile number cannot be empty.');
     ok = false;
   }
-  console.log(mobileNum.substring(3));
   if (
     users.some(
       user =>
@@ -607,13 +589,6 @@ $('#save-user-btn').on('click', async () => {
 
   // GEN PERMISSIONS
   const genPermsForm = new FormData($('#user-gen-permissions-form').get(0));
-  console.log('gen perms form entry is: ' + genPermsForm.entries().next().done);
-  console.log(
-    'gen no perm displayed is: ' + $('#genPermNoPerm').css('display') == 'none',
-  );
-  console.log(
-    'super admin label displayed is: ' + $('#superAdminLabel').length != 0,
-  );
   if (
     genPermsForm.entries().next().done && // if not permissions are selected
     $('#genPermNoPerm').css('display') == 'none' && // if there are general permissions available
@@ -636,7 +611,6 @@ $('#save-user-btn').on('click', async () => {
   }
 
   if (!ok) {
-    console.log('form not ok!');
     toggleLoading();
     return;
   }
@@ -650,20 +624,17 @@ $('#save-user-btn').on('click', async () => {
 
   // loop details
   for (const [key, value] of detailsForm.entries()) {
-    console.log('Details forms: ' + key + ' = ' + value);
     submitObj['details'][key] = value;
   }
 
   // super admin = true if super admin
   if ($('#superAdminLabel').length) {
-    console.log('super admin!!!!!!!!');
     submitObj['details']['is_super_admin'] = true;
   }
 
   // loop gen permissions (if needed)
   if ($('#genPermNoPerm').css('display') == 'none') {
     for (const [key, value] of genPermsForm.entries()) {
-      console.log('genPermsForm forms: ' + key + ' + ' + value);
       submitObj['genPerms'][key] = value;
     }
   }
@@ -671,14 +642,12 @@ $('#save-user-btn').on('click', async () => {
   if ($('#barPermContainer').css('display') != 'none') {
     for (const [key, value] of barPermsForm.entries()) {
       if (!key.includes('selectAll')) {
-        console.log('barPermsForm forms: ' + key + ' + ' + value);
         submitObj['barPerms'][key] = value;
       }
     }
   }
 
   if (!editMode) {
-    console.log('not edit mode');
     $.ajax({
       type: 'POST',
       url: '../api/create_user.php',
@@ -692,11 +661,9 @@ $('#save-user-btn').on('click', async () => {
             addToast('Success!', 'User created successfully.'),
           );
         } else {
-          console.log('error!: ' + result);
         }
       },
       error: err => {
-        console.error('error!: ' + err.responseText);
       },
     });
   } else {
@@ -715,11 +682,9 @@ $('#save-user-btn').on('click', async () => {
             addToast('Success!', 'User successfully edited.'),
           );
         } else {
-          console.log('error!: ' + result);
         }
       },
       error: err => {
-        console.error('error!: ' + err.responseText);
       },
     });
   }
@@ -735,7 +700,6 @@ if (editMode) {
       id: currentUserID,
     },
     success: data => {
-      console.log(data);
       const userData = JSON.parse(data);
 
       // fill the inputs
@@ -750,7 +714,6 @@ if (editMode) {
         .trigger('change');
     },
     error: err => {
-      console.error(err.responseText);
     },
   });
 
@@ -761,7 +724,6 @@ if (editMode) {
       id: currentUserID,
     },
     success: data => {
-      console.log(data);
       const userData = JSON.parse(data);
 
       // fill the inputs
@@ -776,7 +738,6 @@ if (editMode) {
         .trigger('change');
     },
     error: err => {
-      console.error(err.responseText);
     },
   });
 }
@@ -876,16 +837,16 @@ function createBarSelectAllBtn(uniqueID) {
   // $(`#selectAllBarBtn-${uniqueID}`)
   //   .off()
   //   .on('change', e => {
-  //     console.log($(e.target).prop('checked'));
+  //
   //     if ($(e.target).prop('checked')) {
-  //       // console.log('uncheck');
+  //       //
   //       $(`.${uniqueID}-container input[type="checkbox"]`).prop(
   //         'checked',
   //         true,
   //       );
   //     } else {
-  //       // console.log('check');
-  //       // console.log($(`.${uniqueID}-container input[type="checkbox"]`));
+  //       //
+  //       //
   //       $(`.${uniqueID}-container input[type="checkbox"]`).prop(
   //         'checked',
   //         false,

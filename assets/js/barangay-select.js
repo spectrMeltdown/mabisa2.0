@@ -30,13 +30,13 @@ $('#barangaySelectorDialog').on('show.bs.modal', () => {
   // })
   //   .then((res) => {
   //     if (!res.ok) {
-  //       console.error(res.text);
+  //
   //       throw "Error loading.";
   //     }
   //     return res.json();
   //   })
   //   .catch((e) => {
-  //     console.error(e);
+  //
   //     throw e;
   //   })
   //   .then((data) => {
@@ -45,7 +45,7 @@ $('#barangaySelectorDialog').on('show.bs.modal', () => {
   //       return;
   //     }
   //     loading.style.display = "none";
-  //     console.log("Data is: " + JSON.stringify(data));
+  //
   //     if (data.length === 0) {
   //       none.style.display = "inline-block";
   //     } else {

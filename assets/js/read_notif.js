@@ -14,10 +14,8 @@ $('#readNotifModal').on('show.bs.modal', async e => {
       id: id,
     },
     success: data => {
-      console.log(data);
     },
     error: err => {
-      console.error(err.responseText);
     },
   });
   if (title) $('#notifModalLabel').text(title);
@@ -35,12 +33,10 @@ $('#readNotifModal').on('show.bs.modal', async e => {
 $('#dismissBtn')
   .off('click')
   .on('click', () => {
-    console.log('confirm clicked');
   });
 
 $('#readNotifModal')
   .off('hidden.bs.modal')
   .on('hidden.bs.modal', () => {
-    console.log('cancelled');
     location.reload();
   });

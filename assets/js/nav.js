@@ -16,7 +16,6 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   /** @type {bool} */
   let isInFolder = $('#isInFolder').length != 0;
 
-  console.log('is in folder: ' + isInFolder);
 
   const shouldLogout = await showConfirmationDialog(
     'Are you sure you want to logout?',
@@ -28,7 +27,6 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
       $.ajax({
         url: (isInFolder ? '../../' : '../') + 'api/logout.php',
         success: res => {
-          console.log(res);
           if (isInFolder) {
             location.href = '../login.php';
           } else {
@@ -37,12 +35,10 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
           loading = false;
         },
         error: err => {
-          console.error(err.responseText);
           loading = false;
         },
       });
     } catch (error) {
-      console.log(error);
     }
   }
   loading = false;

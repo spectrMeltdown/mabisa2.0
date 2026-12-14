@@ -29,7 +29,6 @@ $('.delete-user-btn').on('click', async e => {
   if (shouldDelete) {
     // use currenttarget instead of target, ot use closest()
     const userID = $(e.currentTarget).data('id');
-    console.log('ID to remove:' + userID);
     $.ajax({
       type: 'POST',
       url: '../api/delete_user.php',
@@ -44,11 +43,9 @@ $('.delete-user-btn').on('click', async e => {
             addToast('Success!', 'User created successfully.'),
           );
         } else {
-          console.log('error!: ' + result);
         }
       },
       error: err => {
-        console.error(err.responseText);
       },
     });
   }

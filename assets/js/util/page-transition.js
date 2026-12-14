@@ -7,7 +7,7 @@
 //   e.preventDefault();
 
 //   if (!document.startViewTransition) {
-//     console.log("View page transition not supported.");
+//
 //     location.href = link.href;
 //     return;
 //   }

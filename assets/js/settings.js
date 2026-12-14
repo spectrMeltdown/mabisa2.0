@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const user = await fetch('../api/get_user.php?id=self')
     .then(res => res.json())
     .catch(e => {
-      console.log('Error!' + e);
       throw e;
     });
 
@@ -66,7 +65,6 @@ document.addEventListener('DOMContentLoaded', async () => {
               addToast('Success!', 'User created successfully.'),
             );
           } else {
-            console.log('error!: ' + result);
           }
         },
       });
@@ -190,8 +188,6 @@ Object.freeze(setting);
 
 function checkSetting(valToCheck) {
   for (let val in setting) {
-    console.log('Val is ' + val);
-    console.log('Val to check is ' + valToCheck);
     if (val == valToCheck) {
       return true;
     }
@@ -242,10 +238,8 @@ async function changePassDialog() {
 
         // get data
         const formData = new FormData($('#settingFormData').get(0));
-        console.log('FormData was: ' + JSON.stringify(formData));
 
         // send to php
-        console.log(formData);
         $.ajax({
           url: '../api/change_pass.php',
           type: 'POST',
@@ -258,7 +252,6 @@ async function changePassDialog() {
               .find('.invalid-feedback')
               .first()
               .text('');
-            console.log(data);
             if (!data) {
               alert('Password updated successfully!');
               dialog.hide();
@@ -266,7 +259,6 @@ async function changePassDialog() {
             }
           },
           error: err => {
-            console.log(err.responseText);
             if (err.responseText.trim() != '') {
               $('#alert')
                 .text(err.responseText.replaceAll('"', ''))
@@ -341,7 +333,6 @@ async function changeProfileSettingDialog(setting, title, subtitle, oldValue) {
   }
 
   // setting the value last, because mobileNum added a prepend of +63
-  console.log('old value was: ' + oldValue);
   $('#newValueInput').val(oldValue);
 
   const dialog = new bootstrap.Modal($('#changeProfileSettingDialog').get(0));
@@ -352,7 +343,6 @@ async function changeProfileSettingDialog(setting, title, subtitle, oldValue) {
       .off('click')
       .on('click', () => {
         const formData = new FormData($('#settingFormData').get(0));
-        console.log('FormData was: ' + JSON.stringify(formData));
         resolve(formData);
         dialog.hide();
       });
@@ -366,9 +356,7 @@ async function changeProfileSettingDialog(setting, title, subtitle, oldValue) {
 // function to apply changes to database
 function updateAccData(/** @type {FormData} */ formData) {
   formData.append('id', 'self');
-  console.log('updateAccData');
   for (const [key, value] of formData.entries()) {
-    console.log(key + ': ' + value);
   }
   try {
     $.ajax({
@@ -378,15 +366,12 @@ function updateAccData(/** @type {FormData} */ formData) {
       processData: false, // Prevent jQuery from processing the FormData
       contentType: false,
       success: data => {
-        console.log(data);
         // $('#crud-user').modal('hide');
         location.reload();
       },
       error: err => {
-        console.error(err.responseText);
       },
     });
   } catch (error) {
-    console.log(error);
   }
 }

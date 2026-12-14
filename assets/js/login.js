@@ -1,7 +1,7 @@
 'use strict';
 
 $('#loginBtn').on('click', e => {
-  // console.log("login btn pressed");
+  //
   if (loading) return;
   loading = true;
 
@@ -36,7 +36,6 @@ $('#loginBtn').on('click', e => {
       rememberMe: rememberMe,
     },
     success: user => {
-      console.log('user is: ' + JSON.stringify(user));
 
       // show error on #alert if invalid
       if (user === undefined ? true : user.error) {
@@ -50,7 +49,6 @@ $('#loginBtn').on('click', e => {
       location.href = 'dashboard.php';
     },
     error: err => {
-      console.error(err.responseText);
     }
   });
   loading = false;
@@ -58,7 +56,6 @@ $('#loginBtn').on('click', e => {
 
 // show/hide in password field
 document.getElementById('passEye').addEventListener('click', function() {
-  console.log('eye toggled');
   const passwordInput = document.getElementById('password');
   const icon = this.children[0];
 

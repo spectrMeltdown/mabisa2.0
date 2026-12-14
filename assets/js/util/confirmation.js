@@ -22,7 +22,6 @@ async function showConfirmationDialog(
     $('#confirmBtn')
       .off('click')
       .on('click', () => {
-        console.log('confirm clicked');
         resolve(true);
         confirmationModal.hide();
       });
@@ -30,7 +29,6 @@ async function showConfirmationDialog(
     $('#confirmModal')
       .off('hidden.bs.modal')
       .on('hidden.bs.modal', () => {
-        console.log('cancelled');
         resolve(false);
       });
   });

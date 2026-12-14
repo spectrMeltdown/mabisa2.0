@@ -23,7 +23,7 @@ if (id) {
   editMode = true;
   // Immediately Invoked Function Expression (IIFE)
   (async () => {
-    // console.log('id founhd');
+    //
     // get existing data of the role
     $.ajax({
       type: 'POST',
@@ -34,7 +34,6 @@ if (id) {
       success: res => {
         /** @type {object} */
         res = JSON.parse(res);
-        console.log('Res is: ' + JSON.stringify(res));
 
         // fill in role name
         $('#roleName').attr('value', res.role.name);
@@ -77,7 +76,6 @@ if (id) {
         // fill in permissions checkboxes
         if (barAllowed == 1 && res.barPerms) {
           for (const key in res.barPerms) {
-            console.log('Key is' + res.barPerms[key] + '\n');
             if (res.barPerms[key] === 1) {
               $('#bar-' + key).prop('checked', true); // use prop instead of attr for attributes without a value
             }
@@ -85,7 +83,6 @@ if (id) {
         }
         if (res.genPerms) {
           for (const key in res.genPerms) {
-            console.log('Key is' + res.genPerms[key] + '\n');
             if (res.genPerms[key] === 1) {
               $('#' + key).prop('checked', true); // use prop instead of attr for attributes without a value
             }
@@ -93,7 +90,6 @@ if (id) {
         }
       },
       error: res => {
-        console.error(res);
       },
     });
   })();
@@ -144,7 +140,6 @@ $('#cancel-btn').on('click', async () => {
   if (confirm) {
     location.href = 'roles.php';
   } else {
-    console.log('cancelled');
   }
 });
 
@@ -153,7 +148,6 @@ $('#save-role-btn').on('click', async () => {
   if (loading) return;
   toggleLoading();
 
-  console.log('Edit mode: ' + editMode);
 
   // get all role names for comparison
   /** @type {array} */
@@ -168,7 +162,6 @@ $('#save-role-btn').on('click', async () => {
       throw new Error('Network problem!');
     }
     const text = await res.text();
-    console.log(text);
     return JSON.parse(text);
   });
 
@@ -190,7 +183,6 @@ $('#save-role-btn').on('click', async () => {
   if (editMode) {
     // find index of the role
     let index = roles.findIndex(role => role.name == roleName); // use findIndex instead of indexOf because we are looking at the objects instead of arrays
-    console.log(index);
     // if name exists
     if (index !== -1) {
       roles.splice(index, 1); // Removes the first match only
@@ -206,7 +198,7 @@ $('#save-role-btn').on('click', async () => {
     addError($('#roleName'), 'Please choose a shorter name.');
     ok = false;
   }
-  // console.log(JSON.stringify(roles));
+  //
   if (roles.some(value => value.name == roleName)) {
     addError($('#roleName'), 'A role with that name already exists.');
     ok = false;
@@ -217,14 +209,12 @@ $('#save-role-btn').on('click', async () => {
 
   // loop the entries. If there was an entry, then bar perms is not empty
   for (const perm of genPermsForm.entries()) {
-    console.log(perm);
     emptyGenPerms = false;
     break;
   }
   //  display error if not gen perms selected, and no barangay permissions selected as well
   // its okay to have no gen permissions when bar permissions are enabled
   if (emptyGenPerms && !allowBarangay) {
-    console.log('gen perms error is ' + JSON.stringify(genPermsForm));
     $('#gen-permissions-alert').text('Please select at least one permission.');
     ok = false;
   }
@@ -234,7 +224,6 @@ $('#save-role-btn').on('click', async () => {
 
   // loop the entries. If there was an entry, then bar perms is not empty
   for (const perm of barPermsForm.entries()) {
-    console.log(perm);
     emptyBarPerms = false;
     break;
   }
@@ -244,9 +233,7 @@ $('#save-role-btn').on('click', async () => {
     // check if not bar permissions are selected
     emptyBarPerms
   ) {
-    console.log('bar perms error is ');
     for (const e of barPermsForm.entries()) {
-      console.log(e);
     }
     $('#bar-permissions-alert').text('Please select at least one permission.');
     ok = false;
@@ -254,22 +241,19 @@ $('#save-role-btn').on('click', async () => {
 
   // cancel if not okay
   if (!ok) {
-    console.log('form not ok!');
     toggleLoading();
     return;
   }
 
   // construct filtered formdata for submitting
-  // console.log('final form data');
+  //
   let barPermsArr = [];
   let genPermsArr = [];
   // convert the FormData to array
   for (const key of genPermsForm.keys()) {
-    console.log('gen ' + key);
     genPermsArr.push(key);
   }
   for (const key of barPermsForm.keys()) {
-    console.log('bar ' + key);
     barPermsArr.push(key);
   }
 
@@ -281,14 +265,11 @@ $('#save-role-btn').on('click', async () => {
   finalData.set('allow_bar', allowBarangay ?? false);
   // id from search params
   if (editMode) {
-    console.log(barPermID);
-    console.log(genPermID);
     finalData.append('id', id);
     finalData.append('barPermID', barPermID);
     finalData.append('genPermID', genPermID);
   }
   for (const [key, value] of finalData.entries()) {
-    console.log(key + ' + ' + value);
   }
   $.ajax({
     type: 'POST',
@@ -306,11 +287,9 @@ $('#save-role-btn').on('click', async () => {
         //   addToast('Success!', 'User created successfully.'),
         // );
       } else {
-        console.log('error!: ' + result);
       }
     },
     error: e => {
-      console.error(e.responseText);
     },
   });
   toggleLoading();

@@ -38,11 +38,9 @@ $('.delete-role-btn').on('click', async e => {
       barPerms: barPerms,
     },
     success: result => {
-      console.log('Success: ' + result);
       location.reload();
     },
     error: e => {
-      console.error(e.responseText);
     },
   });
 });

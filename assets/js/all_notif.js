@@ -39,14 +39,13 @@ function loadNotifications() {
       page: page,
     },
     success: data => {
-      console.log(data);
       if (!data || data.trim() === '') {
         // No more notifications
         notificationList.off('scroll');
       } else {
         data = JSON.parse(data);
         for (const entry of data) {
-          // console.log(entry);
+          //
           notificationList.append(addNotifEntry(entry));
         }
         page++;
@@ -54,15 +53,12 @@ function loadNotifications() {
       notifLoading.hide();
     },
     error: err => {
-      console.error('Error fetching notifications');
-      console.error(err.responseText);
       notifLoading.hide();
     },
   });
 }
 
 function addNotifEntry(data) {
-  console.log(data);
   /*
   data.id
 data.user_id

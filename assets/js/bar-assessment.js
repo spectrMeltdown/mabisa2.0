@@ -2,7 +2,7 @@
 //   const userID = $(e.target).data('id');
 //   const username = $(e.target).data('username');
 
-//   console.log(`ID: ${userID}, Username: ${username}`);
+//
 // });
 
 $(document).ready(function() {
@@ -17,14 +17,6 @@ $(document).ready(function() {
     let expand = button.data('expand');
     let modal = $(this);
 
-    console.log('Modal is being shown');
-    console.log('File ID:', fileId);
-    console.log('Name:', name);
-    console.log('Status:', status);
-    console.log('brgy id:', bid);
-    console.log('indicator :', iid);
-    console.log('expand :', expand);
-    console.log('ready :', ready);
 
     modal.find('#commentModalLabel').text('File Preview & Comments');
 
@@ -81,7 +73,6 @@ $(document).ready(function() {
         $('#commentsContainer').html(response);
       },
       error: function() {
-        console.error('Failed to fetch comments.');
       },
     });
   }
@@ -113,10 +104,7 @@ const indicator = location.hash.substring(1);
 const params = new URLSearchParams(location.search);
 const governance = params.get('expand');
 
-console.log('Indicator: ' + indicator);
-console.log('Governance: ' + governance);
 if (indicator && governance) {
-  console.log('Yes');
 
   // expand the govenance
   $(governance).collapse('show');
