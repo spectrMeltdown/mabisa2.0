@@ -1,4 +1,7 @@
-<?php global $pathPrepend; ?>
+<?php
+require_once __DIR__ . '/../../../core/common/paths.php';
+global $pathPrepend;
+?>
 <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -20,22 +23,22 @@ header("Pragma: no-cache");
 
 <!-- Favicon -->
 
-<link rel="apple-touch-icon" sizes="57x57" href="/mabisa2.0/assets/img/favicon/apple-icon-57x57.png">
-<link rel="apple-touch-icon" sizes="60x60" href="/mabisa2.0/assets/img/favicon/apple-icon-60x60.png">
-<link rel="apple-touch-icon" sizes="72x72" href="/mabisa2.0/assets/img/favicon/apple-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="76x76" href="/mabisa2.0/assets/img/favicon/apple-icon-76x76.png">
-<link rel="apple-touch-icon" sizes="114x114" href="/mabisa2.0/assets/img/favicon/apple-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="120x120" href="/mabisa2.0/assets/img/favicon/apple-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="144x144" href="/mabisa2.0/assets/img/favicon/apple-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="/mabisa2.0/assets/img/favicon/apple-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/mabisa2.0/assets/img/favicon/apple-icon-180x180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/mabisa2.0/assets/img/favicon/android-icon-192x192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/mabisa2.0/assets/img/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/mabisa2.0/assets/img/favicon/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/mabisa2.0/assets/img/favicon/favicon-16x16.png">
-<link rel="manifest" href="/mabisa2.0/assets/img/favicon/manifest.json">
+<link rel="apple-touch-icon" sizes="57x57" href="<?= baseUrl('assets/img/favicon/apple-icon-57x57.png') ?>">
+<link rel="apple-touch-icon" sizes="60x60" href="<?= baseUrl('assets/img/favicon/apple-icon-60x60.png') ?>">
+<link rel="apple-touch-icon" sizes="72x72" href="<?= baseUrl('assets/img/favicon/apple-icon-72x72.png') ?>">
+<link rel="apple-touch-icon" sizes="76x76" href="<?= baseUrl('assets/img/favicon/apple-icon-76x76.png') ?>">
+<link rel="apple-touch-icon" sizes="114x114" href="<?= baseUrl('assets/img/favicon/apple-icon-114x114.png') ?>">
+<link rel="apple-touch-icon" sizes="120x120" href="<?= baseUrl('assets/img/favicon/apple-icon-120x120.png') ?>">
+<link rel="apple-touch-icon" sizes="144x144" href="<?= baseUrl('assets/img/favicon/apple-icon-144x144.png') ?>">
+<link rel="apple-touch-icon" sizes="152x152" href="<?= baseUrl('assets/img/favicon/apple-icon-152x152.png') ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= baseUrl('assets/img/favicon/apple-icon-180x180.png') ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= baseUrl('assets/img/favicon/android-icon-192x192.png') ?>">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= baseUrl('assets/img/favicon/favicon-32x32.png') ?>">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= baseUrl('assets/img/favicon/favicon-96x96.png') ?>">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= baseUrl('assets/img/favicon/favicon-16x16.png') ?>">
+<link rel="manifest" href="<?= baseUrl('assets/img/favicon/manifest.json') ?>">
 <meta name="msapplication-TileColor" content="#ffffff">
-<meta name="msapplication-TileImage" content="/mabisa2.0/assets/img/favicon/ms-icon-144x144.png">
+<meta name="msapplication-TileImage" content="<?= baseUrl('assets/img/favicon/ms-icon-144x144.png') ?>">
 <meta name="theme-color" content="#ffffff">
 
 <!-- Font -->
@@ -75,7 +78,7 @@ header("Pragma: no-cache");
 
 <script src="<?= $pathPrepend ?>assets/js/app.js" defer></script>
 
-<?= isset($customTitle) ? '' : '<title>mabisa2.0</title>' ?>
+<?= isset($customTitle) ? ')' : '<title>mabisa2.0</title>' ?>
 
 <style>
   .unselectable {

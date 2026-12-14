@@ -5,6 +5,7 @@ declare(strict_types=1);
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once 'has_permissions.php';
+require_once __DIR__ . '/../../core/common/paths.php';
 
 function sendNotif(\PDO $pdo, string $creatorID, string $title, string $message): ?string
 {
@@ -118,7 +119,7 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
       writeLog($expand);
       if (!empty($bid) &&  !empty($iid) && !empty($expand)) {
         $sql = 'INSERT INTO notifications (user_id, title, message, file_link) VALUES (:user_id, :title, :message, :file_link)';
-        $params[':file_link'] = 'http://localhost/mabisa2.0/app/Admin/bar_assessment/show_bar_response.php?' . http_build_query([
+        $params[':file_link'] = absoluteUrl('/app/Admin/bar_assessment/show_bar_response.php') . '?' . http_build_query([
           'barangay_id' => $bid,
           'file-id' => $file_id,
           'expand' => '#' . $expand

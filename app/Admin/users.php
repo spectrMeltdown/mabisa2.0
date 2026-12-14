@@ -3,7 +3,7 @@ error_reporting(E_ALL ^ E_NOTICE);
 date_default_timezone_set('Asia/Manila');
 require_once 'common/auth.php';
 if (!userHasPerms('users_read', 'gen')) {
-  header('Location:/mabisa2.0/app/Admin/no_permissions.php');
+  redirectTo('/app/Admin/no_permissions.php');
   exit;
 }
 ?>
@@ -17,6 +17,7 @@ if (!userHasPerms('users_read', 'gen')) {
   $disableLogging = true; // comment to enable logging
   require_once '../api/logging.php';
   require_once '../../core/db/db.php';
+require_once __DIR__ . '/../../core/common/paths.php';
   ?>
   <script src="../../assets/js/users.js" defer></script>
   <script src="../../assets/js/util/confirmation.js" defer></script>

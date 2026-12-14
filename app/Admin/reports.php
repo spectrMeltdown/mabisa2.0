@@ -4,10 +4,11 @@ date_default_timezone_set('Asia/Manila');
 
 require_once 'common/auth.php';
 require_once '../../core/db/db.php';
+require_once __DIR__ . '/../../core/common/paths.php';
 require_once '../Admin/bar_assessment/responses.php';
 
 if (!userHasPerms('reports_read', 'gen')) {
-  header('Location:/mabisa2.0/app/Admin/no_permissions.php');
+  redirectTo('/app/Admin/no_permissions.php');
   exit;
 }
 

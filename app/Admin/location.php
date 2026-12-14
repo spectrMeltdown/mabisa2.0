@@ -3,8 +3,9 @@ error_reporting(E_ALL ^ E_NOTICE);
 date_default_timezone_set('Asia/Manila');
 
 require_once 'common/auth.php';
+require_once __DIR__ . '/../../core/common/paths.php';
 if (!userHasPerms('map_read', 'gen')) {
-  header('Location:/mabisa2.0/app/Admin/no_permissions.php');
+  redirectTo('/app/Admin/no_permissions.php');
   exit;
 }
 ?>

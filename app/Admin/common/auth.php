@@ -1,12 +1,13 @@
 <?php
 require_once __DIR__ . '/../../../core/db/db.php';
 require_once __DIR__ . '/../../../core/common/session.php';
+require_once __DIR__ . '/../../../core/common/paths.php';
 require_once __DIR__ . '/../../../core/common/permissions.php';
 
 // redirect if logged out, except on login page
 $currentUserId = currentUserId($pdo);
 if ($currentUserId === null && !isset($isLoginPage)) {
-  header('location:/mabisa2.0/app/Admin/logged_out.php');
+  redirectTo('/app/Admin/logged_out.php');
   exit;
 }
 
@@ -21,7 +22,7 @@ unset($customUserID);
 global $userData;
 if (isset($userData['error'])) {
   destroyCurrentSession($pdo);
-  header('Location:/mabisa2.0/app/Admin/account_error.php');
+  redirectTo('/app/Admin/account_error.php');
   exit;
 }
 

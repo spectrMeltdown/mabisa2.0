@@ -1,8 +1,8 @@
 <?php
 require_once 'common/auth.php';
+require_once __DIR__ . '/../../core/common/paths.php';
 if (!userHasPerms('assessment', 'any')) {
-    header('Location:/mabisa2.0/app/Admin/no_permissions.php');
-    exit;
+    redirectTo('/app/Admin/no_permissions.php');
 }
 
 require_once '../../core/db/db.php';

@@ -3,7 +3,7 @@ error_reporting(E_ALL ^ E_NOTICE);
 date_default_timezone_set('Asia/Manila');
 require_once 'common/auth.php';
 if (!(userHasPerms('users_create', 'gen') || userHasPerms('users_update', 'gen'))) {
-  header('Location:/mabisa2.0/app/Admin/no_permissions.php');
+  redirectTo('/app/Admin/no_permissions.php');
   exit;
 }
 ?>
@@ -161,6 +161,7 @@ if (!(userHasPerms('users_create', 'gen') || userHasPerms('users_update', 'gen')
                 <!-- Roles selector -->
                 <?php
                 require_once '../../core/db/db.php';
+require_once __DIR__ . '/../../core/common/paths.php';
                 require_once '../api/get_role_name.php';
                 global $pdo;
                 $query = $pdo->query('select * from roles');
