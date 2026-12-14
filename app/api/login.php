@@ -8,6 +8,7 @@ header('Content-Type: application/json; charset=utf-8');
 // ini_set('log_errors', 1);    // Enable error logging
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/http.php';
 require_once '../api/audit_log.php';
 
 try {
@@ -51,7 +52,9 @@ try {
   setcookie('id', (string)$row['id'], [
     'expires' => ($rememberMe ? time() + (86400 * 14) : 0), // 2 weeks if user chose remember me
     'path' => '/',
-    'secure' => true, // Ensure it's HTTPS
+    // Only mark the cookie secure when the request really is HTTPS, otherwise
+    // the browser drops it and the login silently fails on plain HTTP.
+    'secure' => isHttpsRequest(),
     'httponly' => true, // Prevent JavaScript access
     'samesite' => 'Strict', // Prevent CSRF
   ]);
