@@ -54,11 +54,34 @@ docker compose down -v && docker compose up -d
 | ------------ | -------------------------------------------------------------- |
 | `app/Admin`  | Admin pages and the `api/` endpoints they call                 |
 | `app/api`    | JSON endpoints used by the browser                              |
-| `core/`      | Shared code: `core/db` (PDO setup), `core/common` (helpers)     |
+| `core/`      | Shared code: `core/db` (PDO setup), `core/common` (sessions, permissions, paths, mailer) |
 | `assets/`    | CSS, JS, images and vendored libraries                         |
-| `database/`  | Canonical schema (`schema.sql`) and reference data (`seed.sql`)  |
+| `database/`  | Canonical schema (`schema.sql`), reference data (`seed*.sql`) and `migrations/` |
 | `docs/`      | Requirements, backlog and reference notes                       |
 | `tools/`     | Dev tooling: dev server router, admin bootstrap script, assets  |
+
+## Configuration
+
+All settings come from the environment (`.env`):
+
+| Variable         | Required | Purpose                                                  |
+| ---------------- | -------- | -------------------------------------------------------- |
+| `APP_ENV`        | no       | `development` (default) or `production`. In production the error display is off and `writeLog()` is a no-op. |
+| `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASS` | yes | The database connection. A missing value stops the app. |
+| `BREVO_API_KEY`  | for the account recovery | The Brevo (Sendinblue) API key for the recovery emails. |
+| `MAIL_FROM_EMAIL` `MAIL_FROM_NAME` | no | The sender of the recovery emails. Without them the default sender of the Brevo account is used. |
+| `APP_BASE_PATH`  | no | The path the app is served under. It is detected automatically; set it when the app runs behind a proxy. |
+
+## Authentication
+
+The browser holds a random session token (`mabisa_session`); the database only
+stores its hash. The token is sent as `HttpOnly` + `SameSite=Strict` cookie and
+is marked `secure` when the request arrives over HTTPS. Every endpoint in
+`app/api/` requires a valid session and the matching permission - the buttons
+in the pages are only the visible part of that check.
+
+See `docs/backlog.md` (BL-014) for the discussion about moving to JWT or
+OAuth2/OIDC.
 
 ## Documentation
 
