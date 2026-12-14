@@ -59,7 +59,7 @@ try {
   // writeLog($roleGenPerms);
   $response['available'] = array_keys($roleGenPerms);
   if ($userID != null) {
-    $sql = 'SELECT * FROM permissions p JOIN user_roles ur ON ur.permissions_id = p.id WHERE ur.user_id = :id LIMIT 1';
+    $sql = 'SELECT * FROM permissions p JOIN user_global_permissions ur ON ur.permissions_id = p.id WHERE ur.user_id = :id LIMIT 1';
     $stmt = $pdo->prepare($sql);
     $stmt->execute([':id' => $userID]);
     $permissions = $stmt->fetch(PDO::FETCH_ASSOC);

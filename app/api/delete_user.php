@@ -45,7 +45,7 @@ try {
   $pdo->beginTransaction();
 
   // Deleting the user removes their permission assignments as well
-  // (ON DELETE CASCADE on user_roles and user_roles_barangay).
+  // (ON DELETE CASCADE on user_global_permissions and user_barangay_permissions).
   $stmt = $pdo->prepare('DELETE FROM users WHERE id = :id');
   $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
   $stmt->execute();
@@ -61,8 +61,8 @@ try {
   // rows that a role still points to are kept (the FK is ON DELETE SET NULL,
   // so they stay valid for the role).
   $sql = 'DELETE p FROM permissions p
-          LEFT JOIN user_roles ur ON ur.permissions_id = p.id
-          LEFT JOIN user_roles_barangay urb ON urb.permission_id = p.id
+          LEFT JOIN user_global_permissions ur ON ur.permissions_id = p.id
+          LEFT JOIN user_barangay_permissions urb ON urb.permission_id = p.id
           LEFT JOIN roles r ON r.gen_perms = p.id OR r.bar_perms = p.id
           WHERE ur.user_id IS NULL
             AND urb.user_id IS NULL

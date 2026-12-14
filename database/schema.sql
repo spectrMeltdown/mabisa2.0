@@ -226,14 +226,13 @@ CREATE TABLE `users` (
   `last_modified` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE `user_roles` (
+CREATE TABLE `user_global_permissions` (
   `user_id` int(11) NOT NULL,
   `permissions_id` int(11) NOT NULL,
-  `user_roles_barangay_id` int(11) DEFAULT NULL,
   `last_modified` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE `user_roles_barangay` (
+CREATE TABLE `user_barangay_permissions` (
   `user_id` int(11) NOT NULL,
   `barangay_id` varchar(10) DEFAULT NULL,
   `indicator_id` bigint(20) DEFAULT NULL,
@@ -440,17 +439,16 @@ ALTER TABLE `users`
   ADD KEY `role_id` (`role_id`);
 
 --
--- Indexes for table `user_roles`
+-- Indexes for table `user_global_permissions`
 --
-ALTER TABLE `user_roles`
+ALTER TABLE `user_global_permissions`
   ADD PRIMARY KEY (`user_id`),
-  ADD KEY `permissions_id` (`permissions_id`),
-  ADD KEY `user_roles_barangay_id` (`user_roles_barangay_id`);
+  ADD KEY `permissions_id` (`permissions_id`);
 
 --
--- Indexes for table `user_roles_barangay`
+-- Indexes for table `user_barangay_permissions`
 --
-ALTER TABLE `user_roles_barangay`
+ALTER TABLE `user_barangay_permissions`
   ADD UNIQUE KEY `user_id` (`user_id`,`barangay_id`,`indicator_id`,`permission_id`),
   ADD KEY `barangay_id` (`barangay_id`),
   ADD KEY `indicator_id` (`indicator_id`),
@@ -581,21 +579,20 @@ ALTER TABLE `users`
   ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE SET NULL;
 
 --
--- Constraints for table `user_roles`
+-- Constraints for table `user_global_permissions`
 --
-ALTER TABLE `user_roles`
-  ADD CONSTRAINT `user_roles_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `user_roles_ibfk_2` FOREIGN KEY (`permissions_id`) REFERENCES `permissions` (`id`),
-  ADD CONSTRAINT `user_roles_ibfk_3` FOREIGN KEY (`user_roles_barangay_id`) REFERENCES `user_roles_barangay` (`user_id`);
+ALTER TABLE `user_global_permissions`
+  ADD CONSTRAINT `user_global_permissions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `user_global_permissions_ibfk_2` FOREIGN KEY (`permissions_id`) REFERENCES `permissions` (`id`);
 
 --
--- Constraints for table `user_roles_barangay`
+-- Constraints for table `user_barangay_permissions`
 --
-ALTER TABLE `user_roles_barangay`
-  ADD CONSTRAINT `user_roles_barangay_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `user_roles_barangay_ibfk_2` FOREIGN KEY (`barangay_id`) REFERENCES `refbarangay` (`brgyid`) ON DELETE SET NULL,
-  ADD CONSTRAINT `user_roles_barangay_ibfk_3` FOREIGN KEY (`indicator_id`) REFERENCES `maintenance_area_indicators` (`keyctr`) ON DELETE SET NULL,
-  ADD CONSTRAINT `user_roles_barangay_ibfk_4` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE SET NULL;
+ALTER TABLE `user_barangay_permissions`
+  ADD CONSTRAINT `user_barangay_permissions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `user_barangay_permissions_ibfk_2` FOREIGN KEY (`barangay_id`) REFERENCES `refbarangay` (`brgyid`) ON DELETE SET NULL,
+  ADD CONSTRAINT `user_barangay_permissions_ibfk_3` FOREIGN KEY (`indicator_id`) REFERENCES `maintenance_area_indicators` (`keyctr`) ON DELETE SET NULL,
+  ADD CONSTRAINT `user_barangay_permissions_ibfk_4` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `user_sessions`

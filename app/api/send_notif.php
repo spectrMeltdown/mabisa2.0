@@ -47,7 +47,7 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
   writeLog($iid);
   try {
     $sql = 'SELECT urb.user_id as uid, p.*
-  FROM user_roles_barangay urb
+  FROM user_barangay_permissions urb
   JOIN permissions p ON urb.permission_id = p.id
   WHERE ';
     $params = [':creator_id' => (int)$creatorID];
@@ -78,7 +78,7 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
       writeLog('bid only');
       $sql = '
       SELECT urb.user_id as uid, p.*
-      FROM user_roles_barangay urb
+      FROM user_barangay_permissions urb
       JOIN permissions p ON urb.permission_id = p.id
     ';
       $sql .= ' 

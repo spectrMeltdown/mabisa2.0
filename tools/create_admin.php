@@ -134,8 +134,8 @@ try {
   // Link the account to the role's general (global) permissions row.
   if ($role['gen_perms'] !== null) {
     $stmt = $pdo->prepare(
-      'INSERT INTO user_roles (user_id, permissions_id, user_roles_barangay_id)
-       VALUES (:user_id, :permissions_id, NULL)
+      'INSERT INTO user_global_permissions (user_id, permissions_id)
+       VALUES (:user_id, :permissions_id)
        ON DUPLICATE KEY UPDATE permissions_id = VALUES(permissions_id)'
     );
     $stmt->execute([

@@ -71,11 +71,11 @@
 //     // echo '<br>';
 //   }
 
-//   // create new user_roles_barangay
+//   // create new user_barangay_permissions
 //   foreach ($bars as $bar) {
 //     foreach ($inds as $ind) {
 //       // insert
-//       $stmt = $pdo->prepare('INSERT INTO user_roles_barangay (user_id, barangay_id, indicator_id, permission_id) VALUES (?, ?, ?, ?)');
+//       $stmt = $pdo->prepare('INSERT INTO user_barangay_permissions (user_id, barangay_id, indicator_id, permission_id) VALUES (?, ?, ?, ?)');
 //       $stmt->execute([$user_id, $bar['bid'], $ind['iid'], $perm_id]);
 //     }
 //   }

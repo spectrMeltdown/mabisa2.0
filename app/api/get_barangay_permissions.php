@@ -71,7 +71,7 @@ try {
   // writeLog($activeIndicators);
 
   /* 
-  Fetch taken permissions by other users in user_roles_barangay (assessment)
+  Fetch taken permissions by other users in user_barangay_permissions (assessment)
   include_once only the following:
   - permissions that match the same role
   - permissions that match the barangay & indicator
@@ -81,7 +81,7 @@ try {
     urb.barangay_id as brgyid,
     urb.indicator_id as indid,
     p.*
-FROM user_roles_barangay urb
+FROM user_barangay_permissions urb
 JOIN users u ON urb.user_id 
 JOIN roles r ON r.id = u.role_id 
 JOIN permissions p ON urb.permission_id = p.id
@@ -130,7 +130,7 @@ WHERE urb.user_id != :uid AND r.id = :roleID
     urb.barangay_id as brgyid,
     urb.indicator_id as indid,
     p.*
-FROM user_roles_barangay urb 
+FROM user_barangay_permissions urb 
 JOIN users u ON urb.user_id 
 JOIN roles r ON r.id = u.role_id 
 JOIN permissions p ON urb.permission_id = p.id 

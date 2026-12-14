@@ -69,8 +69,8 @@ try {
   //logging
   $log->userLog('Created a New User with Username: ' . $username . ', Fullname: ' . $fullName . ', Email: ' . $email . ', Mobile Number: ' . $mobileNum . 'and Role ID: ' . $role_id);
 
-  // update perms to set user_roles_barangay_id
-  $newUserRolesBarangayPerms = null;
+  // the barangay permissions are stored per barangay and indicator, the
+  // global permissions in user_global_permissions
   if (!empty($barPerms)) {
     writeLog('updating barangay perms');
     // create a new array where permissions are groups per indicator, and indicators are grouped per barangay
@@ -91,7 +91,7 @@ try {
     foreach ($compiledPerms as $barangayID => $indicators) {
       foreach ($indicators as $indicatorID => $permissions) {
         $newPermissionID = insertPermissions($pdo, $permissions, true);
-        $sql = 'insert into user_roles_barangay (user_id, barangay_id, indicator_id, permission_id) values (:user_id, :barangay_id, :indicator_id, :permission_id)';
+        $sql = 'insert into user_barangay_permissions (user_id, barangay_id, indicator_id, permission_id) values (:user_id, :barangay_id, :indicator_id, :permission_id)';
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
           ':user_id' => $newUserID,
@@ -104,17 +104,16 @@ try {
     }
   }
 
-  // update user_roles
+  // update user_global_permissions
   if (!empty($genPerms)) {
     writeLog('inserting gen perms');
     // insert permissions
     $newPermissionID = insertPermissions($pdo, $genPerms);
-    $sql = 'insert into user_roles (user_id, permissions_id) values (:user_id, :permissions_id)';
+    $sql = 'insert into user_global_permissions (user_id, permissions_id) values (:user_id, :permissions_id)';
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
       ':user_id' => $newUserID,
       ':permissions_id' => $newPermissionID,
-      // ':user_roles_barangay_id' => $newUserRolesBarangayPerms, // default is null, if not granted
     ]);
   } else if ($isSuper) {
     // // get all the possible permissions

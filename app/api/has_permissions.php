@@ -31,9 +31,9 @@ function hasPermissions(\PDO $pdo, $id, array $permissions, bool $isBarPerm = fa
   // construct sql statement
   $sql = 'SELECT ' . $permissionString . ' FROM permissions p ';
   if ($isBarPerm) {
-    $sql .= 'INNER JOIN user_roles_barangay urb ON urb.permission_id = p.id WHERE urb.user_id = :id';
+    $sql .= 'INNER JOIN user_barangay_permissions urb ON urb.permission_id = p.id WHERE urb.user_id = :id';
   } else {
-    $sql .= 'INNER JOIN user_roles ur ON ur.permissions_id = p.id WHERE ur.user_id = :id';
+    $sql .= 'INNER JOIN user_global_permissions ur ON ur.permissions_id = p.id WHERE ur.user_id = :id';
   }
 
   // prepare and execute

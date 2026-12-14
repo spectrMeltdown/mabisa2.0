@@ -113,7 +113,7 @@ require_once __DIR__ . '/../../core/common/paths.php';
                               $query = $pdo->prepare(
                                 "
                               SELECT b.brgyname as barangay, mai.indicator_code as code from refbarangay b 
-                              join user_roles_barangay urb on urb.barangay_id = b.brgyid
+                              join user_barangay_permissions urb on urb.barangay_id = b.brgyid
                               join maintenance_area_indicators mai ON mai.keyctr = urb.indicator_id
                               where urb.user_id = :id"
                               );

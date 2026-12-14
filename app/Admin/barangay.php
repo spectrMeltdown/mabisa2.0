@@ -95,7 +95,7 @@
     //                 $permId = $pdo->lastInsertId();
 
     //                 // insert the user roles barangay perms
-    //                 $urbStmt = 'INSERT INTO user_roles_barangay (user_id, barangay_id, indicator_id, permission_id) VALUES (?, ?, ? , ? )';
+    //                 $urbStmt = 'INSERT INTO user_barangay_permissions (user_id, barangay_id, indicator_id, permission_id) VALUES (?, ?, ? , ? )';
     //                 $urb = $pdo->prepare($urbStmt);
     //                 $urb->execute([$uid, $bid, $iid['iid'], $permId]);
     //             }

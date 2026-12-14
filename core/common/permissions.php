@@ -31,12 +31,12 @@ function getPermissionsForUser(\PDO $pdo, int $userId, bool $isBarPerms = false)
   if ($isBarPerms) {
     // All barangays with indicators & permissions that match the user.
     $sql = 'SELECT urb.barangay_id, urb.indicator_id, p.* from permissions p
-   INNER JOIN user_roles_barangay urb on urb.permission_id = p.id
+   INNER JOIN user_barangay_permissions urb on urb.permission_id = p.id
    WHERE urb.user_id = :id;
    ';
   } else {
     $sql = 'SELECT * from permissions p
-   inner join user_roles ur on ur.permissions_id = p.id
+   inner join user_global_permissions ur on ur.permissions_id = p.id
    WHERE ur.user_id = :id;
    ';
   }

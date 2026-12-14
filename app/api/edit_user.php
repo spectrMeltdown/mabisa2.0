@@ -128,7 +128,7 @@ try {
   urb.permission_id AS permid
 FROM refbarangay rb
 CROSS JOIN maintenance_area_indicators i
-LEFT JOIN user_roles_barangay urb
+LEFT JOIN user_barangay_permissions urb
   ON urb.barangay_id = rb.brgyid
   AND urb.indicator_id = i.keyctr
   AND urb.user_id = :id;
@@ -138,7 +138,7 @@ LEFT JOIN user_roles_barangay urb
 
     $stmt = $pdo->prepare('SELECT
   urb.permission_id AS permid
-FROM user_roles_barangay as urb
+FROM user_barangay_permissions as urb
 JOIN permissions p ON urb.permission_id = p.id
   WHERE urb.user_id = :id;
   ');
@@ -159,7 +159,7 @@ JOIN permissions p ON urb.permission_id = p.id
     writeLog('GEN PERMS WAS');
     writeLog($genPerms);
     // each user should only have one global/general perms
-    $sql = 'SELECT permissions_id AS genID FROM user_roles WHERE user_id = :id LIMIT 1';
+    $sql = 'SELECT permissions_id AS genID FROM user_global_permissions WHERE user_id = :id LIMIT 1';
 
     // actual fetch
     $stmt = $pdo->prepare($sql);
@@ -179,8 +179,8 @@ JOIN permissions p ON urb.permission_id = p.id
         ':user_id' => $id,
         ':permissions_id' => $genPermsID
       ]);
-      // insert the new entry into user_roles
-      $sql = 'INSERT INTO user_roles(user_id, permissions_id) VALUES (:user_id,  :permissions_id)';
+      // insert the new entry into user_global_permissions
+      $sql = 'INSERT INTO user_global_permissions(user_id, permissions_id) VALUES (:user_id,  :permissions_id)';
       $stmt = $pdo->prepare($sql);
       $stmt->execute([
         ':user_id' => $id,
@@ -225,10 +225,10 @@ function updateMultiBarPerms(\PDO $pdo, array $urbPerms, array $newPerms, array 
     // generate question marks equal to the number of perms to remove. Separate by comma
     $placeholders = implode(',', array_fill(0, count($permsToRemove), '?'));
 
-    // Delete from user_roles_barangay
-    // $sql = "DELETE FROM user_roles_barangay WHERE permission_id IN ($placeholders) AND user_id = ?";
+    // Delete from user_barangay_permissions
+    // $sql = "DELETE FROM user_barangay_permissions WHERE permission_id IN ($placeholders) AND user_id = ?";
     $sql = "DELETE urb, p 
-FROM user_roles_barangay urb 
+FROM user_barangay_permissions urb 
 JOIN permissions p ON urb.permission_id = p.id 
 WHERE urb.permission_id IN ($placeholders) AND urb.user_id = ?;
 ";
@@ -277,8 +277,8 @@ WHERE urb.permission_id IN ($placeholders) AND urb.user_id = ?;
               ':indicator_id' => $entry['indid'],
               ':permission_id' => $permID
             ]);
-            // insert the new entry into user_roles_barangay
-            $sql = 'INSERT INTO user_roles_barangay(user_id, barangay_id, indicator_id, permission_id) VALUES (:user_id, :barangay_id, :indicator_id, :permission_id)';
+            // insert the new entry into user_barangay_permissions
+            $sql = 'INSERT INTO user_barangay_permissions(user_id, barangay_id, indicator_id, permission_id) VALUES (:user_id, :barangay_id, :indicator_id, :permission_id)';
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
               ':user_id' => $userID,
