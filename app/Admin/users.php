@@ -55,8 +55,12 @@ require_once __DIR__ . '/../../core/common/paths.php';
               </div>
               <div style="float: right;">
                 <div class="row">
-                  <a class="btn btn-sm btn-primary add-user-btn" href="users_update.php">Add User</a>
-                  <a class="btn btn-sm btn-primary ml-2" href="roles.php" data-transition="view">Manage roles</a>
+                  <?php if (userHasPerms('users_create', 'gen')): ?>
+                    <a class="btn btn-sm btn-primary add-user-btn" href="users_update.php">Add User</a>
+                  <?php endif; ?>
+                  <?php if (userHasPerms('roles_read', 'gen')): ?>
+                    <a class="btn btn-sm btn-primary ml-2" href="roles.php" data-transition="view">Manage roles</a>
+                  <?php endif; ?>
                 </div>
               </div>
             </div>
@@ -145,13 +149,17 @@ require_once __DIR__ . '/../../core/common/paths.php';
                               ?>
                           </td>
                           <td>
-                            <a href="users_update.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-info btn-circle edit-user-btn">
-                              <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="#delete-user"
-                              class="btn btn-sm btn-danger btn-circle delete-user-btn" data-id="<?= $row['id'] ?>">
-                              <i class="fas fa-trash"></i>
-                            </a>
+                            <?php if (userHasPerms('users_update', 'gen')): ?>
+                              <a href="users_update.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-info btn-circle edit-user-btn">
+                                <i class="fas fa-edit"></i>
+                              </a>
+                            <?php endif; ?>
+                            <?php if (userHasPerms('users_delete', 'gen')): ?>
+                              <a href="#delete-user"
+                                class="btn btn-sm btn-danger btn-circle delete-user-btn" data-id="<?= $row['id'] ?>">
+                                <i class="fas fa-trash"></i>
+                              </a>
+                            <?php endif; ?>
                           </td>
                         </tr>
                       <?php } ?>

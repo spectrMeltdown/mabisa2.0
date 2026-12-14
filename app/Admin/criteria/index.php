@@ -224,8 +224,12 @@ if (!empty($maintenance_area_description_result)) {
               </div>
               <div style="float: right;">
                 <div class="row">
-                  <a class="btn btn-primary" id="open-duration-modal" style="margin-right: 10px;">Edit Duration</a>
-                  <a class="btn btn-primary" id="open-add-modal">Add Maintenance Criteria</a>
+                  <?php if (userHasPerms('criteria_update', 'gen')): ?>
+                    <a class="btn btn-primary" id="open-duration-modal" style="margin-right: 10px;">Edit Duration</a>
+                  <?php endif; ?>
+                  <?php if (userHasPerms('criteria_create', 'gen')): ?>
+                    <a class="btn btn-primary" id="open-add-modal">Add Maintenance Criteria</a>
+                  <?php endif; ?>
                 </div>
               </div>
             </div>
@@ -341,10 +345,14 @@ if (!empty($maintenance_area_description_result)) {
 
                           <td><?php echo htmlspecialchars($row['data_source']); ?></td>
                           <td>
-                            <button type="button" class="btn btn-primary open-modal mb-2" data-id="<?php echo $row['keyctr']; ?>">
-                              Edit
-                            </button>
-                            <a href="../script.php?delete_id=<?php echo $row['keyctr'] ?>" class="btn btn-danger delete-btn">Delete</a>
+                            <?php if (userHasPerms('criteria_update', 'gen')): ?>
+                              <button type="button" class="btn btn-primary open-modal mb-2" data-id="<?php echo $row['keyctr']; ?>">
+                                Edit
+                              </button>
+                            <?php endif; ?>
+                            <?php if (userHasPerms('criteria_delete', 'gen')): ?>
+                              <a href="../script.php?delete_id=<?php echo $row['keyctr'] ?>" class="btn btn-danger delete-btn">Delete</a>
+                            <?php endif; ?>
                           </td>
                         </tr>
                       <?php endforeach; ?>
