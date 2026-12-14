@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../../../core/common/permissions.php';
 global $userBarPerms;
 global $userGenPerms;
+global $currentUserId;
 ?>
 
 <!-- Sidebar -->
@@ -137,6 +139,18 @@ global $userGenPerms;
       <a class="nav-link" href="<?php echo isset($isInFolder) ? '../' : ''; ?>reports.php">
         <i class="fas fa-fw fa-chart-line"></i>
         <span>Reports</span></a>
+    </li>
+  <?php
+  endif;
+  ?>
+  <?php
+  // the announcements are managed by the super admin
+  if (isSuperAdmin($pdo, $currentUserId)):
+  ?>
+    <li class="nav-item <?= isset($isAnnouncementsPhp) ? 'active' : '' ?>">
+      <a class="nav-link" href="<?php echo isset($isInFolder) ? '../' : ''; ?>announcements.php">
+        <i class="fas fa-fw fa-bullhorn"></i>
+        <span>Announcements</span></a>
     </li>
   <?php
   endif;

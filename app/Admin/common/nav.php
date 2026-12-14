@@ -8,7 +8,12 @@ if (isset($isInFolder)):
 <script src="<?= $doublePathPrepend ?>assets/js/nav.js" defer></script> <!-- for letting js know that this file is nested in folder -->
 <script src="<?= $doublePathPrepend ?>assets/js/read_notif.js" defer></script>
 <script src="<?= $doublePathPrepend ?>assets/js/all_notif.js" defer></script>
+<script src="<?= $doublePathPrepend ?>assets/js/announcement-banner.js" defer></script>
 <!-- <script src=" //$doublePathPrepend js/bar-assessment.js"></script> -->
+
+<!-- Critical announcements (system maintenance and the like) -->
+<div id="criticalBanner" class="d-none" data-endpoint="<?= $doublePathPrepend ?>app/api/announcements.php"></div>
+
 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
   <!-- Sidebar Toggle (Topbar) -->
   <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">

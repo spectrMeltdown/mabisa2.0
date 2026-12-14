@@ -59,6 +59,36 @@ foreach ($barangayData as $barangay) {
 
           </div>
 
+          <!-- General announcements -->
+          <?php
+          $generalAnnouncements = $pdo->query(
+            "SELECT id, title, body, created_at FROM announcements
+             WHERE type = 'general' AND is_active = 1
+               AND (starts_at IS NULL OR starts_at <= NOW())
+               AND (ends_at IS NULL OR ends_at >= NOW())
+             ORDER BY created_at DESC LIMIT 5"
+          )->fetchAll(PDO::FETCH_ASSOC);
+          ?>
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card shadow">
+                <div class="card-header py-3">Announcements</div>
+                <div class="card-body">
+                  <?php if (empty($generalAnnouncements)) { ?>
+                    <p class="text-gray-500 mb-0">There are no announcements.</p>
+                  <?php } else { ?>
+                    <?php foreach ($generalAnnouncements as $announcement) { ?>
+                      <div class="mb-2">
+                        <strong><?= htmlspecialchars((string)$announcement['title']) ?></strong>
+                        <div class="small text-gray-500"><?= nl2br(htmlspecialchars((string)$announcement['body'])) ?></div>
+                      </div>
+                    <?php } ?>
+                  <?php } ?>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="container">
             <!-- Content Row -->
             <div class="row justify-content-center">
