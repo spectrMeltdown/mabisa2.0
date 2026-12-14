@@ -14,8 +14,7 @@ declare(strict_types=1);
  * The path the app is served under, e.g. "/mabisa2.0" or "" when it is in
  * the document root.
  */
-function basePath(): string
-{
+function basePath(): string{
   static $basePath = null;
   if ($basePath !== null) {
     return $basePath;
@@ -40,6 +39,27 @@ function basePath(): string
 function baseUrl(string $path = ''): string
 {
   return basePath() . '/' . ltrim($path, '/');
+}
+
+/** The directory the application is installed in. */
+function repoRoot(): string
+{
+  return dirname(__DIR__, 2);
+}
+
+/**
+ * Whether a file exists inside the repository.
+ *
+ * @param relativePath a path relative to the repository root, e.g.
+ *                      "app/uploads/profile_1.png"
+ */
+function isRepoFile(string $relativePath): bool
+{
+  if ($relativePath === '') {
+    return false;
+  }
+  $absolute = repoRoot() . '/' . ltrim($relativePath, '/');
+  return is_file($absolute);
 }
 
 /** Builds an absolute URL for an app relative path. */

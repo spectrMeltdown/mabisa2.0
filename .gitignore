@@ -1,6 +1,9 @@
 **/node_modules/**
 **/files/**
 
+# Uploaded profile pictures
+app/uploads/
+
 # composer
 composer.phar
 

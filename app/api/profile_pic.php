@@ -8,6 +8,7 @@ declare(strict_types=1);
 // ini_set('log_errors', 1);    // Enable error logging
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
+require_once '../../core/common/paths.php';
 require_once 'logging.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
@@ -57,14 +58,17 @@ if (!in_array($file['type'], $allowedTypes)) {
 }
 
 // Process the file (e.g., move to a permanent location)
-$uploadDir = '../uploads/';
+// The path is stored relative to the repository root, so that it stays valid
+// no matter which page (or sub folder) renders it.
+$uploadDir = repoRoot() . '/app/uploads';
 if (!is_dir($uploadDir)) {
   mkdir($uploadDir, 0755, true);
 }
 
 $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
 $fileName = 'profile_' . $userId . '.' . $extension;
-$filePath = $uploadDir . $fileName;
+$filePath = $uploadDir . '/' . $fileName;
+$storedPath = 'app/uploads/' . $fileName;
 
 if (!move_uploaded_file($file['tmp_name'], $filePath)) {
   http_response_code(500);
@@ -76,7 +80,7 @@ if (!move_uploaded_file($file['tmp_name'], $filePath)) {
 try {
   global $pdo;
   $stmt = $pdo->prepare('UPDATE users SET profile_pic = :image WHERE id = :id');
-  $stmt->execute([':image' => $filePath, ':id' => $userId]);
+  $stmt->execute([':image' => $storedPath, ':id' => $userId]);
 } catch (Exception $e) {
   http_response_code(500);
   echo 'Database error: ' . $e->getMessage();

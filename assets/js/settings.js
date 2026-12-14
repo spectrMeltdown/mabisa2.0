@@ -41,11 +41,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#fullName').text(origFullName);
   $('#mobileNum').text('+63' + origMobileNum);
 
-  const profilePicExists = await fileExists(user['profile_pic']);
-  console.log('Profile pic exists:' + profilePicExists);
+  const profilePicUrl = user['profile_pic_url'];
   $('#profilePic').attr(
     'src',
-    profilePicExists ? user['profile_pic'] : '../../assets/img/default_profile.svg',
+    profilePicUrl ? profilePicUrl : '../../assets/img/default_profile.svg',
   );
 
   // register delete button event handler

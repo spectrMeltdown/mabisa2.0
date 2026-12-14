@@ -8,6 +8,7 @@ require_once 'get_role_name.php';
 require_once __DIR__ . '/../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/session.php';
 require_once __DIR__ . '/../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/paths.php';
 
 $isGetMethod = $_SERVER['REQUEST_METHOD'] === 'GET';
 
@@ -44,6 +45,12 @@ function getUser(string $id)
   $user['role'] = getRoleName($pdo, $user['role_id']);
   // The password hash never leaves the server.
   unset($user['password']);
+
+  // A ready to use url for the profile picture (the stored path is relative
+  // to the repository root, which no browser knows about).
+  $user['profile_pic_url'] = !empty($user['profile_pic']) && isRepoFile((string)$user['profile_pic'])
+    ? baseUrl((string)$user['profile_pic'])
+    : baseUrl('assets/img/default_profile.svg');
   // temporarily commenting this out because i need it in user-update.php
   // unset($user['role_id']);
   return (isset($customUserID) ? $user :  json_encode($user, JSON_PRETTY_PRINT));
