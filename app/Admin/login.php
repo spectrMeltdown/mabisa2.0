@@ -2,8 +2,11 @@
 error_reporting(E_ALL ^ E_NOTICE);
 date_default_timezone_set('Asia/Manila');
 
+require_once __DIR__ . '/../../core/db/db.php';
+require_once __DIR__ . '/../../core/common/session.php';
+
 // keep this here to redirect to dashboard if already logged in 
-if (!empty($_COOKIE['id'])) {
+if (currentUserId($pdo) !== null) {
     header('location:dashboard.php');
     exit;
 }

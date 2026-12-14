@@ -4,6 +4,7 @@ $pathPrepend = isset($isInFolder) ? '../' : '';
 $pathPrepend = isset($isInFolder) ? '../' : '';
 require_once $pathPrepend . '../../core/db/db.php';
 require_once(__DIR__ . "/../api/audit_log.php");
+require_once __DIR__ . '/../../core/common/session.php';
 $useAsFunction = true;
 require_once(__DIR__ . "/../api/send_notif.php");
 $log = new Audit_log($pdo);
@@ -52,7 +53,7 @@ if (isset($_POST['add_maintenance_criteria_setup'])) {
 
         // Get the user data
         $stmt = $pdo->prepare('SELECT u.*, r.name as role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.id = :id LIMIT 1');
-        $stmt->execute([':id' => $_COOKIE['id']]);
+        $stmt->execute([':id' => currentUserIdOrFail($pdo)]);
         $userData = $stmt->fetch(PDO::FETCH_ASSOC);
 
         // Send notification to all relevant users

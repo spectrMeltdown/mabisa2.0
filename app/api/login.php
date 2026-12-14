@@ -9,6 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/http.php';
+require_once '../../core/common/session.php';
 require_once '../api/audit_log.php';
 
 try {
@@ -26,7 +27,7 @@ try {
   $username = $_POST['username'];
   $password = $_POST['password'];
   $rememberMe = empty($_POST['rememberMe']) ? false : $_POST['rememberMe'];
-  $sql = 'SELECT id, password FROM users WHERE username = :username LIMIT 1';
+  $sql = 'SELECT id, password, is_disabled FROM users WHERE username = :username LIMIT 1';
   $stmt = $pdo->prepare($sql);
   $stmt->execute([':username' => $username]);
 
@@ -34,6 +35,10 @@ try {
   if (!$row) {
     writeLog('user not found!');
     throw new Exception('This account doesn\'t exist.');
+  }
+  if ((int)$row['is_disabled'] === 1) {
+    writeLog('account is disabled');
+    throw new Exception('This account is disabled.');
   }
   if (empty($row['password'])) {
     writeLog('empty password');
@@ -49,17 +54,11 @@ try {
     'id' => (string)$row['id'],
   ];
 
-  setcookie('id', (string)$row['id'], [
-    'expires' => ($rememberMe ? time() + (86400 * 14) : 0), // 2 weeks if user chose remember me
-    'path' => '/',
-    // Only mark the cookie secure when the request really is HTTPS, otherwise
-    // the browser drops it and the login silently fails on plain HTTP.
-    'secure' => isHttpsRequest(),
-    'httponly' => true, // Prevent JavaScript access
-    'samesite' => 'Strict', // Prevent CSRF
-  ]);
+  // The browser receives a random session token; the database only keeps its
+  // hash. Nothing about the session is derived from the user id.
+  issueSession($pdo, (int)$row['id'], (bool)$rememberMe);
   //logging
-  $log = new Audit_log($pdo, $row['id']);
+  $log = new Audit_log($pdo, (int)$row['id']);
   $log->userLog('Logged In');
   echo json_encode($response, JSON_PRETTY_PRINT);
 } catch (Exception $e) {

@@ -4,6 +4,7 @@ require_once '../../../../core/db/db.php';
 $useAsFunction = true; // for send_notif to skip POST processing
 require_once '../../../api/send_notif.php';
 require_once '../../../api/logging.php';
+require_once __DIR__ . '/../../../../core/common/session.php';
 
 $comments = new Comments($pdo);
 
@@ -23,7 +24,7 @@ if (!empty($file_id) && !empty($name) && !empty($commentText)) {
 
     // get the user data
     $stmt = $pdo->prepare('SELECT u.*, r.name as role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.id = :id LIMIT 1');
-    $stmt->execute([':id' => $_COOKIE['id']]);
+    $stmt->execute([':id' => currentUserIdOrFail($pdo)]);
     $userData = $stmt->fetch(PDO::FETCH_ASSOC);
 
     // send notif to all relevant users

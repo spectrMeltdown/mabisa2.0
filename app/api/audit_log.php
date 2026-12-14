@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../../core/common/session.php';
+
 class Audit_log
 {
     private $pdo;
@@ -10,8 +12,12 @@ class Audit_log
     {
         $this->pdo = $pdo;
 
-        if (isset($_COOKIE['id']) || !empty($userID)) {
-            $this->userId = isset($_COOKIE['id']) ? $_COOKIE['id'] : $userID;
+        // Prefer the explicitly given user (e.g. while logging in), otherwise
+        // fall back to the user of the current session.
+        $resolvedUserId = $userID ?? currentUserId($pdo);
+
+        if ($resolvedUserId !== null) {
+            $this->userId = $resolvedUserId;
 
             $sql = "SELECT username FROM users WHERE id = :id";
             $query = $this->pdo->prepare($sql);
@@ -24,7 +30,9 @@ class Audit_log
                 throw new Exception("User not found.");
             }
         } else {
-            writeLog("User ID not found in cookies.");
+            if (function_exists('writeLog')) {
+                writeLog("No authenticated user for the audit log entry.");
+            }
             // commented this out because i cannot login because it throws exception
             // throw new Exception("User ID not found in cookies.");
         }

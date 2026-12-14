@@ -5,7 +5,8 @@ declare(strict_types=1);
 // ini_set('log_errors', 1);    // Enable error logging
 require_once 'logging.php';
 require_once 'get_role_name.php';
-require_once (isset($isInFolder) ? '../' : '') . '../../core/db/db.php';
+require_once __DIR__ . '/../../core/db/db.php';
+require_once __DIR__ . '/../../core/common/session.php';
 
 $isGetMethod = $_SERVER['REQUEST_METHOD'] === 'GET';
 
@@ -20,8 +21,10 @@ function getUser(string $id)
   }
 
   if ($id === 'self') {
-    // echo "was a cookie id!";
-    $id = $_COOKIE['id'];
+    // "self" means the user of the current session.
+    $currentUserId = currentUserId($pdo);
+    if ($currentUserId === null) throw new Exception('Not logged in.');
+    $id = (string)$currentUserId;
   }
 
   $sql = "SELECT * FROM users WHERE id=:id LIMIT 1";

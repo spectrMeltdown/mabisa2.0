@@ -191,7 +191,7 @@ foreach ($barangayData as $barangay) {
           $exec = [];
           if (!userHasPerms('super_admin_read', 'any')) {
             $sql .= 'user_id = ? AND ';
-            $exec = [$_COOKIE['id']];
+            $exec = [currentUserIdOrFail($pdo)];
           }
           $sql .= "DATE(time_and_date) = CURDATE() ORDER BY time_and_date DESC";
           $stmt = $pdo->prepare($sql);

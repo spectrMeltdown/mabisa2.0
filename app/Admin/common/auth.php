@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/../../../core/db/db.php';
+require_once __DIR__ . '/../../../core/common/session.php';
+
 // redirect if logged out, except on login page
-// echo $_COOKIE['id'];
-if (empty($_COOKIE['id']) && !isset($isLoginPage)) {
+$currentUserId = currentUserId($pdo);
+if ($currentUserId === null && !isset($isLoginPage)) {
   header('location:/mabisa2.0/app/Admin/logged_out.php');
   exit;
 }
@@ -11,12 +14,12 @@ $pathPrepend = isset($isInFolder) ? '../../../' : '../../';
 // get user data
 $customUserID = 'self';
 $userData;
-require_once $pathPrepend . 'app/api/get_user.php'; // this will provide userData array
+require_once __DIR__ . '/../../api/get_user.php'; // this will provide userData array
 // unset after using
 unset($customUserID);
 global $userData;
 if (isset($userData['error'])) {
-  setcookie('id', '', time() - 3600, '/');
+  destroyCurrentSession($pdo);
   header('Location:/mabisa2.0/app/Admin/account_error.php');
   exit;
 }

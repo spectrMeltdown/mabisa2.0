@@ -7,17 +7,18 @@ declare(strict_types=1);
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/session.php';
 require_once 'has_permissions.php';
 require_once '../api/audit_log.php';
 
 $log = new Audit_log($pdo);
 try {
   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
-  // redirect if logged out
-  if (empty($_COOKIE['id'])) {
-    header('location: ' . $_SERVER['HTTP_HOST'] . '/Admin/logged_out');
-    exit;
-  }
+  // the endpoint may only be used by a logged in user
+  if (currentUserId($pdo) === null) throw new Exception('Not logged in.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
   // redirect if not granted permission
   // if (hasPermission()) {
   // }

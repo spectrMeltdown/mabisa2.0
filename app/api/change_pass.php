@@ -7,6 +7,7 @@ ini_set('display_startup_errors', 1);
 // ini_set('log_errors', 1);    // Enable error logging
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
 require_once '../api/audit_log.php';
 
 try {
@@ -21,7 +22,8 @@ try {
 
   // check if old password matches saved password, throw exception if not
   $stmt = $pdo->prepare('SELECT username, password FROM users WHERE id = ? LIMIT 1');
-  $execResult = $stmt->execute([$_COOKIE['id']]);
+  $currentUserId = currentUserIdOrFail($pdo);
+  $execResult = $stmt->execute([$currentUserId]);
   $uData = $stmt->fetch();
   writeLog('user data is: ');
   writeLog($uData);
@@ -34,7 +36,7 @@ try {
   // update the password
   $pdo->beginTransaction();
   $stmt = $pdo->prepare('UPDATE users SET password = ? WHERE id = ?');
-  $stmt->execute([password_hash($newPass, PASSWORD_BCRYPT), $_COOKIE['id']]);
+  $stmt->execute([password_hash($newPass, PASSWORD_BCRYPT), $currentUserId]);
   $pdo->commit();
 
   //logging

@@ -2,6 +2,7 @@
 require_once 'user_actions.php';
 require_once '../../../api/logging.php';
 require_once '../../../../core/db/db.php';
+require_once __DIR__ . '/../../../../core/common/session.php';
 require_once '../../../api/audit_log.php';
 $useAsFunction = true;
 require_once '../../../api/send_notif.php';
@@ -21,8 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
         exit;
     }
 
-    if (!isset($_COOKIE['id'])) {
-        echo json_encode(['success' => false, 'message' => 'User ID cookie not found.']);
+    if (currentUserId($pdo) === null) {
+        echo json_encode(['success' => false, 'message' => 'Not logged in.']);
         exit;
     }
 
@@ -60,7 +61,7 @@ WHERE cri.keyctr = ?;
 
             // Fetch user data
             $stmt = $pdo->prepare('SELECT u.*, r.name as role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.id = :id LIMIT 1');
-            $stmt->execute([':id' => $_COOKIE['id']]);
+            $stmt->execute([':id' => currentUserIdOrFail($pdo)]);
             $userData = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($userData) {

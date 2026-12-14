@@ -5,6 +5,7 @@ declare(strict_types=1);
 // $disableLogging = true; // comment out to disable
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
 require_once '../api/audit_log.php';
 require_once 'update_perms.php';
 require_once 'get_all_perm_cols.php';
@@ -52,8 +53,9 @@ try {
     ? trim($details['pass'])
     : (!empty($_POST['pass']) ? trim($_POST['pass']) : null);
 
-  // if self was specified, use cookie id
-  if ($id == 'self') $id = $_COOKIE['id'];
+  // if self was specified, use the id of the current session
+  if ($id == 'self') $id = currentUserIdOrFail($pdo);
+
 
   // initialize other vars
   global $pdo;

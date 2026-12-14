@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../common/app.php';
+
 function loadEnvFile(string $path): void
 {
   if (!is_file($path)) {
@@ -28,6 +30,9 @@ function loadEnvFile(string $path): void
 }
 
 loadEnvFile(__DIR__ . '/../../.env');
+
+// Now that the environment is loaded, the error handling can be configured.
+configureErrorHandling();
 
 /**
  * Reads a required environment variable.

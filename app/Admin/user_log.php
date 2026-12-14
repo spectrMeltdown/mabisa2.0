@@ -4,18 +4,17 @@ date_default_timezone_set('Asia/Manila');
 
 require_once 'common/auth.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
 require_once 'bar_assessment/responses.php';
 
 $responses = new Responses($pdo);
-
-require_once '../../core/db/db.php';
 
 try {
     $sql = "SELECT * FROM audit_log ";
     $exec = [];
     if (!userHasPerms('super_admin_read', 'any')) {
         $sql .= 'WHERE user_id = ? ';
-        $exec = [$_COOKIE['id']];
+        $exec = [currentUserIdOrFail($pdo)];
     }
     $sql .= "ORDER BY time_and_date DESC";
     $stmt = $pdo->prepare($sql);
