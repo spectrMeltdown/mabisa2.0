@@ -5,12 +5,17 @@ declare(strict_types=1);
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
 
 try {
   if (!$_SERVER['REQUEST_METHOD'] == 'POST') throw new Exception('Invalid request.');
   if (empty($_POST['id'])) throw new Exception('id not found.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_delete', 'gen')) throw new Exception('Not authorized.');
 
   // get pdo
   global $pdo;

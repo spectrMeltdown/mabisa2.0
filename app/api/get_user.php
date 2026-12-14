@@ -7,6 +7,7 @@ require_once 'logging.php';
 require_once 'get_role_name.php';
 require_once __DIR__ . '/../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/permissions.php';
 
 $isGetMethod = $_SERVER['REQUEST_METHOD'] === 'GET';
 
@@ -41,6 +42,8 @@ function getUser(string $id)
   }
 
   $user['role'] = getRoleName($pdo, $user['role_id']);
+  // The password hash never leaves the server.
+  unset($user['password']);
   // temporarily commenting this out because i need it in user-update.php
   // unset($user['role_id']);
   return (isset($customUserID) ? $user :  json_encode($user, JSON_PRETTY_PRINT));
@@ -54,6 +57,13 @@ try {
     global $userData;
     $userData = getUser($customUserID);
   } else {
+    // Reading a user requires a session; reading somebody else's account
+    // also requires the users_read permission.
+    $currentUserId = currentUserIdOrFail($pdo);
+    $requestedId = (int)($_GET['id'] ?? 0);
+    if ($requestedId !== $currentUserId && !userHasPermsForUser($pdo, $currentUserId, 'users_read', 'gen')) {
+      throw new Exception('Not authorized.');
+    }
     echo getUser($_GET['id']);
   }
 } catch (Exception $e) {

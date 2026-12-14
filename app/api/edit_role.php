@@ -7,6 +7,8 @@ declare(strict_types=1);
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 require_once 'get_all_perm_cols.php';
 require_once 'update_perms.php';
 require_once '../api/audit_log.php';
@@ -14,6 +16,9 @@ $log = new Audit_log($pdo);
 
 try {
   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_update', 'gen')) throw new Exception('Not authorized.');
   writeLog('IN EDIT ROLE');
   /** @var int */
   $id = $_POST['id'];

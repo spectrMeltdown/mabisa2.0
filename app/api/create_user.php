@@ -6,11 +6,16 @@ declare(strict_types=1);
 // $disableLogging = true; // comment out to disable
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
 
 try {
   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'users_create', 'gen')) throw new Exception('Not authorized.');
   writeLog('IN CREATE USER');
   // writeLog($_POST);
   // exit;

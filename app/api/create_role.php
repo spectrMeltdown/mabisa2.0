@@ -8,6 +8,7 @@ declare(strict_types=1);
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 require_once '../../core/common/session.php';
 require_once 'has_permissions.php';
 require_once '../api/audit_log.php';
@@ -19,6 +20,7 @@ try {
   if (currentUserId($pdo) === null) throw new Exception('Not logged in.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_create', 'gen')) throw new Exception('Not authorized.');
   // redirect if not granted permission
   // if (hasPermission()) {
   // }

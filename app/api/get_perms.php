@@ -4,10 +4,15 @@ declare(strict_types=1);
 // ini_set('display_errors', 0); // Disable error display
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 
 try {
   if ($_SERVER['REQUEST_METHOD'] !== 'GET') throw new Exception('Invalid request.');
   if (empty($_GET['type'])) throw new Exception('No selection.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new Exception('Not authorized.');
   global $pdo;
 
   /** @var string */

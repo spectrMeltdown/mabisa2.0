@@ -6,12 +6,17 @@ $permsOnly = false;
 // $disableLogging = true; // set to true to disable for this file
 require_once 'logging.php';
 require_once '../../core/db/db.php';
+require_once '../../core/common/session.php';
+require_once '../../core/common/permissions.php';
 require_once 'get_all_perm_cols.php';
 require_once 'get_role_permissions.php'; // gets the role permissions
 
 try {
   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
   if (empty($_POST['role_id'])) throw new Exception('Invalid ID.');
+  // the endpoint may only be used by a logged in user
+  $currentUserId = currentUserIdOrFail($pdo);
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new Exception('Not authorized.');
   if ($_POST['role_id'] == '') die;
   $result = [];
 

@@ -56,6 +56,12 @@ try {
   // if self was specified, use the id of the current session
   if ($id == 'self') $id = currentUserIdOrFail($pdo);
 
+  // Editing your own account is always allowed, editing somebody else's
+  // account needs the users_update permission.
+  $currentUserId = currentUserIdOrFail($pdo);
+  if ((int)$id !== $currentUserId && !userHasPermsForUser($pdo, $currentUserId, 'users_update', 'gen')) {
+    throw new Exception('Not authorized.');
+  }
 
   // initialize other vars
   global $pdo;
