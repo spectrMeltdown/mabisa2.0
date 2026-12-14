@@ -61,16 +61,18 @@
 # Code cleanup
 
 - [ ] instead of redirecting to no_permissions.php, replace the current content with the one from no permissions. (e.g. display no permissions on users page if not allowed. URL still says users.php)
-- [ ] modify database tables:
-  - rename user_roles_barangay -> user_barangay_permissions
-  - rename user_roles -> user_global_permissions
-  - split permissions table to individual tables, set id to be a foreign key user_id.:
+- [x] modify database tables:
+  - [x] rename user_roles_barangay -> user_barangay_permissions
+  - [x] rename user_roles -> user_global_permissions
+  - [ ] split permissions table to individual tables, set id to be a foreign key user_id.:
     - permissions_criteria
     - permissions_users
     - permissions_reports
     - permissions_maps
     - permissions_assessment
       - add the foreign key "user_barangay_permissions_id", make it ON DELETE CASCADE
+    - this one changes the data model: the roles point at a permission row today.
+      it needs a migration plan for the production database, see docs/backlog.md
 - [x] note that user access per buttons on the page are insecure, because although the buttons are not displayed, the javascript code for them still exist (POTENTIAL SECURITY ISSUE)
       - the endpoints enforce the permissions on the server now, so the buttons are only
         the visible part of the check
