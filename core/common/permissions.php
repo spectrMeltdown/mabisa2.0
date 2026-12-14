@@ -75,6 +75,19 @@ function getPermissionsForUser(\PDO $pdo, int $userId, bool $isBarPerms = false)
 }
 
 /**
+ * Whether the user has the super admin role.
+ */
+function isSuperAdmin(\PDO $pdo, int $userId): bool
+{
+  $stmt = $pdo->prepare(
+    'SELECT r.name FROM users u INNER JOIN roles r ON u.role_id = r.id WHERE u.id = :id LIMIT 1'
+  );
+  $stmt->execute([':id' => $userId]);
+  $role = $stmt->fetch(PDO::FETCH_ASSOC);
+  return (bool)$role && strtolower((string)$role['name']) === 'super admin';
+}
+
+/**
  * Checks whether a user has the given permission(s).
  *
  * @param perms    can be a single perm or an array of perms. If an array is
