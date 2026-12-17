@@ -1,8 +1,10 @@
 <?php
 require_once 'admin_actions.php';
 require_once '../../../../core/db/db.php';
+require_once __DIR__ . '/../../common/endpoint.php';
 
 try {
+    endpointRequire($pdo, 'assessment_submissions_read');
     $admin = new Admin_Actions($pdo);
 
     if (!isset($_GET['file_id'])) {

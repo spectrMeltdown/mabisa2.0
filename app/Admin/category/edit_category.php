@@ -1,10 +1,12 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
 if (isset($_GET['code'])) {
+    endpointRequire($pdo, 'criteria_read');
     $code = $_GET['code'];
 
     $stmt = $pdo->prepare("SELECT * FROM maintenance_category WHERE code = :code");
@@ -13,6 +15,7 @@ if (isset($_GET['code'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    endpointRequire($pdo, 'criteria_update');
     $code = $_POST['code'];
     $short_def = $_POST['short_def'];
     $description = $_POST['description'];

@@ -1,10 +1,12 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    endpointRequire($pdo, 'criteria_create');
     $code = $_POST['code'];
     $short_def = $_POST['short_def'];
     $description = $_POST['description'];

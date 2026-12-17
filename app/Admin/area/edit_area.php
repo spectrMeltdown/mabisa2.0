@@ -2,10 +2,12 @@
 session_start();
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 
 // Handle update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_area'])) {
+    endpointRequire($pdo, 'criteria_update');
     if (!isset($_POST['keyctr']) || empty($_POST['keyctr'])) {
         die("Error: keyctr is missing in POST!");
     }
@@ -40,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_area'])) {
 }
 
 // Handle the display
+endpointRequire($pdo, 'criteria_read');
 if (!isset($_GET['keyctr']) || empty($_GET['keyctr'])) {
     die("Error: keyctr is missing in GET!");
 }

@@ -5,11 +5,13 @@ $pathPrepend = isset($isInFolder) ? '../' : '';
 require_once $pathPrepend . '../../core/db/db.php';
 require_once(__DIR__ . "/../api/audit_log.php");
 require_once __DIR__ . '/../../core/common/session.php';
+require_once __DIR__ . '/common/endpoint.php';
 $useAsFunction = true;
 require_once(__DIR__ . "/../api/send_notif.php");
 $log = new Audit_log($pdo);
 
 if (isset($_POST['add_maintenance_criteria_setup'])) {
+    endpointRequire($pdo, 'criteria_create');
     $version_keyctr = $_POST['version_keyctr'] ?? null;
     $indicator_keyctr = $_POST['indicator_keyctr'] ?? null;
     $minreqs_keyctr = $_POST['minreqs_keyctr'] ?? null;
@@ -71,6 +73,7 @@ if (isset($_POST['add_maintenance_criteria_setup'])) {
 
 
 if (isset($_POST['update_maintenance_criteria_setup'])) {
+    endpointRequire($pdo, 'criteria_update');
 
     $keyctr = $_POST['keyctr'];
     $version_keyctr = $_POST['version_keyctr'];
@@ -126,6 +129,7 @@ if (isset($_POST['update_maintenance_criteria_setup'])) {
 
 
 if (isset($_POST['edit_duration'])) {
+    endpointRequire($pdo, 'criteria_update');
 
     $duration = $_POST['duration'] ?? '';
     $is_accepting_response = $_POST['is_accepting_response'] ?? 0;
@@ -155,6 +159,7 @@ if (isset($_POST['edit_duration'])) {
 }
 
 if (isset($_GET['delete_id'])) {
+    endpointRequire($pdo, 'criteria_delete');
     $id = $_GET['delete_id'];
 
     try {
@@ -178,6 +183,7 @@ if (isset($_GET['delete_id'])) {
 }
 
 if (isset($_GET['indicator_id'])) {
+    endpointRequire($pdo, 'criteria_read');
     $indicator_id = trim($_GET['indicator_id']);
 
     try {

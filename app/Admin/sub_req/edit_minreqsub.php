@@ -1,10 +1,12 @@
 <?php
 require_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
 if (isset($_GET['keyctr'])) {
+    endpointRequire($pdo, 'criteria_read');
     $keyctr = $_GET['keyctr'];
 
     $stmt = $pdo->prepare("SELECT * FROM maintenance_area_mininumreqs_sub WHERE keyctr = :keyctr");
@@ -16,6 +18,7 @@ if (isset($_GET['keyctr'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    endpointRequire($pdo, 'criteria_update');
     $keyctr = $_POST['keyctr'];
     $mininumreq_keyctr = $_POST['mininumreq_keyctr'];
     $indicator_keyctr = $_POST['indicator_keyctr'];

@@ -1,6 +1,7 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
@@ -23,6 +24,7 @@ echo '</pre>';
 
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    endpointRequire($pdo, 'criteria_create');
     $cat_code = $_POST['cat_code'];
     $combined_value = $_POST['combined_value'];
     list($area_keyctr, $desc_keyctr) = explode('|', $combined_value);

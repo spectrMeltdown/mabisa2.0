@@ -1,11 +1,13 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 session_start();
 
 $log = new Audit_log($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_area'])) {
+        endpointRequire($pdo, 'criteria_create');
     $area = $_POST['area'];
     $description = $_POST['description'];
     $trail = 'Created at ' . date('Y-m-d H:i:s');

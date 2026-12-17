@@ -7,6 +7,7 @@ require_once '../../../api/logging.php';
 require_once 'user_actions.php';
 require_once '../../../../core/db/db.php';
 require_once '../../../api/audit_log.php';
+require_once __DIR__ . '/../../common/endpoint.php';
 
 header('Content-Type: application/json');
 writeLog('IN VALIDATE');
@@ -21,6 +22,7 @@ try {
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($data['barangay_id'])) {
+    endpointRequire($pdo, 'assessment_submissions_create');
         $barangay_id = $data['barangay_id'];
         $isReverse = !empty($data['isReverse']) ? $data['isReverse'] : null;
         writeLog($isReverse);

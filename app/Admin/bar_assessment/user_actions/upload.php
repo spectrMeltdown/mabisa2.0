@@ -2,6 +2,7 @@
 require_once 'user_actions.php';
 require_once '../../../api/logging.php';
 require_once '../../../../core/db/db.php';
+require_once __DIR__ . '/../../common/endpoint.php';
 require_once __DIR__ . '/../../../../core/common/session.php';
 require_once '../../../api/audit_log.php';
 $useAsFunction = true;
@@ -17,6 +18,7 @@ $barangayAssessment = new User_Actions($pdo);
 $log = new Audit_log($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
+    endpointRequire($pdo, 'assessment_submissions_create');
     if (!isset($_POST['barangay_id'], $_POST['criteria_keyctr'])) {
         echo json_encode(['success' => false, 'message' => 'Missing required parameters.']);
         exit;

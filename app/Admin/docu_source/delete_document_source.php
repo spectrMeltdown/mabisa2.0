@@ -1,7 +1,9 @@
 <?php
 require_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
+endpointRequire($pdo, 'criteria_delete');
 session_start();
 
 $keyctr = $_GET['keyctr'];

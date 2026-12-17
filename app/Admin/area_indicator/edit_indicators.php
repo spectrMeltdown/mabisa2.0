@@ -2,6 +2,7 @@
 session_start();
 require_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 
 $description_stmt = $pdo->query("SELECT DISTINCT keyctr, description FROM maintenance_area_description");
@@ -9,6 +10,7 @@ $descriptions = $description_stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_indicator'])) {
+    endpointRequire($pdo, 'criteria_update');
     $keyctr = $_POST['keyctr']; // Use keyctr instead of indicator_code
     $new_indicator_code = $_POST['new_indicator_code'];
     $area_description = $_POST['area_description'];
@@ -68,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_indicator'])) {
 
 // Fetch existing indicator using keyctr
 if (isset($_GET['keyctr'])) {
+    endpointRequire($pdo, 'criteria_read');
     $keyctr = $_GET['keyctr'];
     $stmt = $pdo->prepare("SELECT * FROM maintenance_area_indicators WHERE keyctr = ?");
     $stmt->execute([$keyctr]);

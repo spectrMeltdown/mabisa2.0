@@ -1,6 +1,7 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
@@ -8,6 +9,7 @@ $description_stmt = $pdo->query("SELECT DISTINCT keyctr, description FROM mainte
 $descriptions = $description_stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_indicator'])) {
+    endpointRequire($pdo, 'criteria_create');
     $area_description = $_POST['area_description'];
     $indicator_code = $_POST['indicator_code'];
     $indicator_description = $_POST['indicator_description'];

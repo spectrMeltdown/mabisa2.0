@@ -1,7 +1,9 @@
 <?php
 require_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
+endpointRequire($pdo, 'criteria_read');
 session_start();
 
 $keyctr = $_GET['keyctr'];
@@ -15,6 +17,7 @@ try {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    endpointRequire($pdo, 'criteria_update');
     $srccode = $_POST['srccode'];
     $srcdesc = $_POST['srcdesc'];
     $trail = 'Modified at ' . date('Y-m-d H:i:s');

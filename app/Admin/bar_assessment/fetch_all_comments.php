@@ -1,7 +1,9 @@
 <?php
 require_once './comments.php';
 require_once '../../../core/db/db.php';
+require_once __DIR__ . '/../common/endpoint.php';
 
+endpointRequire($pdo, 'assessment_comments_read');
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['barangay_id'])) {
     $barangay_id = $_POST['barangay_id'];
     $comments = new Comments($pdo);

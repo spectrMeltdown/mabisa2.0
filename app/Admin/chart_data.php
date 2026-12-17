@@ -1,9 +1,12 @@
 <?php
 require_once '../../core/db/db.php';
+require_once __DIR__ . '/common/endpoint.php';
 require_once 'bar_assessment/responses.php';
 
 header('Content-Type: application/json');
 
+$responses = new Responses($pdo);
+endpointRequire($pdo, 'assessment_submissions_read');
 $responses = new Responses($pdo);
 
 

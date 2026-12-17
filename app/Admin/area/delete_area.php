@@ -1,9 +1,11 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 session_start();
 
 $log = new Audit_log($pdo);
+endpointRequire($pdo, 'criteria_delete');
 
 if (isset($_GET['keyctr'])) {
     $keyctr = $_GET['keyctr'];

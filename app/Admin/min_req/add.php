@@ -1,6 +1,7 @@
 <?php
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
+require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 session_start();
 
@@ -10,6 +11,7 @@ $stmt->execute();
 $indicator_id = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add_minreq'])) {
+        endpointRequire($pdo, 'criteria_create');
     $indicator_keyctr = $_POST['indicator_keyctr'];
     $reqs_code = $_POST['reqs_code'];
     $rel_def = $_POST['relevance'];

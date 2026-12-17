@@ -2,11 +2,13 @@
 require_once 'admin_actions.php';
 require_once '../../../../core/db/db.php';
 require_once __DIR__ . '/../../../../core/common/session.php';
+require_once __DIR__ . '/../../common/endpoint.php';
 $useAsFunction = true; // for send_notif to skip POST processing
 require_once '../../../api/send_notif.php';
 $admin = new Admin_Actions($pdo);
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        endpointRequire($pdo, 'assessment_submissions_approve_disapprove');
         if (isset($_POST['action'], $_POST['file_id'])) {
             $action = $_POST['action'];
             $file_id = $_POST['file_id'];
