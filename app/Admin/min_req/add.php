@@ -11,19 +11,20 @@ $stmt->execute();
 $indicator_id = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add_minreq'])) {
-        endpointRequire($pdo, 'criteria_create');
+    endpointRequire($pdo, 'criteria_create');
     $indicator_keyctr = $_POST['indicator_keyctr'];
     $reqs_code = $_POST['reqs_code'];
     $rel_def = $_POST['relevance'];
     $description = $_POST['description'];
     $sub_mininumreqs = isset($_POST['sub_mininumreqs']) ? 1 : 0;
+    $trail = 'Created at ' . date('Y-m-d H:i:s');
 
     try {
         $pdo->beginTransaction();
-        $sql = "INSERT INTO maintenance_area_mininumreqs (indicator_keyctr, reqs_code, relevance_definition ,description, sub_mininumreqs) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO maintenance_area_mininumreqs (indicator_keyctr, reqs_code, relevance_definition, description, sub_mininumreqs, trail) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $pdo->prepare($sql);
 
-        if ($stmt->execute([$indicator_keyctr, $reqs_code, $rel_def, $description, $sub_mininumreqs])) {
+        if ($stmt->execute([$indicator_keyctr, $reqs_code, $rel_def, $description, $sub_mininumreqs, $trail])) {
             $pdo->commit();
             $log->userLog('Created a new Minimum Requirement with Indicator ID: ' . $indicator_keyctr . ', Requirements Code: ' . $reqs_code . ', Description: ' . $description . ', and Sub Minimum Requirements: ' . $sub_mininumreqs);
             $_SESSION['success'] = "Minimum Requirement created successfully!";

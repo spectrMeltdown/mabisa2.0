@@ -6,24 +6,30 @@ $log = new Audit_log($pdo);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        endpointRequire($pdo, 'criteria_create');
+    endpointRequire($pdo, 'criteria_create');
     $short_def = $_POST['short_def'];
     $description = $_POST['description'];
     $active_yr = $_POST['active_yr'];
     $active_ = isset($_POST['active_']) ? 1 : 0;
+    $duration = isset($_POST['duration']) && trim((string)$_POST['duration']) !== ''
+        ? trim((string)$_POST['duration'])
+        : $active_yr;
+    $isAcceptingResponse = isset($_POST['is_accepting_response']) ? 1 : 0;
     $trail = 'Created at ' . date('Y-m-d H:i:s');
 
     try {
         $pdo->beginTransaction();
 
-        $sql = "INSERT INTO maintenance_criteria_version (short_def, description, active_yr, active_, trail) 
-                VALUES (:short_def, :description, :active_yr, :active_, :trail)";
+        $sql = "INSERT INTO maintenance_criteria_version (short_def, description, active_yr, active_, duration, is_accepting_response, trail) 
+                VALUES (:short_def, :description, :active_yr, :active_, :duration, :is_accepting_response, :trail)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             'short_def' => $short_def,
             'description' => $description,
             'active_yr' => $active_yr,
             'active_' => $active_,
+            'duration' => $duration,
+            'is_accepting_response' => $isAcceptingResponse,
             'trail' => $trail
         ]);
 
@@ -63,6 +69,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <div class="mb-3 form-check">
                         <input type="checkbox" class="form-check-input" name="active_" value="1">
                         <label class="form-check-label">Active</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="is_accepting_response" value="1" checked>
+                        <label class="form-check-label">Accepting responses</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Duration</label>
+                        <input type="text" class="form-control" name="duration" placeholder="Defaults to the active year">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

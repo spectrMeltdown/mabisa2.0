@@ -7,7 +7,7 @@ session_start();
 $log = new Audit_log($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_area'])) {
-        endpointRequire($pdo, 'criteria_create');
+    endpointRequire($pdo, 'criteria_create');
     $area = $_POST['area'];
     $description = $_POST['description'];
     $trail = 'Created at ' . date('Y-m-d H:i:s');
@@ -21,9 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_area'])) {
 
         $keyctr = $pdo->lastInsertId();
 
-        $sql2 = "INSERT INTO maintenance_area_description (keyctr, description) VALUES (:keyctr, :description)";
+        $sql2 = "INSERT INTO maintenance_area_description (keyctr, description, trail) VALUES (:keyctr, :description, :trail)";
         $stmt2 = $pdo->prepare($sql2);
-        $stmt2->execute(['keyctr' => $keyctr, 'description' => $description]);
+        $stmt2->execute(['keyctr' => $keyctr, 'description' => $description, 'trail' => $trail]);
 
         $pdo->commit();
         $log->userLog('Created a New Area: ' . $area . ' with Description: ' . $description);
