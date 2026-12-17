@@ -351,7 +351,10 @@ if (!empty($maintenance_area_description_result)) {
                               </button>
                             <?php endif; ?>
                             <?php if (userHasPerms('criteria_delete', 'gen')): ?>
-                              <a href="../script.php?delete_id=<?php echo $row['keyctr'] ?>" class="btn btn-danger delete-btn">Delete</a>
+                              <form method="POST" action="../script.php" class="d-inline">
+                                <input type="hidden" name="delete_id" value="<?php echo $row['keyctr'] ?>">
+                                <button type="submit" class="btn btn-danger delete-btn">Delete</button>
+                              </form>
                             <?php endif; ?>
                           </td>
                         </tr>
@@ -421,9 +424,9 @@ if (!empty($maintenance_area_description_result)) {
 
     $(document).on("click", ".delete-btn", function(e) {
       e.preventDefault();
-      var url = $(this).attr("href");
+      var form = $(this).closest('form');
       if (confirm("Are you sure you want to delete this category?")) {
-        window.location.href = url;
+        if (form.length) form[0].submit();
       }
     });
 

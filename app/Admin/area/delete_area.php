@@ -5,10 +5,11 @@ require_once __DIR__ . '/../common/endpoint.php';
 session_start();
 
 $log = new Audit_log($pdo);
+endpointRequirePost();
 endpointRequire($pdo, 'criteria_delete');
 
-if (isset($_GET['keyctr'])) {
-    $keyctr = $_GET['keyctr'];
+if (isset($_POST['keyctr'])) {
+    $keyctr = $_POST['keyctr'];
 
     try {
         $pdo->beginTransaction();

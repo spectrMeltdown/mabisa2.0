@@ -115,8 +115,10 @@ unset($_SESSION['success']);
                           <a class="btn btn-primary open-modal mb-2" data-id="<?php echo $row['keyctr']; ?>">
                             Edit
                           </a>
-                          <a href="delete.php?keyctr=<?php echo $row['keyctr']; ?>" class="btn btn-danger delete-btn"
-                            data-id="<?php echo $row['keyctr']; ?>">Delete</a>
+                          <form method="POST" action="delete.php" class="d-inline">
+                            <input type="hidden" name="keyctr" value="<?php echo $row['keyctr']; ?>">
+                            <button type="submit" class="btn btn-danger delete-btn">Delete</button>
+                          </form>
                         </td>
                       </tr>
 
@@ -139,9 +141,9 @@ unset($_SESSION['success']);
 
       $(document).on('click', '.delete-btn', function(e) {
         e.preventDefault();
-        var url = $(this).attr('href');
+        var form = $(this).closest('form');
         if (confirm("Are you sure you want to delete this minimum requirement?")) {
-          window.location.href = url;
+          if (form.length) form[0].submit();
         }
       });
 

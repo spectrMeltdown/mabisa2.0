@@ -72,8 +72,10 @@ unset($_SESSION['success']);
                       <td><?php echo $row['trail'] ?></td>
                       <td>
                         <button class="btn btn-primary edit-btn" data-id="<?php echo $row['code']; ?>">Edit</button>
-                        <a href="delete_category.php?code=<?php echo $row['code']; ?>" class="btn btn-danger delete-btn"
-                          data-id="<?php echo $row['code']; ?>">Delete</a>
+                        <form method="POST" action="delete_category.php" class="d-inline">
+                          <input type="hidden" name="code" value="<?php echo $row['code']; ?>">
+                          <button type="submit" class="btn btn-danger delete-btn">Delete</button>
+                        </form>
                       </td>
                     </tr>
                   <?php endforeach ?>
@@ -97,9 +99,9 @@ unset($_SESSION['success']);
 
       $('.delete-btn').click(function(e) {
         e.preventDefault();
-        var url = $(this).attr('href');
+        var form = $(this).closest('form');
         if (confirm("Are you sure you want to delete this category?")) {
-          window.location.href = url;
+          if (form.length) form[0].submit();
         }
       });
 

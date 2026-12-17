@@ -85,8 +85,10 @@ unset($_SESSION['success']);
                         <a class="btn btn-primary edit-btn" data-id="<?php echo $row['keyctr']; ?>">
                           Edit
                         </a>
-                        <a href="delete_document_source.php?keyctr=<?php echo $row['keyctr']; ?>" class="btn btn-danger delete-btn"
-                          data-id="<?php echo $row['keyctr']; ?>">Delete</a>
+                        <form method="POST" action="delete_document_source.php" class="d-inline">
+                          <input type="hidden" name="keyctr" value="<?php echo $row['keyctr']; ?>">
+                          <button type="submit" class="btn btn-danger delete-btn">Delete</button>
+                        </form>
                       </td>
                     </tr>
 
@@ -116,9 +118,9 @@ unset($_SESSION['success']);
 
       $('.delete-btn').click(function(e) {
         e.preventDefault();
-        var url = $(this).attr('href');
+        var form = $(this).closest('form');
         if (confirm("Are you sure you want to delete this category?")) {
-          window.location.href = url;
+          if (form.length) form[0].submit();
         }
       });
 

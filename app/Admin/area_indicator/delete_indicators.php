@@ -3,11 +3,12 @@ include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
 require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
+endpointRequirePost();
 endpointRequire($pdo, 'criteria_delete');
 session_start();
 
-if (isset($_GET['keyctr'])) {
-    $keyctr = $_GET['keyctr'];
+if (isset($_POST['keyctr'])) {
+    $keyctr = $_POST['keyctr'];
 
     try {
         $pdo->beginTransaction();
