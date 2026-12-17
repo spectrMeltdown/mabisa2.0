@@ -158,6 +158,13 @@ if (isset($_POST['edit_duration'])) {
     }
 }
 
+// the criteria delete is a POST action, a GET request is refused
+if (isset($_GET['delete_id'])) {
+    http_response_code(405);
+    echo 'Invalid request method.';
+    exit;
+}
+
 if (isset($_POST['delete_id'])) {
     endpointRequirePost();
     endpointRequire($pdo, 'criteria_delete');
