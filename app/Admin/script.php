@@ -161,7 +161,7 @@ if (isset($_POST['edit_duration'])) {
 if (isset($_POST['delete_id'])) {
     endpointRequirePost();
     endpointRequire($pdo, 'criteria_delete');
-    $id = $_GET['delete_id'];
+    $id = $_POST['delete_id'];
 
     try {
         $pdo->beginTransaction();
