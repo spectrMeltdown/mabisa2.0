@@ -23,9 +23,16 @@ Status legend: `done` · `in progress` · `open` · `deferred` · `won't do`
   `maintenance_area/db.php` from the history of both the fork and the
   upstream repository. Verified with fresh clones: no sensitive path is left in
   any tree or in any commit.
+  - The fork was deleted and re-created as a standalone repository
+    (`spectrMeltdown/mabisa2.0`), so it is no longer part of the fork network
+    of `badiang/mabisa2.0`. Pushing to `badiang` is blocked locally: the
+    `upstream` remote has no push url and a `pre-push` hook refuses it.
   - **Still open:** the passwords of the accounts that were in the dumps should
     be reset on the live system, and GitHub may still serve the old objects by
     commit id until they are collected.
+  - The branch `1.1.0` is kept on purpose: it is the snapshot of the code
+    before the restructure into `app/`, `core/`, `assets/`, `tools/` and
+    `docs/`. It is read-only history - do not merge it and do not delete it.
 
 ### BL-003 — Verify nested TODO repo does not conflict
 
@@ -158,6 +165,10 @@ Status legend: `done` · `in progress` · `open` · `deferred` · `won't do`
 - **Notes:** A single use code is mailed through Brevo, stored as a hash and
   valid for 15 minutes. The answer never reveals whether an address is
   registered. The mail API key comes from `BREVO_API_KEY`.
+  - **Manual steps for the deployment:** put the Brevo API key into `.env`,
+    verify the sending domain (SPF/DKIM) in the Brevo account and set
+    `MAIL_FROM_EMAIL` / `MAIL_FROM_NAME`. Without the key the recovery flow
+    answers with the generic message and sends nothing.
 
 ## Open questions
 
@@ -169,3 +180,14 @@ Status legend: `done` · `in progress` · `open` · `deferred` · `won't do`
 - **Notes:** `app/api/web_socket.php` (Ratchet) accepts any client that connects.
   It is not started by the app - the announcements use polling - but it needs
   an authentication handshake before it is ever enabled.
+
+### BL-018 — Continuous integration
+
+- **Status:** open
+- **Type:** ci
+- **Added:** 2026-12-17T20:30:00+08:00
+- **Notes:** There is no CI and no test suite yet. A first workflow would
+  lint every PHP file (`php -l`) and every JS file (`node --check`), then boot
+  the database from `docker compose`, apply the schema and the seeds, create
+  an admin and smoke test the pages. That combination would have caught the
+  broken inserts and the missing columns that only showed up at runtime.

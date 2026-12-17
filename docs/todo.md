@@ -30,8 +30,12 @@
 
 ## All non-display files
 
-- [x] add auth & permissions check - every endpoint in `app/api/` requires a session
-      and the matching permission
+- [x] add auth & permissions check
+      - every endpoint in `app/api/` requires a session and the matching permission
+      - the Admin endpoints (criteria maintenance, assessment actions, chart data)
+        are covered by `app/Admin/common/endpoint.php`
+- [x] destructive actions use POST - the delete links are forms now, a GET is
+      refused with 405
 
 ## Dashboard
 
