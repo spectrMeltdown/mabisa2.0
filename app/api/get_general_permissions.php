@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 $useAsImport; // for get_permissions.php
-$disableLogging = true;
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -77,6 +76,6 @@ try {
   writeLog($response);
   echo json_encode($response, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

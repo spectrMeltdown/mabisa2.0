@@ -52,6 +52,6 @@ try {
   // writeLog($result);
   echo json_encode($result, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

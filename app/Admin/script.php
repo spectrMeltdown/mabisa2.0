@@ -5,6 +5,7 @@ $pathPrepend = isset($isInFolder) ? '../' : '';
 require_once $pathPrepend . '../../core/db/db.php';
 require_once(__DIR__ . "/../api/audit_log.php");
 require_once __DIR__ . '/../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/logger.php';
 require_once __DIR__ . '/common/endpoint.php';
 $useAsFunction = true;
 require_once(__DIR__ . "/../api/send_notif.php");
@@ -212,12 +213,12 @@ if (isset($_GET['indicator_id'])) {
         $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (empty($data)) {
-            error_log("No matching records for indicator_id: " . $indicator_id);
+            logWarning('No matching records for the indicator id ' . $indicator_id);
         }
 
         echo json_encode(['data' => $data], JSON_PRETTY_PRINT);
     } catch (PDOException $e) {
-        error_log("DB Error: " . $e->getMessage());
+        logError($e);
         echo json_encode(['error' => htmlspecialchars($e->getMessage())]);
     }
 }

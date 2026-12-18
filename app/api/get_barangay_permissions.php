@@ -3,7 +3,6 @@
 declare(strict_types=1);
 $useAsImport; // for get_permissions.php
 $permsOnly = false;
-// $disableLogging = true; // set to true to disable for this file
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -208,6 +207,6 @@ WHERE urb.user_id = :uid AND r.id = :roleID
   // Return JSON response
   echo json_encode($response, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

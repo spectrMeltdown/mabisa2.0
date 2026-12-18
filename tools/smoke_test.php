@@ -460,6 +460,15 @@ check('the limited user may not read the permissions', $status === 403, "status 
 ]);
 check('the limited user may not delete a user', $status === 403, "status $status");
 
+// An endpoint that fails with a fatal error still answers with a status of
+// 200, so the body has to be checked as well.
+[$status, $body] = http('GET', '/app/api/get_perms.php?type=gen', ['cookie_jar' => $adminJar]);
+check(
+  'the api answers without a php error',
+  $status === 200 && phpErrors($body) === [],
+  $status !== 200 ? "status $status" : implode(', ', phpErrors($body))
+);
+
 // clean up the test user
 $pdo->prepare('DELETE FROM user_global_permissions WHERE user_id = :user_id')->execute([':user_id' => $limitedUserId]);
 $pdo->prepare('DELETE FROM users WHERE id = :id')->execute([':id' => $limitedUserId]);

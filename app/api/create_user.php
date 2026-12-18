@@ -3,7 +3,6 @@
 declare(strict_types=1);
 // ini_set('display_errors', 0); // Disable error display
 // header('Content-Type: application/json');
-// $disableLogging = true; // comment out to disable
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -139,7 +138,7 @@ try {
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }
 

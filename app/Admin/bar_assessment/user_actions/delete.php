@@ -52,7 +52,7 @@ try {
         echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.', 'received_data' => $_POST]);
     }
 } catch (PDOException $e) {
-    writeLog($e);
+    logError($e);
     echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]);
     exit;
 }

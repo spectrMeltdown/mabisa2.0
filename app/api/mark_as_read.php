@@ -29,6 +29,6 @@ try {
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

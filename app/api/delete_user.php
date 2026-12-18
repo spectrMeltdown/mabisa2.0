@@ -78,6 +78,6 @@ try {
   if (isset($pdo) && $pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

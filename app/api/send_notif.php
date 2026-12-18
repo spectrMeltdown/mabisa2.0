@@ -34,7 +34,7 @@ function sendNotif(\PDO $pdo, string $creatorID, string $title, string $message)
     return null;
   } catch (\Throwable $th) {
     if ($pdo->inTransaction()) $pdo->rollBack();
-    writeLog($th);
+    logError($th);
     return (string)$th;
   }
   return null;
@@ -132,7 +132,7 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
     return null;
   } catch (\Throwable $th) {
     if ($pdo->inTransaction()) $pdo->rollBack();
-    writeLog($th);
+    logError($th);
     return (string)$th;
   }
   return null;

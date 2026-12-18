@@ -14,7 +14,6 @@ if (!userHasPerms('users_read', 'gen')) {
 <head>
   <?php
   require_once 'common/head.php';
-  $disableLogging = true; // comment to enable logging
   require_once '../api/logging.php';
   require_once '../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/paths.php';

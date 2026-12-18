@@ -79,6 +79,6 @@ try {
     'genPerms' => $genPerms,
   ], JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

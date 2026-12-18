@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../api/audit_log.php';
+require_once __DIR__ . '/../../../core/common/logger.php';
 
 
 class Comments
@@ -90,7 +91,7 @@ class Comments
             }
             return [];
         } catch (PDOException $e) {
-            error_log('Database error: ' . $e->getMessage());
+            logError($e);
             return [];
         }
     }
@@ -117,7 +118,7 @@ class Comments
             }
             return $allComments;
         } catch (PDOException $e) {
-            error_log('Database error: ' . $e->getMessage());
+            logError($e);
             return [];
         }
     }

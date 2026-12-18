@@ -40,6 +40,6 @@ try {
 
   echo json_encode($userRoles, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }

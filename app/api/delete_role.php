@@ -52,6 +52,6 @@ try {
   $log->userLog('Deleted a Role with ID: ' . $id);
   echo json_encode('Success', JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  writeLog($th);
+  logError($th);
   apiErrorResponse($th);
 }
