@@ -30,7 +30,7 @@ class PubSubServer implements MessageComponentInterface
     $data = json_decode($msg, true);
 
     if (!isset($data['action'])) {
-      $from->send(json_encode(['error' => 'Invalid message format'], JSON_PRETTY_PRINT));
+      $from->send(json_encode(['error' => 'Invalid message format']));
       return;
     }
 
@@ -42,7 +42,7 @@ class PubSubServer implements MessageComponentInterface
         $this->publish($data['topic'], $data['message']);
         break;
       default:
-        $from->send(json_encode(['error' => 'Unknown action'], JSON_PRETTY_PRINT));
+        $from->send(json_encode(['error' => 'Unknown action']));
         break;
     }
   }
@@ -70,7 +70,7 @@ class PubSubServer implements MessageComponentInterface
 
     if (!in_array($client, $this->topics[$topic], true)) {
       $this->topics[$topic][] = $client;
-      $client->send(json_encode(['success' => "Subscribed to $topic"], JSON_PRETTY_PRINT));
+      $client->send(json_encode(['success' => "Subscribed to $topic"]));
       echo "Client {$client->resourceId} subscribed to $topic\n";
     }
   }
@@ -84,7 +84,7 @@ class PubSubServer implements MessageComponentInterface
 
     echo "Publishing message to topic $topic: $message\n";
     foreach ($this->topics[$topic] as $subscriber) {
-      $subscriber->sdend(json_encode(['topic' => $topic, 'message' => $message], JSON_PRETTY_PRINT));
+      $subscriber->sdend(json_encode(['topic' => $topic, 'message' => $message]));
     }
   }
 }

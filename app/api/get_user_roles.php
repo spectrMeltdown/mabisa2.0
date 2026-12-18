@@ -38,7 +38,7 @@ try {
     return $permission == 1;
   });
 
-  echo json_encode($userRoles, JSON_PRETTY_PRINT);
+  echo json_encode($userRoles);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

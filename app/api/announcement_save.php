@@ -73,7 +73,7 @@ try {
     $action = 'Updated an announcement';
   }
 
-  echo json_encode(['id' => $id, 'message' => $action . '.'], JSON_PRETTY_PRINT);
+  echo json_encode(['id' => $id, 'message' => $action . '.']);
 } catch (Exception $e) {
   apiErrorResponse($e);
 }

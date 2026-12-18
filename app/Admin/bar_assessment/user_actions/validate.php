@@ -49,7 +49,7 @@ try {
             echo json_encode(['success' => false, 'message' => 'The submission could not be validated.']);
         }
     } else {
-        echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.', 'received_data' => $data]);
+        echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.']);
     }
 } catch (PDOException $e) {
     logError($e);

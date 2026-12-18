@@ -36,7 +36,7 @@ try {
     }
   }
 
-  echo json_encode($allPermissions, JSON_PRETTY_PRINT);
+  echo json_encode($allPermissions);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

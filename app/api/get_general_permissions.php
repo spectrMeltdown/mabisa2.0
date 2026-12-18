@@ -40,7 +40,7 @@ try {
 
   // super admins are auto granted all permissions
   if (strtolower($role['name']) == 'super admin') {
-    echo json_encode('Super Admin', JSON_PRETTY_PRINT);
+    echo json_encode('Super Admin');
     exit;
   }
 
@@ -74,7 +74,7 @@ try {
 
   writeLog('Final result: ');
   writeLog($response);
-  echo json_encode($response, JSON_PRETTY_PRINT);
+  echo json_encode($response);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

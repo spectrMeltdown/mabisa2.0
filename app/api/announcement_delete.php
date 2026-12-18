@@ -30,7 +30,7 @@ try {
 
   if ($stmt->rowCount() === 0) throw new BadRequestException('That announcement does not exist.');
 
-  echo json_encode(['message' => 'The announcement was deleted.'], JSON_PRETTY_PRINT);
+  echo json_encode(['message' => 'The announcement was deleted.']);
 } catch (Exception $e) {
   apiErrorResponse($e);
 }

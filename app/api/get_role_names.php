@@ -16,7 +16,7 @@ try {
   $sql = "select name from roles";
   $query = $pdo->query($sql);
   $roleNames = $query->fetchAll(PDO::FETCH_ASSOC);
-  echo json_encode($roleNames, JSON_PRETTY_PRINT);
+  echo json_encode($roleNames);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

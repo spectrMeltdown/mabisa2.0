@@ -170,5 +170,5 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
 //   http_response_code(500);
 //   $message = $th->getMessage();
 //   writeLog($message);
-//   echo json_encode($message, JSON_PRETTY_PRINT);
+//   echo json_encode($message);
 // }

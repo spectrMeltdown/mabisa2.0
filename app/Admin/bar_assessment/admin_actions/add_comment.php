@@ -43,8 +43,8 @@ if (!empty($file_id) && !empty($name) && !empty($commentText)) {
     </script>";
     exit;
     // header('Content-Type: application/json');
-    // echo json_encode($result, JSON_PRETTY_PRINT);
+    // echo json_encode($result);
 } else {
     header('Content-Type: application/json');
-    echo json_encode(['error' => 'All parameters (file_id, name, commentText) are required'], JSON_PRETTY_PRINT);
+    echo json_encode(['error' => 'All parameters (file_id, name, commentText) are required']);
 }

@@ -77,7 +77,7 @@ try {
   if (isset($useAsImport)) echo json_encode([
     'barPerms' => $barPerms,
     'genPerms' => $genPerms,
-  ], JSON_PRETTY_PRINT);
+  ]);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

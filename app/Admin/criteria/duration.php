@@ -18,9 +18,6 @@ if (!empty($active_version)) {
     $active_version = [];
 }
 
-echo '<pre>';
-print_r($active_version);
-echo '</pre>';
 ?>
 
 <!DOCTYPE html>

@@ -64,11 +64,11 @@ function apiErrorResponse(Throwable $e): void
 {
   if ($e instanceof ApiException) {
     http_response_code($e->getStatus());
-    echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+    echo json_encode(['error' => $e->getMessage()]);
     return;
   }
 
   logError($e);
   http_response_code(500);
-  echo json_encode(['error' => 'Something went wrong. Please try again.'], JSON_PRETTY_PRINT);
+  echo json_encode(['error' => 'Something went wrong. Please try again.']);
 }

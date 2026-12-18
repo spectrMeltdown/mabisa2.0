@@ -39,7 +39,7 @@ function getUser(string $id)
     writeLog('User not found');
     $user = [];
     $user['error'] = 'deleted';
-    return (isset($customUserID) ? $user :  json_encode($user, JSON_PRETTY_PRINT));
+    return (isset($customUserID) ? $user :  json_encode($user));
     // throw new Exception('User not found');
   }
 
@@ -54,7 +54,7 @@ function getUser(string $id)
     : baseUrl('assets/img/default_profile.svg');
   // temporarily commenting this out because i need it in user-update.php
   // unset($user['role_id']);
-  return (isset($customUserID) ? $user :  json_encode($user, JSON_PRETTY_PRINT));
+  return (isset($customUserID) ? $user :  json_encode($user));
 }
 
 try {

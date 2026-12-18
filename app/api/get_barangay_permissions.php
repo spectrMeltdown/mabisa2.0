@@ -205,7 +205,7 @@ WHERE urb.user_id = :uid AND r.id = :roleID
   // writeLog('Final result was:');
   // writeLog($response);
   // Return JSON response
-  echo json_encode($response, JSON_PRETTY_PRINT);
+  echo json_encode($response);
 } catch (\Throwable $th) {
   logError($th);
   apiErrorResponse($th);

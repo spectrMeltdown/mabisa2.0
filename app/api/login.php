@@ -61,7 +61,7 @@ try {
   //logging
   $log = new Audit_log($pdo, (int)$row['id']);
   $log->userLog('Logged In');
-  echo json_encode($response, JSON_PRETTY_PRINT);
+  echo json_encode($response);
 } catch (Exception $e) {
   apiErrorResponse($e);
 }

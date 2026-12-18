@@ -44,7 +44,7 @@ class Comments
                 'timestamp' => time()
             ];
 
-            $updatedComments = json_encode($comments, JSON_PRETTY_PRINT);
+            $updatedComments = json_encode($comments);
             $updateSql = "UPDATE barangay_assessment_files SET comments = :comments WHERE file_id = :file_id";
             $updateStmt = $this->pdo->prepare($updateSql);
             $updateStmt->bindParam(':comments', $updatedComments, PDO::PARAM_STR);

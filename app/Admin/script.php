@@ -216,7 +216,7 @@ if (isset($_GET['indicator_id'])) {
             logWarning('No matching records for the indicator id ' . $indicator_id);
         }
 
-        echo json_encode(['data' => $data], JSON_PRETTY_PRINT);
+        echo json_encode(['data' => $data]);
     } catch (PDOException $e) {
         logError($e);
         echo json_encode(['error' => 'The data could not be loaded.']);

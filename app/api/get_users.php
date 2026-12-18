@@ -31,7 +31,7 @@ try {
   $currentUserId = currentUserIdOrFail($pdo);
   if (!userHasPermsForUser($pdo, $currentUserId, 'users_read', 'gen')) throw new NotAuthorizedException();
 
-  echo json_encode(getAllUsers(), JSON_PRETTY_PRINT);
+  echo json_encode(getAllUsers());
 } catch (\Throwable $th) {
   apiErrorResponse($th);
 }

@@ -49,7 +49,7 @@ try {
             echo json_encode(['success' => false, 'message' => 'The file could not be deleted.']);
         }
     } else {
-        echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.', 'received_data' => $_POST]);
+        echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.']);
     }
 } catch (PDOException $e) {
     logError($e);

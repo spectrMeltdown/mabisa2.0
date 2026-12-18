@@ -17,9 +17,6 @@ $maintenance_document_source_result = fetchAllData($pdo, "SELECT * FROM `mainten
 
 
 
-echo '<pre>';
-print_r($maintenance_criteria_version_result);
-echo '</pre>';
 ?>
 
 <!DOCTYPE html>

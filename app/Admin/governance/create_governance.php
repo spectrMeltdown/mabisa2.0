@@ -18,9 +18,6 @@ $data = $pdo->query("
 
 $categories = $pdo->query("SELECT * FROM maintenance_category")->fetchAll(PDO::FETCH_ASSOC);
 
-echo '<pre>';
-print_r($data);
-echo '</pre>';
 
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {

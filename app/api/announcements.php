@@ -43,7 +43,7 @@ try {
   $stmt = $pdo->prepare($sql);
   $stmt->execute($params);
 
-  echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC), JSON_PRETTY_PRINT);
+  echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
 } catch (Exception $e) {
   apiErrorResponse($e);
 }
