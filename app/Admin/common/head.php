@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../core/common/paths.php';
+require_once __DIR__ . '/../../../core/common/app.php';
 global $pathPrepend;
 ?>
 <meta charset="utf-8" />
@@ -8,18 +9,12 @@ global $pathPrepend;
 <meta name="description" content="" />
 <meta name="author" content="" />
 
-<?php
-/* 
-the following headers allow:
-- prevention of user info being leaked
-- page refresh when navigating back on browser (to show latest data in tables)
-
-no-cache doesn't really mean totally no cache if you're worried.
-*/
-header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
-header("Cache-Control: post-check=0, pre-check=0", false);
-header("Pragma: no-cache");
-?>
+<!--
+The no-cache headers are sent by the bootstrap (core/common/app.php), before
+the first output of the page. Sending them here would be too late: PHP would
+complain that the headers were already sent, and the warning would end up
+inside the markup and break the head of the page.
+-->
 
 <!-- Favicon -->
 

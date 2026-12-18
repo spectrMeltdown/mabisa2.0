@@ -29,4 +29,40 @@ function configureErrorHandling(): void
   error_reporting(E_ALL);
 }
 
+/**
+ * Sends the no-cache headers.
+ *
+ * They prevent the browser from keeping user information (the pages show
+ * personal data) in its cache, and make a reload show the latest data in the
+ * tables.
+ *
+ * This has to happen before the first output of a page. When it happens
+ * later, PHP complains that the headers were already sent - and the warning
+ * ends up inside the markup, where it breaks the head of the page.
+ */
+function sendNoCacheHeaders(): void
+{
+  if (headers_sent()) {
+    return;
+  }
+  header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+  header('Cache-Control: post-check=0, pre-check=0', false);
+  header('Pragma: no-cache');
+}
+
+/**
+ * Starts the PHP session.
+ *
+ * The session carries the flash messages between a request and the page that
+ * shows them. Several files of a page can ask for it (the page itself and the
+ * endpoint it includes), so it may only be started once.
+ */
+function startPhpSession(): void
+{
+  if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+  }
+}
+
 configureErrorHandling();
+sendNoCacheHeaders();
