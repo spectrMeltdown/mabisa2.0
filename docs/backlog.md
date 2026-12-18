@@ -126,16 +126,3 @@ Last reviewed: 2026-12-18
 - **Notes:** Instead of redirecting to `no_permissions.php`, render the same
   content in place (e.g. on the users page when the user may not use it). The
   URL then stays on the page the user asked for.
-
-## Continuous integration
-
-### BL-018 — Continuous integration
-
-- **Status:** open
-- **Type:** ci
-- **Added:** 2026-12-17T20:30:00+08:00
-- **Notes:** There is no CI and no test suite yet. A first workflow would
-  lint every PHP file (`php -l`) and every JS file (`node --check`), then boot
-  the database from `docker compose`, apply the schema and the seeds, create
-  an admin and smoke test the pages. That combination would have caught the
-  broken inserts and the missing columns that only showed up at runtime.

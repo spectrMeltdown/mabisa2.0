@@ -8,6 +8,16 @@ longer story stays in the git history.
 
 ---
 
+### BL-018 — Continuous integration
+
+- **Type:** ci
+- **Closed:** 2026-12-18 · `b23c639`
+- **Outcome:** `.github/workflows/ci.yml` lints every PHP file (`php -l`) and
+  every JavaScript file (`node --check`), then boots the database with
+  `docker compose`, creates an admin account and runs `tools/smoke_test.php`
+  (54 checks: the unauthenticated surface, the login, every admin page, the
+  write paths and the permission matrix).
+
 ### BL-016 — Account recovery (forgot password)
 
 - **Type:** feat

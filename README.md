@@ -48,6 +48,26 @@ To reset the database from scratch:
 docker compose down -v && docker compose up -d
 ```
 
+## Testing
+
+`tools/smoke_test.php` drives the running app over HTTP and checks the
+database afterwards. It covers the unauthenticated surface, the login, every
+admin page, the write paths and the permission matrix:
+
+```sh
+# the app and the database have to be running
+php -S 0.0.0.0:8000 tools/router.php &
+SMOKE_ADMIN_PASSWORD=... php tools/smoke_test.php
+```
+
+The password is the one from `php tools/create_admin.php`. The script exits
+with 1 when a check fails.
+
+The GitHub workflow in `.github/workflows/ci.yml` runs the same script on every
+push and pull request: it lints all PHP and JavaScript files, starts the
+database with `docker compose`, creates an admin account and runs the smoke
+test.
+
 ## Project layout
 
 | Path         | Contents                                                       |
