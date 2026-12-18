@@ -73,7 +73,7 @@ inside the markup and break the head of the page.
 
 <script src="<?= $pathPrepend ?>assets/js/app.js" defer></script>
 
-<?= isset($customTitle) ? ')' : '<title>mabisa2.0</title>' ?>
+<?= isset($customTitle) ? '' : '<title>mabisa2.0</title>' ?>
 
 <style>
   .unselectable {
