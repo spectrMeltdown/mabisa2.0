@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';

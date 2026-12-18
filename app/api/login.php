@@ -2,10 +2,7 @@
 
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
-// ini_set('display_errors', 0); // Disable error display
-// ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);
-// ini_set('log_errors', 1);    // Enable error logging
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/http.php';

@@ -84,10 +84,6 @@ global $currentUserId;
   <!-- Heading -->
   <div class="sidebar-heading">Barangay Management</div>
   <?php
-  // writeLog('Gen perms was');
-  // writeLog($userGenPerms);
-  // writeLog('bar perms was');
-  // writeLog($userBarPerms);
   // check if gen permissions has any assessment* permissions, or if 'all' is specified, or if barPermissions has entries
   if (userHasPerms('assessment', 'any')):
   ?>

@@ -29,9 +29,6 @@ startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';
 unset($_SESSION['success']);
 
-// echo '<pre>';
-// print_r($data);
-// echo'</pre>';
 ?>
 
 

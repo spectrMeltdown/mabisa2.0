@@ -168,7 +168,6 @@ require_once __DIR__ . '/../../core/common/paths.php';
                 $roles = $query->fetchAll(PDO::FETCH_ASSOC);
                 // If not super admin, then remove option to add a super admin
                 if (!(strtolower($userData['role']) === 'super admin')) {
-                  // echo '<script>console.log("not a super admin!")</script>';
                   writeLog('roles are');
                   writeLog($roles);
                   $roles = array_filter($roles, function ($role) {

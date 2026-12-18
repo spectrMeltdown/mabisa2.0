@@ -27,9 +27,6 @@ JOIN maintenance_area_description AS mai
 $stmt->execute();
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// echo '<pre>';
-// print_r($data);
-// echo'</pre>';
 
 
 // Check for success message

@@ -3,7 +3,6 @@
 // TODO UPDATE THIS
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
@@ -28,11 +27,7 @@ try {
 
   /** @var string */
   $roleName = trim($_POST['role_name']);
-  // writeLog('role name from post');
-  // writeLog($roleName);
   /** @var bool */
-  // writeLog('allow bar from post');
-  // writeLog(gettype($_POST['allow_bar']));
   // tried filter_var, but doesn't work. (bool) also doesn't work. We just have to convert it manually
   writeLog('allow barangay from post');
   writeLog($_POST['allow_bar']);
@@ -41,22 +36,15 @@ try {
   writeLog($allowBar);
   /** @var array */
   $genPerms = json_decode($_POST['genPerms']);
-  // writeLog('genPerms from post');
-  // writeLog($genPerms);
   /** @var array */
   $barPerms = json_decode($_POST['barPerms']);
-  // writeLog('barPerms from post');
-  // writeLog($barPerms);
 
   // cancel if any empty
   if (empty($roleName)) {
-    // writeLog('roleName was empty!');
     throw new BadRequestException('Role name was empty!');
   } else if (!isset($allowBar)) {
-    // writeLog('allowBarangay was empty!');
     throw new BadRequestException('allowBarangay was empty!');
   } else if (empty($barPerms) && $allowBar) {
-    // writeLog('permissions was empty!');
     throw new BadRequestException('no bar perms was given, but allow barangay is true');
   }
 
@@ -66,7 +54,6 @@ try {
   $genSQL = createSQL($genPerms);
 
 
-  // writeLog('SQL was: ' . $sql);
   $barPerms = array_combine(
     array_map(fn($key) => ':' . $key, $barPerms), // append colon to each item
     array_fill(0, count($barPerms), true) // set true for each item

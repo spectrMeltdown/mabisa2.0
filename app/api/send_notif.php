@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once 'has_permissions.php';
@@ -169,6 +168,4 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
 // } catch (\Throwable $th) {
 //   http_response_code(500);
 //   $message = $th->getMessage();
-//   writeLog($message);
-//   echo json_encode($message);
 // }

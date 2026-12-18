@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -145,10 +144,6 @@ JOIN permissions p ON urb.permission_id = p.id
     $stmt->execute([':id' => $id]);
     $oldPerms = $stmt->fetchAll();
     // some logging
-    // writeLog('BAR PERM IDs WAS');
-    // writeLog($urbPerms);
-    // writeLog('BAR PERMS WAS');
-    // writeLog($barPerms);
 
     // update bar perms
     updateMultiBarPerms($pdo, $urbPerms, array_keys($barPerms), $oldPerms, $allPerms, (int)$id);
@@ -262,8 +257,6 @@ WHERE urb.permission_id IN ($placeholders) AND urb.user_id = ?;
   foreach ($compiledNewPerms as $barangayID => $indicators) {
     // loop indicators per barangay
     foreach ($indicators as $indicatorID => $permissions) {
-      // writeLog('urb result is: ');
-      // writeLog($urbRes);
       foreach ($urbPerms as $entry) {
         if ($entry['brgyid'] == $barangayID && $entry['indid'] == $indicatorID) {
           writeLog('Updating: ' . $barangayID . ' ' . $indicatorID);

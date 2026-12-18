@@ -55,8 +55,6 @@ try {
 
   // remove allow barangay from the perms
   $roleGenPerms = array_filter($roleGenPerms, fn($value, $perm) => !str_contains($perm, 'allow') && !str_contains($perm, 'bar') && $value == 1, ARRAY_FILTER_USE_BOTH);
-  // writeLog('after filter: ');
-  // writeLog($roleGenPerms);
   $response['available'] = array_keys($roleGenPerms);
   if ($userID != null) {
     $sql = 'SELECT * FROM permissions p JOIN user_global_permissions ur ON ur.permissions_id = p.id WHERE ur.user_id = :id LIMIT 1';

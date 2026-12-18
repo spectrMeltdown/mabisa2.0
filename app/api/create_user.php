@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 // header('Content-Type: application/json');
 require_once 'logging.php';
 require_once '../../core/db/db.php';
@@ -17,7 +16,6 @@ try {
   $currentUserId = currentUserIdOrFail($pdo);
   if (!userHasPermsForUser($pdo, $currentUserId, 'users_create', 'gen')) throw new NotAuthorizedException();
   writeLog('IN CREATE USER');
-  // writeLog($_POST);
   // exit;
   if (empty($_POST['details'])) throw new BadRequestException('Details missing.');
   /** @var array */
@@ -87,7 +85,6 @@ try {
       }
       $compiledPerms[$barangayID][$indicatorID][] = $permissionCol;
     }
-    // writeLog($compiledPerms);
     foreach ($compiledPerms as $barangayID => $indicators) {
       foreach ($indicators as $indicatorID => $permissions) {
         $newPermissionID = insertPermissions($pdo, $permissions, true);
@@ -131,8 +128,6 @@ try {
     //   }
     // }
   }
-  // writeLog('Execution permissions was: ');
-  // writeLog($permissions);
   $pdo->commit();
 } catch (\Throwable $th) {
   if ($pdo->inTransaction()) {
@@ -165,7 +160,6 @@ function insertPermissions($pdo, $permissions, $appendAssessment = false): int
   // remove all newlines (if any)
   str_replace('\n', '', $sql);
 
-  // writeLog('SQL was: ' . $sql);
   $permissions = array_combine(
     array_map(fn($key) => ':' . $key, $permissions), // append colon to each item
     array_fill(0, count($permissions), true) // set true for each item

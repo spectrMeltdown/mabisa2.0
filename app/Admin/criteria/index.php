@@ -118,9 +118,6 @@ if (!empty($maintenance_area_description_result)) {
 
 
 
-// echo '<pre>';
-// print_r($data);
-// echo '</pre>';
 ?>
 
 <!DOCTYPE html>

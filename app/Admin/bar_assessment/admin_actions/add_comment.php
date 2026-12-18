@@ -18,8 +18,6 @@ $commentText = $_POST['commentText'] ?? '';
 $bid = $_POST['bid'] ?? '';
 $iid = $_POST['iid'] ?? '';
 $expand = $_POST['expand'];
-// writeLog('bid was ' . $bid);
-// writeLog('iid was ' . $iid);
 
 if (!empty($file_id) && !empty($name) && !empty($commentText)) {
     $result = $comments->add_comment($file_id, $name, $commentText);
@@ -43,7 +41,6 @@ if (!empty($file_id) && !empty($name) && !empty($commentText)) {
     </script>";
     exit;
     // header('Content-Type: application/json');
-    // echo json_encode($result);
 } else {
     header('Content-Type: application/json');
     echo json_encode(['error' => 'All parameters (file_id, name, commentText) are required']);

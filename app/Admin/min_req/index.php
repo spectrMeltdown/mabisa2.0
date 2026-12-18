@@ -16,9 +16,6 @@ $stmt->execute();
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
-// echo '<pre>';
-// print_r($data);
-// echo '</pre>';
 
 startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';

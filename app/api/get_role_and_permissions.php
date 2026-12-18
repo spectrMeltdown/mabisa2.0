@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -26,8 +25,6 @@ try {
   $query->execute([':id' => $_POST['id']]);
   $result['role'] = $query->fetch(PDO::FETCH_ASSOC);
 
-  // writeLog('Result with role was: ');
-  // writeLog($result);
 
   // get the general permissions
   $sql = 'select * from permissions where id = :id limit 1';
@@ -48,8 +45,6 @@ try {
   $result['barPerms'] = $result['bar_perms'];
   $result['genPerms'] = $result['gen_perms'];
 
-  // writeLog('Result was: ');
-  // writeLog($result);
   echo json_encode($result);
 } catch (\Throwable $th) {
   logError($th);

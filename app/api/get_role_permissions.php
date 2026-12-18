@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// ini_set('display_errors', 0); // Disable error display
 if (isset($useAsImport)) require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
@@ -60,15 +59,11 @@ try {
   if ($truePerms) {
     if ($barPerms) {
       $barPerms = array_filter($barPerms, function ($perm) {
-        // writeLog('Permission is:');
-        // writeLog($permission);
         return $perm == 1;
       });
     }
     if ($genPerms) {
       $genPerms = array_filter($genPerms, function ($perm) {
-        // writeLog('Permission is:');
-        // writeLog($permission);
         return $perm == 1;
       });
     }

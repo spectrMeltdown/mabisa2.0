@@ -7,8 +7,6 @@ function updatePerms(\PDO $pdo, int|string|null $permID, array $newPerms, array 
   $sql = 'update permissions set';
   writeLog('Perm id!');
   writeLog($permID);
-  // writeLog('New perms is set to: ');
-  // writeLog($newPerms);
 
   $execute = [];
   if ($createPermIfNone && empty($permID)) {

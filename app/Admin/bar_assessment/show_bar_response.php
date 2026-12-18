@@ -114,9 +114,6 @@ if ($barangay_id) {
     $data = [];
     $barangay_name = 'Unknown';
 }
-// echo '<pre>';
-// print_r($complete);
-// echo '</pre>';
 startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';
 unset($_SESSION['success']);

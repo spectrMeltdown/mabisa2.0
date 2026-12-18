@@ -33,8 +33,6 @@ try {
   $stmt->execute([':id' => $roleID]);
   $allowBarangay = $stmt->fetch(PDO::FETCH_ASSOC)['allow_bar'];
 
-  // writeLog('allow barangay is: ');
-  // writeLog($allowBarangay);
 
   // exit if the role doesn't allow barangay assignments
   if ($allowBarangay != 1) exit;
@@ -43,8 +41,6 @@ try {
   $sql = "SELECT brgyid, brgyname FROM refbarangay";
   $stmt = $pdo->query($sql);
   $barangays = $stmt->fetchAll(PDO::FETCH_ASSOC);
-  // writeLog('Barangays was:');
-  // writeLog($barangays);
 
   // get all permissions that start with "assessment"
   $allPermissions = getPermTableNames($pdo, 'assessment');
@@ -67,8 +63,6 @@ try {
 
   // filter out duplicate indicators
 
-  // writeLog('active indicators was: ');
-  // writeLog($activeIndicators);
 
   /* 
   Fetch taken permissions by other users in user_barangay_permissions (assessment)
@@ -96,13 +90,9 @@ WHERE urb.user_id != :uid AND r.id = :roleID
     $iid = $row['indid'];
     // remove int values (like p.id)
     unset($row['brgyid'], $row['indid'], $row['id'], $row['last_modified']);
-    // writeLog('Filtered row');
-    // writeLog($filteredRow);
 
     // get assessment perms
     $assessmentData = array_keys(array_filter($row, fn($v, $k) => str_contains($k, 'assessment') && $v == 1, ARRAY_FILTER_USE_BOTH));
-    // writeLog('assessment data row');
-    // writeLog($assessmentData);
 
     // filter out 
     // if (!isset($takenAssessment[$bid][$iid])) $takenAssessment[$bid][$iid] = [];
@@ -139,18 +129,12 @@ WHERE urb.user_id = :uid AND r.id = :roleID
     $stmt = $pdo->prepare($sql);
     $stmt->execute([':uid' => $userID, ':roleID' => $roleID]);
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-      // writeLog('original row');
-      // writeLog($row);
       $bid = $row['brgyid'];
       $iid = $row['indid'];
       // remove int values (like p.id)
       unset($row['brgyid'], $row['indid'], $row['id'], $row['last_modified']);
-      // writeLog('Filtered row');
-      // writeLog($filteredRow);
       // get assessment perms
       $assessmentData = array_keys(array_filter($row, fn($v, $k) => str_contains($k, 'assessment') && $v == 1, ARRAY_FILTER_USE_BOTH));
-      // writeLog('assessment data row');
-      // writeLog($assessmentData);
       // if (!isset($userAssessmentPerms[$bid][$iid])) $userAssessmentPerms[$bid][$iid] = [];
       $userAssessmentPerms[$bid][$iid] = $assessmentData;
     }
@@ -167,8 +151,6 @@ WHERE urb.user_id = :uid AND r.id = :roleID
       // $takenPermissions = $takenAssessment[$barangay['brgyid']][$indicator['id']] ?? [];
       $takenPermissions = [];
       $curUserPerms = $userAssessmentPerms[$barangay['brgyid']][$indicator['id']] ?? [];
-      // writeLog('Taken permissions after: ');
-      // writeLog($takenPermissions);
 
       writeLog('ROW RESULT:');
       writeLog($barangay);
@@ -202,8 +184,6 @@ WHERE urb.user_id = :uid AND r.id = :roleID
     }
   }
 
-  // writeLog('Final result was:');
-  // writeLog($response);
   // Return JSON response
   echo json_encode($response);
 } catch (\Throwable $th) {

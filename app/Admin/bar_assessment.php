@@ -90,7 +90,6 @@ $is_accepting = isset($version['is_accepting_response']) ? ($version['is_accepti
                                                     echo "<td> Failed </td>";
                                                 }
                                                 echo "</tr>";
-                                                // echo "<td>" . $isPassed . "</td>";
                                             }
                                         }
                                         ?>

@@ -116,7 +116,6 @@ require_once __DIR__ . '/../../core/common/paths.php';
                               join maintenance_area_indicators mai ON mai.keyctr = urb.indicator_id
                               where urb.user_id = :id"
                               );
-                              // writeLog($userData);
                               $query->execute([':id' => $row['id']]);
                               if ($query->rowCount() <= 0) {
                                 echo 'N/A';
