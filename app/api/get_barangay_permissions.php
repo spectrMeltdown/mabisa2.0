@@ -8,15 +8,16 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once 'get_all_perm_cols.php';
 require_once 'get_role_permissions.php'; // gets the role permissions
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
-  if (empty($_POST['role_id'])) throw new Exception('Invalid ID.');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request.');
+  if (empty($_POST['role_id'])) throw new BadRequestException('Invalid ID.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new NotAuthorizedException();
   if ($_POST['role_id'] == '') die;
   $result = [];
 
@@ -207,8 +208,6 @@ WHERE urb.user_id = :uid AND r.id = :roleID
   // Return JSON response
   echo json_encode($response, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  http_response_code(500);
-  $message = $th->getMessage();
   writeLog($th);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }

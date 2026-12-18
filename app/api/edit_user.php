@@ -6,14 +6,15 @@ declare(strict_types=1);
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once '../api/audit_log.php';
 require_once 'update_perms.php';
 require_once 'get_all_perm_cols.php';
 $log = new Audit_log($pdo);
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request method.');
-  if (empty($_POST['details']['id']) && empty($_POST['id'])) throw new Exception('No ID given.');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request method.');
+  if (empty($_POST['details']['id']) && empty($_POST['id'])) throw new BadRequestException('No ID given.');
   // get post vars
   /** @var array */
   $details = empty($_POST['details']) ? [] : $_POST['details'];
@@ -27,7 +28,7 @@ try {
   $id = empty($details['id'])
     ? (empty($_POST['id']) ? null : $_POST['id'])
     : $details['id'];
-  if (empty($id)) throw new Exception('No ID given.');
+  if (empty($id)) throw new BadRequestException('No ID given.');
   /** @var string */
   $fullName  = !empty($details['fullName'])
     ? trim($details['fullName'])
@@ -60,7 +61,7 @@ try {
   // account needs the users_update permission.
   $currentUserId = currentUserIdOrFail($pdo);
   if ((int)$id !== $currentUserId && !userHasPermsForUser($pdo, $currentUserId, 'users_update', 'gen')) {
-    throw new Exception('Not authorized.');
+    throw new NotAuthorizedException();
   }
 
   // initialize other vars
@@ -196,9 +197,8 @@ JOIN permissions p ON urb.permission_id = p.id
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  http_response_code(500);
   writeLog($th);
-  echo json_encode($th->getMessage(), JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }
 
 function updateMultiBarPerms(\PDO $pdo, array $urbPerms, array $newPerms, array $oldPerms, array $allPerms, int $userID)

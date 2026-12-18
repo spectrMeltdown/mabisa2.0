@@ -12,15 +12,16 @@ require_once __DIR__ . '/../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/session.php';
 require_once __DIR__ . '/../../core/common/permissions.php';
 require_once __DIR__ . '/../../core/common/paths.php';
+require_once __DIR__ . '/../../core/common/api.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new Exception('Invalid request method.');
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new BadRequestException('Invalid request method.');
 
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!isSuperAdmin($pdo, $currentUserId)) throw new Exception('Not authorized.');
+  if (!isSuperAdmin($pdo, $currentUserId)) throw new NotAuthorizedException();
 
   $id = isset($_POST['id']) && $_POST['id'] !== '' ? (int)$_POST['id'] : null;
   $title = trim((string)($_POST['title'] ?? ''));
@@ -30,9 +31,9 @@ try {
   $startsAt = trim((string)($_POST['starts_at'] ?? ''));
   $endsAt = trim((string)($_POST['ends_at'] ?? ''));
 
-  if ($title === '') throw new Exception('The title is required.');
-  if ($body === '') throw new Exception('The body is required.');
-  if ($type !== 'general' && $type !== 'critical') throw new Exception('Invalid announcement type.');
+  if ($title === '') throw new BadRequestException('The title is required.');
+  if ($body === '') throw new BadRequestException('The body is required.');
+  if ($type !== 'general' && $type !== 'critical') throw new BadRequestException('Invalid announcement type.');
 
   $startsAtValue = $startsAt === '' ? null : date('Y-m-d H:i:s', strtotime($startsAt));
   $endsAtValue = $endsAt === '' ? null : date('Y-m-d H:i:s', strtotime($endsAt));
@@ -74,6 +75,5 @@ try {
 
   echo json_encode(['id' => $id, 'message' => $action . '.'], JSON_PRETTY_PRINT);
 } catch (Exception $e) {
-  http_response_code(403);
-  echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+  apiErrorResponse($e);
 }

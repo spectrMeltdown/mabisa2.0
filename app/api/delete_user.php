@@ -5,18 +5,19 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once '../api/audit_log.php';
 
 $log = new Audit_log($pdo);
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request');
 
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'users_delete', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'users_delete', 'gen')) throw new NotAuthorizedException();
 
-  if (empty($_POST['id'])) throw new Exception('Missing user ID.');
+  if (empty($_POST['id'])) throw new BadRequestException('Missing user ID.');
 
   /** @var int */
   $userId = (int)trim($_POST['id']);
@@ -39,7 +40,7 @@ try {
   $stmt = $pdo->prepare($sql);
   $stmt->execute([':id' => $userId]);
   if ((int)$stmt->fetchColumn() === 0) {
-    throw new Exception('You are the last admin. Your account cannot be deleted.');
+    throw new BadRequestException('You are the last admin. Your account cannot be deleted.');
   }
 
   $pdo->beginTransaction();
@@ -77,7 +78,6 @@ try {
   if (isset($pdo) && $pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  http_response_code(403); // Forbidden
   writeLog($th);
-  echo 'An error occurred: ' . $th->getMessage();
+  apiErrorResponse($th);
 }

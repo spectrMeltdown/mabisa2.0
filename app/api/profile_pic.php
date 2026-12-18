@@ -9,6 +9,7 @@ declare(strict_types=1);
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/paths.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once 'logging.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
@@ -22,8 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 try {
   $userId = currentUserIdOrFail($pdo);
 } catch (\Throwable $th) {
-  http_response_code(403); // Forbidden
-  echo json_encode(['error' => $th->getMessage()], JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
   exit;
 }
 

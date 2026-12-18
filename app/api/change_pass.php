@@ -8,13 +8,14 @@ ini_set('display_startup_errors', 1);
 require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once '../api/audit_log.php';
 
 try {
   writeLog('IN CHANGE PASS');
-  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new Exception('Invalid request method');
-  if (empty($_POST['newPass'])) throw new Exception('New password cannot be empty.');
-  if (empty($_POST['oldPass'])) throw new Exception('Current password cannot be empty.');
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new BadRequestException('Invalid request method');
+  if (empty($_POST['newPass'])) throw new BadRequestException('New password cannot be empty.');
+  if (empty($_POST['oldPass'])) throw new BadRequestException('Current password cannot be empty.');
 
   // get variables
   $newPass = trim($_POST['newPass']);
@@ -28,10 +29,10 @@ try {
   writeLog('user data is: ');
   writeLog($uData);
   $curPass = $uData['password'];
-  if (!($execResult && password_verify($oldPass, $curPass))) throw new Exception('Current password is incorrect.');
+  if (!($execResult && password_verify($oldPass, $curPass))) throw new BadRequestException('Current password is incorrect.');
 
   // check if old pass matches new pass, throw exception
-  if ($newPass == $oldPass) throw new Exception('Current and New password cannot be the same.');
+  if ($newPass == $oldPass) throw new BadRequestException('Current and New password cannot be the same.');
 
   // update the password
   $pdo->beginTransaction();
@@ -44,7 +45,6 @@ try {
   $log->userLog('User ' . $uData['username'] . ' changed password.');
 } catch (Exception $e) {
   if ($pdo->inTransaction()) $pdo->rollBack();
-  http_response_code(500); // Set HTTP 500 response code
   writeLog($e);
-  echo json_encode($e->getMessage(), JSON_PRETTY_PRINT);
+  apiErrorResponse($e);
 }

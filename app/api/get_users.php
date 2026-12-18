@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once 'get_role_name.php';
 
 function getAllUsers(): array
@@ -28,10 +29,9 @@ function getAllUsers(): array
 try {
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'users_read', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'users_read', 'gen')) throw new NotAuthorizedException();
 
   echo json_encode(getAllUsers(), JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  http_response_code(403); // Forbidden
-  echo json_encode(['error' => $th->getMessage()], JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }

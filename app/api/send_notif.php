@@ -140,7 +140,7 @@ function sendNotifBar(\PDO $pdo, string $creatorID, string $title, string $messa
 
 // if (isset($useAsFunction)) return;
 // try {
-//   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+//   if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request.');
 //   // redirect if logged out
 //   if (empty($_COOKIE['id'])) {
 //     header('location: ' . $_SERVER['HTTP_HOST'] . '/Admin/logged_out');

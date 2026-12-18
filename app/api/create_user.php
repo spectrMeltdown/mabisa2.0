@@ -8,18 +8,19 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'users_create', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'users_create', 'gen')) throw new NotAuthorizedException();
   writeLog('IN CREATE USER');
   // writeLog($_POST);
   // exit;
-  if (empty($_POST['details'])) throw new Exception('Details missing.');
+  if (empty($_POST['details'])) throw new BadRequestException('Details missing.');
   /** @var array */
   $details = $_POST['details'];
 
@@ -138,10 +139,8 @@ try {
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  http_response_code(500);
-  $message = $th->getMessage();
   writeLog($th);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }
 
 // expects a column names $permissions

@@ -9,6 +9,7 @@ require_once __DIR__ . '/../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/session.php';
 require_once __DIR__ . '/../../core/common/permissions.php';
 require_once __DIR__ . '/../../core/common/paths.php';
+require_once __DIR__ . '/../../core/common/api.php';
 
 $isGetMethod = $_SERVER['REQUEST_METHOD'] === 'GET';
 
@@ -19,13 +20,13 @@ function getUser(string $id)
   global $customUserID;
 
   if (!isset($_GET['id']) && !$isGetMethod) {
-    throw new Exception('No id provided!');
+    throw new BadRequestException('No id provided!');
   }
 
   if ($id === 'self') {
     // "self" means the user of the current session.
     $currentUserId = currentUserId($pdo);
-    if ($currentUserId === null) throw new Exception('Not logged in.');
+    if ($currentUserId === null) throw new NotLoggedInException();
     $id = (string)$currentUserId;
   }
 
@@ -58,7 +59,7 @@ function getUser(string $id)
 
 try {
   if (!$isGetMethod && !isset($customUserID)) {
-    throw new Exception('Invalid request method');
+    throw new BadRequestException('Invalid request method');
   }
   if (isset($customUserID)) {
     global $userData;
@@ -69,12 +70,11 @@ try {
     $currentUserId = currentUserIdOrFail($pdo);
     $requestedId = (int)($_GET['id'] ?? 0);
     if ($requestedId !== $currentUserId && !userHasPermsForUser($pdo, $currentUserId, 'users_read', 'gen')) {
-      throw new Exception('Not authorized.');
+      throw new NotAuthorizedException();
     }
     echo getUser($_GET['id']);
   }
 } catch (Exception $e) {
   writeLog($e);
-  http_response_code(500); // Set HTTP 500 response code
-  echo json_encode($e->getMessage(), JSON_PRETTY_PRINT);
+  apiErrorResponse($e);
 }

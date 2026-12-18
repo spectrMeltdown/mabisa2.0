@@ -26,13 +26,13 @@ const RESET_CODE_TTL = 900;
 const RESET_CODE_MAX_ATTEMPTS = 5;
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new Exception('Invalid request method.');
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new BadRequestException('Invalid request method.');
 
   $action = (string)($_POST['action'] ?? '');
   $email = trim((string)($_POST['email'] ?? ''));
 
   if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    throw new Exception('Please enter a valid email address.');
+    throw new BadRequestException('Please enter a valid email address.');
   }
 
   // The user of the address, if there is one.
@@ -98,17 +98,17 @@ try {
       $reset = $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    if (!$reset) throw new Exception('That code is not valid.');
+    if (!$reset) throw new BadRequestException('That code is not valid.');
     if (strtotime((string)$reset['expires_at']) <= time()) {
-      throw new Exception('That code has expired. Please request a new one.');
+      throw new BadRequestException('That code has expired. Please request a new one.');
     }
     if ((int)$reset['attempts'] >= RESET_CODE_MAX_ATTEMPTS) {
-      throw new Exception('Too many attempts. Please request a new code.');
+      throw new BadRequestException('Too many attempts. Please request a new code.');
     }
     if (!hash_equals((string)$reset['code_hash'], hash('sha256', $code))) {
       $stmt = $pdo->prepare('UPDATE password_resets SET attempts = attempts + 1 WHERE id = :id');
       $stmt->execute([':id' => $reset['id']]);
-      throw new Exception('That code is not valid.');
+      throw new BadRequestException('That code is not valid.');
     }
 
     echo json_encode(['message' => 'Code accepted.']);
@@ -119,8 +119,8 @@ try {
     $code = trim((string)($_POST['code'] ?? ''));
     $newPass = (string)($_POST['newPass'] ?? '');
 
-    if ($code === '' || !ctype_digit($code)) throw new Exception('Please enter the code from the email.');
-    if (strlen($newPass) < 8) throw new Exception('The new password must be at least 8 characters long.');
+    if ($code === '' || !ctype_digit($code)) throw new BadRequestException('Please enter the code from the email.');
+    if (strlen($newPass) < 8) throw new BadRequestException('The new password must be at least 8 characters long.');
 
     $reset = null;
     if ($user) {
@@ -133,20 +133,20 @@ try {
       $reset = $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    if (!$reset) throw new Exception('That code is not valid.');
+    if (!$reset) throw new BadRequestException('That code is not valid.');
 
     if (strtotime((string)$reset['expires_at']) <= time()) {
-      throw new Exception('That code has expired. Please request a new one.');
+      throw new BadRequestException('That code has expired. Please request a new one.');
     }
 
     if ((int)$reset['attempts'] >= RESET_CODE_MAX_ATTEMPTS) {
-      throw new Exception('Too many attempts. Please request a new code.');
+      throw new BadRequestException('Too many attempts. Please request a new code.');
     }
 
     if (!hash_equals((string)$reset['code_hash'], hash('sha256', $code))) {
       $stmt = $pdo->prepare('UPDATE password_resets SET attempts = attempts + 1 WHERE id = :id');
       $stmt->execute([':id' => $reset['id']]);
-      throw new Exception('That code is not valid.');
+      throw new BadRequestException('That code is not valid.');
     }
 
     $pdo->beginTransaction();
@@ -170,7 +170,7 @@ try {
     exit;
   }
 
-  throw new Exception('Unknown action.');
+  throw new BadRequestException('Unknown action.');
 } catch (Exception $e) {
   http_response_code(400);
   echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);

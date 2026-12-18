@@ -10,17 +10,18 @@ require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
 require_once '../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once 'has_permissions.php';
 require_once '../api/audit_log.php';
 
 $log = new Audit_log($pdo);
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request.');
   // the endpoint may only be used by a logged in user
-  if (currentUserId($pdo) === null) throw new Exception('Not logged in.');
+  if (currentUserId($pdo) === null) throw new NotLoggedInException();
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_create', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_create', 'gen')) throw new NotAuthorizedException();
   // redirect if not granted permission
   // if (hasPermission()) {
   // }
@@ -50,13 +51,13 @@ try {
   // cancel if any empty
   if (empty($roleName)) {
     // writeLog('roleName was empty!');
-    throw new Exception('Role name was empty!');
+    throw new BadRequestException('Role name was empty!');
   } else if (!isset($allowBar)) {
     // writeLog('allowBarangay was empty!');
-    throw new Exception('allowBarangay was empty!');
+    throw new BadRequestException('allowBarangay was empty!');
   } else if (empty($barPerms) && $allowBar) {
     // writeLog('permissions was empty!');
-    throw new Exception('no bar perms was given, but allow barangay is true');
+    throw new BadRequestException('no bar perms was given, but allow barangay is true');
   }
 
   // insert permissions first to get the id 
@@ -109,10 +110,8 @@ try {
   $log->userLog('Created a New Role: '.$roleName);//logging
   // blank means everything went well
 } catch (\Throwable $th) {
-  http_response_code(500);
-  $message = $th->getMessage();
-  writeLog($message);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  writeLog($th);
+  apiErrorResponse($th);
 }
 
 function createSQL(array $permissions): string

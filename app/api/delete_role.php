@@ -7,15 +7,16 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
 
 try {
-  if (!$_SERVER['REQUEST_METHOD'] == 'POST') throw new Exception('Invalid request.');
-  if (empty($_POST['id'])) throw new Exception('id not found.');
+  if (!$_SERVER['REQUEST_METHOD'] == 'POST') throw new BadRequestException('Invalid request.');
+  if (empty($_POST['id'])) throw new BadRequestException('id not found.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_delete', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_delete', 'gen')) throw new NotAuthorizedException();
 
   // get pdo
   global $pdo;
@@ -51,7 +52,6 @@ try {
   $log->userLog('Deleted a Role with ID: ' . $id);
   echo json_encode('Success', JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  http_response_code(500);
   writeLog($th);
-  echo json_encode($th->getMessage(), JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }

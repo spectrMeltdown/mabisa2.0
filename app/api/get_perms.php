@@ -6,17 +6,22 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] !== 'GET') throw new Exception('Invalid request.');
-  if (empty($_GET['type'])) throw new Exception('No selection.');
+  if ($_SERVER['REQUEST_METHOD'] !== 'GET') throw new BadRequestException('Invalid request.');
+  if (empty($_GET['type'])) throw new BadRequestException('No selection.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new NotAuthorizedException();
   global $pdo;
 
   /** @var string */
   $type = $_GET['type'];
+
+  if ($type !== 'gen' && $type !== 'bar') {
+    throw new BadRequestException('Invalid selection');
+  }
 
   // get perms
   $sql = "describe permissions;";
@@ -24,30 +29,15 @@ try {
   if ($query->rowCount() <= 0) throw new Exception('describe permissions didn\'t return anything');
   $perms = $query->fetchAll();
 
-  switch ($type) {
-    case $type !== 'gen':
-      foreach ($perms as $perm) {
-        if (str_contains($col['Field'], 'assessment')) {
-          $allPermissions[] = $col['Field'];
-        }
-      }
-      echo json_encode($rolePermissions, JSON_PRETTY_PRINT);
-      break;
-    case $type !== 'bar':
-      while ($col = $query->fetch(PDO::FETCH_ASSOC)) {
-        if (str_contains($col['Field'], 'assessment')) {
-          $allPermissions[] = $col['Field'];
-        }
-      }
-      echo json_encode($rolePermissions, JSON_PRETTY_PRINT);
-      break;
-    default:
-      // cancel if incorrect selection made
-      throw new Exception('Invalid selection');
+  $allPermissions = [];
+  foreach ($perms as $col) {
+    if (str_contains($col['Field'], 'assessment')) {
+      $allPermissions[] = $col['Field'];
+    }
   }
+
+  echo json_encode($allPermissions, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  http_response_code(500);
-  $message = $th->getMessage();
-  writeLog($message);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  writeLog($th);
+  apiErrorResponse($th);
 }

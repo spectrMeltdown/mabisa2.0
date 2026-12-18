@@ -6,13 +6,14 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new Exception('Invalid request.');
-  if (empty($_POST['id'])) throw new Exception('Invalid id.');
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new BadRequestException('Invalid request.');
+  if (empty($_POST['id'])) throw new BadRequestException('Invalid id.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_read', 'gen')) throw new NotAuthorizedException();
   global $pdo;
 
   // result var
@@ -51,8 +52,6 @@ try {
   // writeLog($result);
   echo json_encode($result, JSON_PRETTY_PRINT);
 } catch (\Throwable $th) {
-  http_response_code(500);
-  $message = $th->getMessage();
-  writeLog($message);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  writeLog($th);
+  apiErrorResponse($th);
 }

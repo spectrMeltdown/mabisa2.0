@@ -7,11 +7,12 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 
 writeLog('IN MARK READ');
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'GET') throw new Exception('Invalid request.');
-  if (empty($_GET['id'])) throw new Exception('ID missing.');
+  if ($_SERVER['REQUEST_METHOD'] != 'GET') throw new BadRequestException('Invalid request.');
+  if (empty($_GET['id'])) throw new BadRequestException('ID missing.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
 
@@ -28,8 +29,6 @@ try {
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  http_response_code(500);
-  $message = $th->getMessage();
   writeLog($th);
-  echo json_encode($message, JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }

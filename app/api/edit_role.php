@@ -9,16 +9,17 @@ require_once 'logging.php';
 require_once '../../core/db/db.php';
 require_once '../../core/common/session.php';
 require_once '../../core/common/permissions.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once 'get_all_perm_cols.php';
 require_once 'update_perms.php';
 require_once '../api/audit_log.php';
 $log = new Audit_log($pdo);
 
 try {
-  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new Exception('Invalid request.');
+  if ($_SERVER['REQUEST_METHOD'] != 'POST') throw new BadRequestException('Invalid request.');
   // the endpoint may only be used by a logged in user
   $currentUserId = currentUserIdOrFail($pdo);
-  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_update', 'gen')) throw new Exception('Not authorized.');
+  if (!userHasPermsForUser($pdo, $currentUserId, 'roles_update', 'gen')) throw new NotAuthorizedException();
   writeLog('IN EDIT ROLE');
   /** @var int */
   $id = $_POST['id'];
@@ -48,16 +49,16 @@ try {
   // cancel if any empty
   if (empty($roleName)) {
     writeLog('roleName was empty!');
-    throw new Exception('Role name was empty!');
+    throw new BadRequestException('Role name was empty!');
   } else if (!isset($allowBar)) {
     writeLog('allowBarangay was empty!');
-    throw new Exception('allowBarangay was empty!');
+    throw new BadRequestException('allowBarangay was empty!');
   } else if (empty($barPerms) && $allowBar) {
     // writeLog('permissions was empty!');
-    throw new Exception('no bar perms was given, but allow barangay is true');
+    throw new BadRequestException('no bar perms was given, but allow barangay is true');
   } else if (empty($id)) {
     writeLog('id was empty!');
-    throw new Exception('id was empty!');
+    throw new BadRequestException('id was empty!');
   }
 
   global $pdo;
@@ -87,5 +88,5 @@ try {
   $log->userLog('Edited a Role with ID: ' . $id . ' to Name:' . $roleName); //logging
 } catch (\Throwable $th) {
   writeLog($th);
-  echo json_encode($th->getMessage(), JSON_PRETTY_PRINT);
+  apiErrorResponse($th);
 }
