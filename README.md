@@ -86,5 +86,5 @@ OAuth2/OIDC.
 ## Documentation
 
 - `docs/req.md` - requirements for the role and user flows
-- `docs/backlog.md` - work items, grouped by priority
-- `docs/todo.md` - feature level notes and known gaps
+- `docs/backlog.md` - the open work, grouped by topic
+- `docs/backlog-archive.md` - the items that are finished, with the commit that closed them
