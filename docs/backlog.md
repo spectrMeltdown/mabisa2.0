@@ -8,6 +8,7 @@ Last reviewed: 2026-12-18
 
 ## Security
 
+
 ### BL-014 — Standardize the authentication (discussion)
 
 - **Status:** open

@@ -8,6 +8,33 @@ longer story stays in the git history.
 
 ---
 
+### BL-026 — Fix the DataTables core script path
+
+- **Type:** fix
+- **Closed:** 2026-12-18 · `ee22da1`
+- **Outcome:** `common/head.php` loaded `jquery.datatables.min.js`, but the
+  file is `jquery.dataTables.min.js`. On a case sensitive file system the
+  request failed with a 404 and the DataTables integration threw an error.
+
+### BL-025 — Fix the asset delivery of the dev server
+
+- **Type:** fix
+- **Closed:** 2026-12-18 · `7d2d2c8`, `ef88c49`
+- **Outcome:** `tools/router.php` took the content type from
+  `mime_content_type()`, which reports `text/plain` for css and js on some
+  systems - a browser refuses such a stylesheet, so the app looked unstyled.
+  The router now maps the common extensions, serves the favicon for
+  `/favicon.ico` and the web app manifest exists.
+
+### BL-024 — Fix the PHP warning output on the pages
+
+- **Type:** fix
+- **Closed:** 2026-12-18 · `65d46e5`, `3d84547`, `419a4a7`
+- **Outcome:** The no-cache headers go out with the bootstrap, before the
+  first output; the PHP session is started once; the empty criteria row is
+  guarded; the title fallback works again. The pages no longer print a
+  single warning, and the smoke test fails on one from now on.
+
 ### BL-018 — Continuous integration
 
 - **Type:** ci
