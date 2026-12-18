@@ -8,7 +8,6 @@ Last reviewed: 2026-12-18
 
 ## Security
 
-
 ### BL-014 — Standardize the authentication (discussion)
 
 - **Status:** open
@@ -35,18 +34,6 @@ Last reviewed: 2026-12-18
   an authentication handshake before it is ever enabled.
 
 ## Deployment
-
-### BL-019 — Production logging cleanup
-
-- **Status:** open
-- **Type:** chore
-- **Added:** 2026-12-18T09:00:00+08:00
-- **Notes:** The frontend no longer logs. What is left for the production
-  deployment:
-  - the `echo` calls that were used for debugging (about 360)
-  - `JSON_PRETTY_PRINT` (about 50) - it only adds newlines and spacing
-  - a pass over the leftover comments
-  - `writeLog` stays, but it is already a no-op when `APP_ENV=production`
 
 ### BL-020 — Minify JS & PHP files
 

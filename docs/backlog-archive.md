@@ -35,6 +35,19 @@ longer story stays in the git history.
   guarded; the title fallback works again. The pages no longer print a
   single warning, and the smoke test fails on one from now on.
 
+### BL-019 — Production logging cleanup
+
+- **Type:** chore
+- **Closed:** 2026-12-18 · `2cb6eb2`, `5c438d9`, `3089ba5`, `ebb5ebf`, `d3977af`, `9eaffcd`, `762b78a`
+- **Outcome:** The app logs on levels now (`core/common/logger.php`):
+  `LOG_LEVEL` sets the verbosity and wins over `APP_ENV`, which only picks
+  the default (`debug` in development, `warning` in production). The entries
+  go to the error log of the server, or to the file in `LOG_FILE`; the dev
+  router refuses to serve the log files. The pages no longer print the
+  details of an exception to the browser, the debug leftovers (`print_r`,
+  `JSON_PRETTY_PRINT`, the commented out statements) are gone and the smoke
+  test fails on a warning.
+
 ### BL-018 — Continuous integration
 
 - **Type:** ci
