@@ -24,6 +24,9 @@ function envFilePath(): string
  * Reading it twice is harmless, but it only happens once: the values of the
  * file win over the environment they are read into, so a second pass could
  * overwrite a value that was set in the meantime.
+ *
+ * A variable that is already in the environment keeps its value: that is how
+ * the container (docker compose) and the shell win over the file.
  */
 function loadEnvFile(?string $path = null): void
 {
@@ -51,6 +54,10 @@ function loadEnvFile(?string $path = null): void
     $value = trim($value);
     if (strlen($value) >= 2 && (($value[0] === '"' && $value[-1] === '"') || ($value[0] === "'" && $value[-1] === "'"))) {
       $value = substr($value, 1, -1);
+    }
+    if (getenv($key) !== false) {
+      // the environment already knows better
+      continue;
     }
     putenv($key . '=' . $value);
     $_ENV[$key] = $value;

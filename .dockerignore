@@ -1,0 +1,23 @@
+# Everything that must not end up in the image.
+
+# git
+.git
+.gitignore
+.github
+
+# the configuration of the installations (the secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# the data of the app
+sensitive/
+logs/
+app/uploads/
+app/API.log
+app/files/
+
+# the local tooling
+docs/*.pdf
+docs/*.psd

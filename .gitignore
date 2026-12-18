@@ -87,6 +87,13 @@ web_modules/
 .env.test.local
 .env.production.local
 .env.local
+# the environment files of the stages hold the secrets of the installations
+.env.dev
+.env.uat
+.env.prod
+
+# the backups of the database
+backups/
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

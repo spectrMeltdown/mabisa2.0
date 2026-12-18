@@ -1,0 +1,30 @@
+# Development.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d
+#
+# The code is mounted into the container, so a change is picked up right away.
+# The database is reachable from the host on 127.0.0.1, the app on
+# http://127.0.0.1:8080.
+
+name: mabisa-dev
+
+services:
+  web:
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      LOG_FILE: ${LOG_FILE:-}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    volumes:
+      # the code of the working copy
+      - .:/var/www/html
+
+  db:
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      # the schema and the reference data are loaded on the first start
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/seed_criteria.sql:/docker-entrypoint-initdb.d/03-seed-criteria.sql:ro

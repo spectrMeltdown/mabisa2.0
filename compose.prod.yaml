@@ -1,0 +1,29 @@
+# Production.
+#
+#   docker compose --env-file .env.prod -f compose.yaml -f compose.prod.yaml up -d
+#
+# The database is not published and the app is only reachable on
+# 127.0.0.1:8080, so a reverse proxy in front of it is the way in from the
+# internet. The seed data is not loaded: the schema and the migrations are
+# applied with `php tools/migrate.php`.
+
+name: mabisa-prod
+
+services:
+  web:
+    environment:
+      APP_ENV: production
+      APP_BASE_PATH: ${APP_BASE_PATH:-}
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      LOG_FILE: ${LOG_FILE:-/var/log/mabisa/app.log}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    restart: always
+
+  db:
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required for production}
+      MARIADB_DATABASE: ${DB_NAME:?DB_NAME is required for production}
+      MARIADB_USER: ${DB_USER:?DB_USER is required for production}
+      MARIADB_PASSWORD: ${DB_PASS:?DB_PASSWORD is required for production}
+    restart: always

@@ -1,0 +1,29 @@
+# Testing (UAT).
+#
+#   docker compose --env-file .env.uat -f compose.yaml -f compose.uat.yaml up -d
+#
+# It runs next to the production on the same host, in its own project with
+# its own database and its own volumes. The database is not published: only
+# the app is reachable, on 127.0.0.1:8081 (a reverse proxy in front of it).
+
+name: mabisa-uat
+
+services:
+  web:
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_FILE: ${LOG_FILE:-/var/log/mabisa/app.log}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8081}:80"
+
+  db:
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required for the UAT}
+      MARIADB_DATABASE: ${DB_NAME:?DB_NAME is required for the UAT}
+      MARIADB_USER: ${DB_USER:?DB_USER is required for the UAT}
+      MARIADB_PASSWORD: ${DB_PASS:?DB_PASSWORD is required for the UAT}
+    volumes:
+      # the schema and the reference data, the sample criteria are not loaded
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro

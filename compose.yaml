@@ -1,0 +1,79 @@
+# The base of the deployment.
+#
+# It is meant to be used together with the file of an environment:
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d    # development
+#   docker compose -f compose.yaml -f compose.uat.yaml up -d    # testing
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d   # production
+#
+# The variables come from the environment file of the stage:
+#
+#   docker compose --env-file .env.uat -f compose.yaml -f compose.uat.yaml up -d
+#
+# The base holds what is the same everywhere. The differences (the ports, the
+# seed data, the project name) are in the file of the environment.
+
+name: mabisa
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mabisa-web:${APP_VERSION:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # the environment of the installation
+      APP_ENV: ${APP_ENV:-development}
+      APP_BASE_PATH: ${APP_BASE_PATH:-}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      LOG_FILE: ${LOG_FILE:-}
+      # the database (the host "db" is the service of this compose file)
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-mabisa2.0}
+      DB_USER: ${DB_USER:-mabisa}
+      DB_PASS: ${DB_PASS:-mabisa}
+      # the mail of the account recovery
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
+    volumes:
+      # the uploaded files (the profile pictures) and the log file
+      - uploads:/var/www/html/app/uploads
+      - logs:/var/log/mabisa
+    restart: unless-stopped
+    networks:
+      - mabisa
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MARIADB_DATABASE: ${DB_NAME:-mabisa2.0}
+      MARIADB_USER: ${DB_USER:-mabisa}
+      MARIADB_PASSWORD: ${DB_PASS:-mabisa}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - mabisa
+
+volumes:
+  # the data of the database
+  db-data:
+  # the uploaded files of the app
+  uploads:
+  # the log file of the app
+  logs:
+
+networks:
+  mabisa:
+    driver: bridge
