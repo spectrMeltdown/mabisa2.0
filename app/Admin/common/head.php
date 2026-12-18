@@ -58,7 +58,7 @@ inside the markup and break the head of the page.
 <!-- Datatables Bootstrap 4 -->
 <link href="<?= $pathPrepend ?>assets/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
 <!-- jquery datatables must come first!! -->
-<script src="<?= $pathPrepend ?>assets/vendor/datatables/jquery.datatables.min.js" defer></script>
+<script src="<?= $pathPrepend ?>assets/vendor/datatables/jquery.dataTables.min.js" defer></script>
 <script src="<?= $pathPrepend ?>assets/vendor/datatables/dataTables.bootstrap4.min.js" defer></script>
 <!-- <script src="vendor/rowsgroup/dataTables.rowsGroup.js" defer></script> -->
 
