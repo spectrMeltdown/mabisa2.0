@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, mbstring, curl
+          coverage: none
+
+      - name: Check the PHP files
+        run: |
+          set -e
+          count=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null
+            count=$((count + 1))
+          done < <(find app core tools index.php -name '*.php' -print0)
+          echo "checked $count php files"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check the JavaScript files
+        run: |
+          set -e
+          count=0
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+            count=$((count + 1))
+          done < <(find assets/js -name '*.js' -print0)
+          echo "checked $count js files"
+
+  smoke:
+    name: Smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, mbstring, curl
+          coverage: none
+
+      - name: Prepare the environment
+        run: cp .env.example .env
+
+      - name: Start the database
+        run: |
+          docker compose up -d
+          # the entrypoint applies the schema and the seeds on the first boot
+          for _ in $(seq 1 60); do
+            if docker compose exec -T db mariadb -umabisa -pmabisa "mabisa2.0" \
+              -e "SELECT 1 FROM roles LIMIT 1" > /dev/null 2>&1; then
+              echo "the database is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "the database did not become ready in time" >&2
+          docker compose logs db
+          exit 1
+
+      - name: Create the admin account
+        run: |
+          php tools/create_admin.php | tee admin.txt
+          password=$(sed -n 's/^ Password : //p' admin.txt)
+          if [ -z "$password" ]; then
+            echo "could not read the generated password" >&2
+            exit 1
+          fi
+          echo "SMOKE_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+
+      - name: Start the app
+        run: |
+          php -S 127.0.0.1:8000 tools/router.php > server.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8000/mabisa2.0/app/Admin/login.php; then
+              echo "the app is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "the app did not come up" >&2
+          cat server.log
+          exit 1
+
+      - name: Run the smoke test
+        run: php tools/smoke_test.php
+
+      - name: Show the logs when something failed
+        if: failure()
+        run: |
+          echo "--- the app log"
+          cat server.log || true
+          echo "--- the database log"
+          docker compose logs db || true
