@@ -14,6 +14,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # the compose files of the development environment
+  COMPOSE_FILES: -f compose.yaml -f compose.dev.yaml
+
 jobs:
   lint:
     name: Lint
@@ -56,6 +60,23 @@ jobs:
       - name: Check the logger
         run: php tools/logging_test.php
 
+      - name: Check the compose files
+        run: |
+          set -e
+          docker compose -f compose.yaml -f compose.dev.yaml config > /dev/null
+          echo "the development environment is complete"
+          cp .env.prod.example .env.prod
+          sed -i 's/^DB_PASS=.*/DB_PASS=ci-secret/; s/^DB_ROOT_PASSWORD=.*/DB_ROOT_PASSWORD=ci-root/' .env.prod
+          docker compose --env-file .env.prod -f compose.yaml -f compose.prod.yaml config > /dev/null
+          echo "the production environment is complete"
+          cp .env.uat.example .env.uat
+          sed -i 's/^DB_PASS=.*/DB_PASS=ci-secret/; s/^DB_ROOT_PASSWORD=.*/DB_ROOT_PASSWORD=ci-root/' .env.uat
+          docker compose --env-file .env.uat -f compose.yaml -f compose.uat.yaml config > /dev/null
+          echo "the testing environment is complete"
+
+      - name: Build the image
+        run: docker build -t mabisa-web:ci .
+
   smoke:
     name: Smoke test
     runs-on: ubuntu-latest
@@ -74,10 +95,10 @@ jobs:
 
       - name: Start the database
         run: |
-          docker compose up -d
+          docker compose $COMPOSE_FILES up -d db
           # the entrypoint applies the schema and the seeds on the first boot
           for _ in $(seq 1 60); do
-            if docker compose exec -T db mariadb -umabisa -pmabisa "mabisa2.0" \
+            if docker compose $COMPOSE_FILES exec -T db mariadb -umabisa -pmabisa "mabisa2.0" \
               -e "SELECT 1 FROM roles LIMIT 1" > /dev/null 2>&1; then
               echo "the database is ready"
               exit 0
@@ -85,7 +106,7 @@ jobs:
             sleep 2
           done
           echo "the database did not become ready in time" >&2
-          docker compose logs db
+          docker compose $COMPOSE_FILES logs db
           exit 1
 
       - name: Create the admin account
@@ -115,10 +136,15 @@ jobs:
       - name: Run the smoke test
         run: php tools/smoke_test.php
 
+      - name: Check the migrations
+        run: |
+          # the migrations of the repository must be applied without a word
+          php tools/migrate.php --status
+
       - name: Show the logs when something failed
         if: failure()
         run: |
           echo "--- the app log"
           cat server.log || true
           echo "--- the database log"
-          docker compose logs db || true
+          docker compose $COMPOSE_FILES logs db || true

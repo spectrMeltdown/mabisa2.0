@@ -6,47 +6,95 @@ Note that the databases synced here are safe for public use as they contain mock
 
 ## Requirements
 
-- PHP 8.2 (pinned in `.mise.toml`; the code needs PHP 8.0+)
-- MariaDB 10.11 (provided by the Docker Compose file)
+- Docker with the Compose plugin (the app and the database run in containers)
+- PHP 8.2 (pinned in `.mise.toml`; the code needs PHP 8.0+) - only when the app is run outside of a container
 - Node 22 (only needed for the asset tooling in `tools/`)
 
-## Local setup
+## The environments
+
+Every stage runs containerized. The compose files build on one base file, so
+only the differences live in the file of the stage:
+
+| File                 | What it is                                              |
+| -------------------- | ------------------------------------------------------- |
+| `compose.yaml`       | the base: the app and the database, nothing stage specific |
+| `compose.dev.yaml`   | development: the code is mounted, the ports are published |
+| `compose.uat.yaml`   | testing: its own project, its own database and volumes   |
+| `compose.prod.yaml`  | production: no published database, restart always        |
+
+The stages live next to each other on one host; each one has its own project
+name, its own database and its own volumes, so they cannot disturb each other.
+
+### Development
 
 ```sh
-# 1. Install the pinned toolchain (optional, if you use mise)
-mise install
+# 1. the environment file of the stage
+cp .env.example .env.dev
 
-# 2. Create your local environment file
+# 2. start the app and the database
+docker compose --env-file .env.dev -f compose.yaml -f compose.dev.yaml up -d
+
+# 3. the first super admin account (the password is printed once)
+docker compose --env-file .env.dev -f compose.yaml -f compose.dev.yaml \
+  exec web php tools/create_admin.php
+```
+
+The app is then at <http://127.0.0.1:8080>, the database at
+`127.0.0.1:3306`. The schema and the reference data are loaded on the first
+start.
+
+The code is mounted into the container, so a change is picked up right away.
+To run the app outside of a container instead (for example with the built-in
+server of PHP), use the old way:
+
+```sh
 cp .env.example .env
-
-# 3. Start the database (schema and seed are applied on first boot)
-docker compose up -d
-
-# 4. Create the first super admin account
-#    The password is generated locally and printed once.
-php tools/create_admin.php
-
-# 5. Serve the app
+docker compose --env-file .env -f compose.yaml -f compose.dev.yaml up -d db
 php -S 0.0.0.0:8000 tools/router.php
 ```
 
-The app is then available at <http://localhost:8000/mabisa2.0/>.
-
-`tools/router.php` serves the app under the `/mabisa2.0` prefix so the absolute
-paths used by the redirects and the asset links resolve the same way they do on
-the Apache deployment.
-
-### Database configuration
-
-`core/db/db.php` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASS`
-from the environment (`.env`). Missing values are a hard error: the app never
-falls back to a default credential.
-
-To reset the database from scratch:
+### Testing and production
 
 ```sh
-docker compose down -v && docker compose up -d
+cp .env.example .env.uat     # or .env.prod
+chmod 600 .env.uat
+docker compose --env-file .env.uat -f compose.yaml -f compose.uat.yaml up -d
 ```
+
+The environment file holds the secrets of the stage and stays on the server.
+The database of a stage is not published; the app is reachable on
+`127.0.0.1`, where a reverse proxy in front of it is the way in from the
+internet. See `docs/deployment.md` for the whole procedure.
+
+## Database configuration
+
+`core/db/db.php` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASS`
+from the environment. Missing values are a hard error: the app never falls
+back to a default credential. A variable that is already in the environment
+wins over the `.env` file, so the compose files can set it.
+
+To reset the database of the development environment from scratch:
+
+```sh
+docker compose --env-file .env.dev -f compose.yaml -f compose.dev.yaml down -v
+docker compose --env-file .env.dev -f compose.yaml -f compose.dev.yaml up -d
+```
+
+### Migrations
+
+`database/migrations/` holds the changes of the database. `tools/migrate.php`
+applies the ones that are missing and tracks what ran in the table
+`schema_migrations`:
+
+```sh
+docker compose --env-file .env.prod -f compose.yaml -f compose.prod.yaml \
+  exec web php tools/migrate.php --status    # what ran, what is missing
+docker compose --env-file .env.prod -f compose.yaml -f compose.prod.yaml \
+  exec web php tools/migrate.php             # apply the missing ones
+```
+
+`database/schema.sql` is the result of every migration, so a fresh database
+starts with them all applied.
 
 ## Testing
 
@@ -56,17 +104,16 @@ admin page, the write paths and the permission matrix:
 
 ```sh
 # the app and the database have to be running
-php -S 0.0.0.0:8000 tools/router.php &
-SMOKE_ADMIN_PASSWORD=... php tools/smoke_test.php
+SMOKE_URL=http://127.0.0.1:8080 SMOKE_ADMIN_PASSWORD=... php tools/smoke_test.php
 ```
 
 The password is the one from `php tools/create_admin.php`. The script exits
 with 1 when a check fails.
 
 The GitHub workflow in `.github/workflows/ci.yml` runs the same script on every
-push and pull request: it lints all PHP and JavaScript files, starts the
-database with `docker compose`, creates an admin account and runs the smoke
-test.
+push and pull request: it lints all PHP and JavaScript files, checks the
+compose files of the stages, builds the image, starts the database, creates an
+admin account and runs the smoke test.
 
 ## Project layout
 
@@ -74,51 +121,9 @@ test.
 | ------------ | -------------------------------------------------------------- |
 | `app/Admin`  | Admin pages and the `api/` endpoints they call                 |
 | `app/api`    | JSON endpoints used by the browser                              |
-| `core/`      | Shared code: `core/db` (PDO setup), `core/common` (sessions, permissions, paths, mailer) |
+| `core/`      | Shared code: `core/db` (PDO setup), `core/common` (sessions, permissions, paths, mailer, logger) |
 | `assets/`    | CSS, JS, images and vendored libraries                         |
 | `database/`  | Canonical schema (`schema.sql`), reference data (`seed*.sql`) and `migrations/` |
-| `docs/`      | Requirements, backlog and reference notes                       |
-| `tools/`     | Dev tooling: dev server router, admin bootstrap script, assets  |
-
-## Configuration
-
-All settings come from the environment (`.env`):
-
-| Variable         | Required | Purpose                                                  |
-| ---------------- | -------- | -------------------------------------------------------- |
-| `APP_ENV`        | no       | `development` (default) or `production`. In production the error display is off and the error handling is stricter. |
-| `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASS` | yes | The database connection. A missing value stops the app. |
-| `LOG_LEVEL`      | no       | The verbosity of the log: `debug`, `info`, `warning`, `error` or `off`. Empty means the default of `APP_ENV`: `debug` in development, `warning` in production. An explicit value always wins, also in production. |
-| `LOG_FILE`       | no       | Where the log goes. Empty writes to the error log of the server; a path writes to that file instead. Keep it outside the web root. |
-| `BREVO_API_KEY`  | for the account recovery | The Brevo (Sendinblue) API key for the recovery emails. |
-| `MAIL_FROM_EMAIL` `MAIL_FROM_NAME` | no | The sender of the recovery emails. Without them the default sender of the Brevo account is used. |
-| `APP_BASE_PATH`  | no | The path the app is served under. It is detected automatically; set it when the app runs behind a proxy. |
-
-### Logging
-
-The entries are one line each:
-
-```
-[2026-12-18 14:00:00] [WARNING] something happened {"user":7}
-```
-
-`core/common/logger.php` writes them to the error log of the server, or to the
-file in `LOG_FILE`. The levels are `debug`, `info`, `warning` and `error`;
-`LOG_LEVEL=off` turns the logging off.
-
-## Authentication
-
-The browser holds a random session token (`mabisa_session`); the database only
-stores its hash. The token is sent as `HttpOnly` + `SameSite=Strict` cookie and
-is marked `secure` when the request arrives over HTTPS. Every endpoint in
-`app/api/` requires a valid session and the matching permission - the buttons
-in the pages are only the visible part of that check.
-
-See `docs/backlog.md` (BL-014) for the discussion about moving to JWT or
-OAuth2/OIDC.
-
-## Documentation
-
-- `docs/req.md` - requirements for the role and user flows
-- `docs/backlog.md` - the open work, grouped by topic
-- `docs/backlog-archive.md` - the items that are finished, with the commit that closed them
+| `docs/`      | Requirements, backlog, deployment guide and reference notes     |
+| `docker/`    | The Apache configuration of the app                             |
+| `tools/`     | Dev tooling: dev server router, admin bootstrap script, migrations, backups |
