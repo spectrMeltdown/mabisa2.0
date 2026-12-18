@@ -139,11 +139,25 @@ function newCookieJar(string $name): string
   return $path;
 }
 
-/** The page markers that mean the page is broken. */
+/**
+ * The page markers that mean the page is broken.
+ *
+ * A warning or a notice is a failure too: they are printed into the markup
+ * by the development error display, which breaks the head of the page (the
+ * browser closes <head> early and the stylesheets end up in the body).
+ */
 function phpErrors(string $body): array
 {
   $markers = [];
-  foreach (['Fatal error', 'Uncaught ', 'Parse error', 'Allowed memory size'] as $marker) {
+  foreach ([
+    'Fatal error',
+    'Uncaught ',
+    'Parse error',
+    'Allowed memory size',
+    '<b>Warning</b>',
+    '<b>Notice</b>',
+    '<b>Deprecated</b>',
+  ] as $marker) {
     if (str_contains($body, $marker)) {
       $markers[] = $marker;
     }
@@ -206,8 +220,8 @@ try {
 
 section('Unauthenticated requests');
 
-[$status] = http('GET', '/app/Admin/login.php');
-check('login page is reachable', $status === 200, "status $status");
+[$status, $body] = http('GET', '/app/Admin/login.php');
+check('the login page renders', $status === 200 && phpErrors($body) === [], "status $status");
 
 [$status, $body] = http('GET', '/app/api/get_users.php');
 check('api refuses a request without a session', $status === 401, "status $status");
