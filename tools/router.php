@@ -50,6 +50,14 @@ if (str_starts_with($relative, 'sensitive/') || str_starts_with($relative, '.env
     return true;
 }
 
+// The logs can contain data of the app, so they are not served.
+if (str_starts_with($relative, 'logs/') || str_ends_with(strtolower($relative), '.log')) {
+    http_response_code(403);
+    header('Content-Type: text/plain');
+    echo 'Forbidden';
+    return true;
+}
+
 if (str_ends_with($path, '.php')) {
     // Resolve the app's relative require paths against the script's own
     // directory, matching the original Apache behaviour.
