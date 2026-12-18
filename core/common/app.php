@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/env.php';
+
 /**
  * Application bootstrap.
  *
  * Included by core/db/db.php, which every entry point requires.
  */
+
+// The environment first: the error handling below depends on APP_ENV.
+loadEnvFile();
 
 /**
  * Shows errors while developing and hides them in production.

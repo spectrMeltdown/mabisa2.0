@@ -53,6 +53,9 @@ jobs:
           done < <(find assets/js -name '*.js' -print0)
           echo "checked $count js files"
 
+      - name: Check the logger
+        run: php tools/logging_test.php
+
   smoke:
     name: Smoke test
     runs-on: ubuntu-latest

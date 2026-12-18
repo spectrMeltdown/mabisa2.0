@@ -86,11 +86,25 @@ All settings come from the environment (`.env`):
 
 | Variable         | Required | Purpose                                                  |
 | ---------------- | -------- | -------------------------------------------------------- |
-| `APP_ENV`        | no       | `development` (default) or `production`. In production the error display is off and `writeLog()` is a no-op. |
+| `APP_ENV`        | no       | `development` (default) or `production`. In production the error display is off and the error handling is stricter. |
 | `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASS` | yes | The database connection. A missing value stops the app. |
+| `LOG_LEVEL`      | no       | The verbosity of the log: `debug`, `info`, `warning`, `error` or `off`. Empty means the default of `APP_ENV`: `debug` in development, `warning` in production. An explicit value always wins, also in production. |
+| `LOG_FILE`       | no       | Where the log goes. Empty writes to the error log of the server; a path writes to that file instead. Keep it outside the web root. |
 | `BREVO_API_KEY`  | for the account recovery | The Brevo (Sendinblue) API key for the recovery emails. |
 | `MAIL_FROM_EMAIL` `MAIL_FROM_NAME` | no | The sender of the recovery emails. Without them the default sender of the Brevo account is used. |
 | `APP_BASE_PATH`  | no | The path the app is served under. It is detected automatically; set it when the app runs behind a proxy. |
+
+### Logging
+
+The entries are one line each:
+
+```
+[2026-12-18 14:00:00] [WARNING] something happened {"user":7}
+```
+
+`core/common/logger.php` writes them to the error log of the server, or to the
+file in `LOG_FILE`. The levels are `debug`, `info`, `warning` and `error`;
+`LOG_LEVEL=off` turns the logging off.
 
 ## Authentication
 
