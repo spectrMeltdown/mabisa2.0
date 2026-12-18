@@ -20,7 +20,7 @@ $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 // print_r($data);
 // echo '</pre>';
 
-session_start();
+startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';
 unset($_SESSION['success']);
 ?>

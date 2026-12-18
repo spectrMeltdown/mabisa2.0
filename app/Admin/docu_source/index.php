@@ -15,7 +15,7 @@ $stmt = $pdo->query("SELECT * FROM maintenance_document_source");
 $stmt->execute();
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-session_start();
+startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';
 unset($_SESSION['success']);
 ?>

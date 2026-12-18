@@ -4,7 +4,7 @@ include_once '../../api/audit_log.php';
 require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 endpointRequire($pdo, 'criteria_read');
-session_start();
+startPhpSession();
 
 $keyctr = $_GET['keyctr'];
 

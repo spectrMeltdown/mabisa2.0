@@ -117,7 +117,7 @@ if ($barangay_id) {
 // echo '<pre>';
 // print_r($complete);
 // echo '</pre>';
-session_start();
+startPhpSession();
 $successMessage = isset($_SESSION['success']) ? $_SESSION['success'] : '';
 unset($_SESSION['success']);
 ?>

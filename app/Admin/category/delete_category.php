@@ -5,7 +5,7 @@ require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
 endpointRequirePost();
 endpointRequire($pdo, 'criteria_delete');
-session_start();
+startPhpSession();
 
 if (isset($_POST['code'])) {
     $code = $_POST['code'];

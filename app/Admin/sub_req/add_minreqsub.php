@@ -3,7 +3,7 @@ require_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
 require_once __DIR__ . '/../common/endpoint.php';
 $log = new Audit_log($pdo);
-session_start();
+startPhpSession();
 
 // Fetch values for foreign key mininumreq_keyctr
 $mininumreq_query = $pdo->query("SELECT keyctr, reqs_code, description FROM maintenance_area_mininumreqs");

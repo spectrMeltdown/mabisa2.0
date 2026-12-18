@@ -10,7 +10,8 @@ try {
     $stmt = $pdo->prepare("SELECT * FROM `maintenance_criteria_setup` WHERE keyctr = :id");
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
-    $maintenance_criteria_setup_row = $stmt->fetch(PDO::FETCH_ASSOC);
+    // empty when the page includes the modal without an id
+    $maintenance_criteria_setup_row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
     $maintenance_criteria_version_result = $pdo->query("SELECT keyctr FROM `maintenance_criteria_version` WHERE active_ = 1")->fetchColumn();
     $maintenance_area_indicators_result = $pdo->query("SELECT * FROM `maintenance_area_indicators`")->fetchAll(PDO::FETCH_ASSOC);
@@ -34,7 +35,7 @@ try {
                 <form action="../script.php" method="post">
                     <input type="hidden" id="modalEditId" name="edit_id">
 
-                    <input type="hidden" name="keyctr" value="<?php echo $maintenance_criteria_setup_row['keyctr']; ?>" />
+                    <input type="hidden" name="keyctr" value="<?php echo htmlspecialchars((string)($maintenance_criteria_setup_row['keyctr'] ?? '')); ?>" />
                     <input type="hidden" class="form-control" name="version_keyctr" value="<?= $maintenance_criteria_version_result ?>" />
 
 
@@ -46,7 +47,7 @@ try {
                                 <option
                                     data-indicator-code="<?= htmlspecialchars($row['indicator_code']) ?>"
                                     value="<?= htmlspecialchars($row['keyctr']) ?>"
-                                    <?= ($maintenance_criteria_setup_row['indicator_keyctr'] == $row['keyctr']) ? "selected" : "" ?>>
+                                    <?= (($maintenance_criteria_setup_row['indicator_keyctr'] ?? '') == $row['keyctr']) ? "selected" : "" ?>>
                                     <?= htmlspecialchars($row['indicator_code'] . " - " . $row['indicator_description']) ?>
                                 </option>
                             <?php } ?>
@@ -63,20 +64,21 @@ try {
 
                     <div class="mb-3">
                         <label class="form-label">Sub Minimum Requirements</label>
-                        <input type="number" class="form-control" name="sub_minimumreqs" value="<?php echo $maintenance_criteria_setup_row['sub_minimumreqs']; ?>" />
+                        <input type="number" class="form-control" name="sub_minimumreqs" value="<?php echo htmlspecialchars((string)($maintenance_criteria_setup_row['sub_minimumreqs'] ?? 0)); ?>" />
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">DOCUMENTARY REQUIREMENTS/MOVs</label>
-                        <textarea class="form-control" name="movdocs_reqs" rows="3"><?php echo trim($maintenance_criteria_setup_row['movdocs_reqs']); ?></textarea>
+                        <textarea class="form-control" name="movdocs_reqs" rows="3"><?php echo htmlspecialchars(trim((string)($maintenance_criteria_setup_row['movdocs_reqs'] ?? ''))); ?></textarea>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Template Links</label>
                         <?php
-                        $templateLinks = is_array($maintenance_criteria_setup_row['template'])
-                            ? $maintenance_criteria_setup_row['template']
-                            : json_decode($maintenance_criteria_setup_row['template'], true);
+                        $templateValue = $maintenance_criteria_setup_row['template'] ?? '';
+                        $templateLinks = is_array($templateValue)
+                            ? $templateValue
+                            : json_decode($templateValue, true);
 
                         $templateLinksString = is_array($templateLinks) ? implode(', ', $templateLinks) : '';
                         ?>
@@ -90,7 +92,7 @@ try {
                         <select class="form-control" name="data_source">
                             <option value="">Select</option>
                             <?php foreach ($maintenance_document_source_result as $row) { ?>
-                                <option <?php echo $maintenance_criteria_setup_row['data_source'] == $row['keyctr'] ? "selected" : "" ?> value="<?php echo $row['keyctr']; ?>">
+                                <option <?php echo (($maintenance_criteria_setup_row['data_source'] ?? '') == $row['keyctr']) ? "selected" : "" ?> value="<?php echo $row['keyctr']; ?>">
                                     <?php echo $row['srcdesc']; ?>
                                 </option>
                             <?php } ?>
@@ -147,7 +149,7 @@ try {
 
     $(document).ready(function() {
         let selectedIndicatorId = $('#indicatorSelect').val();
-        let selectedMinReq = "<?= htmlspecialchars($maintenance_criteria_setup_row['minreqs_keyctr']) ?>";
+        let selectedMinReq = "<?= htmlspecialchars((string)($maintenance_criteria_setup_row['minreqs_keyctr'] ?? '')) ?>";
 
         if (selectedIndicatorId) {
             loadMinimumRequirements(selectedIndicatorId, selectedMinReq);

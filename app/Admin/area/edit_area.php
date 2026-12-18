@@ -1,8 +1,8 @@
 <?php
-session_start();
 include_once '../../../core/db/db.php';
 include_once '../../api/audit_log.php';
 require_once __DIR__ . '/../common/endpoint.php';
+startPhpSession();
 $log = new Audit_log($pdo);
 
 // Handle update
