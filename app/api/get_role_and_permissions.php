@@ -47,6 +47,5 @@ try {
 
   echo json_encode($result);
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }

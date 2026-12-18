@@ -73,9 +73,7 @@ try {
         // the form cannot be used to find out which addresses are registered.
         $stmt = $pdo->prepare('DELETE FROM password_resets WHERE user_id = :user_id');
         $stmt->execute([':user_id' => $user['id']]);
-        if (function_exists('writeLog')) {
-          writeLog('The recovery email could not be sent to ' . $user['email']);
-        }
+        logWarning('The recovery email could not be sent', ['email' => $user['email']]);
       }
     }
 

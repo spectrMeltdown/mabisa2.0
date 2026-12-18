@@ -74,6 +74,5 @@ try {
   writeLog($response);
   echo json_encode($response);
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }

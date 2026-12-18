@@ -26,6 +26,5 @@ try {
 
   echo json_encode($notifications);
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }

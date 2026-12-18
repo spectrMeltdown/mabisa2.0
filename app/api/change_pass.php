@@ -44,6 +44,5 @@ try {
   $log->userLog('User ' . $uData['username'] . ' changed password.');
 } catch (Exception $e) {
   if ($pdo->inTransaction()) $pdo->rollBack();
-  logError($e);
-  apiErrorResponse($e);
+  apiErrorResponse(e);
 }

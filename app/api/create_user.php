@@ -133,7 +133,6 @@ try {
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  logError($th);
   apiErrorResponse($th);
 }
 

@@ -73,6 +73,5 @@ try {
     echo getUser($_GET['id']);
   }
 } catch (Exception $e) {
-  logError($e);
-  apiErrorResponse($e);
+  apiErrorResponse(e);
 }

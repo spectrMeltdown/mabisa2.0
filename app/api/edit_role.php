@@ -74,6 +74,5 @@ try {
   // blank means everything went well
   $log->userLog('Edited a Role with ID: ' . $id . ' to Name:' . $roleName); //logging
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }

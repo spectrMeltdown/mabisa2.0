@@ -41,6 +41,13 @@ function endpointRequire(\PDO $pdo, string $perm, string $permType = 'gen'): int
 {
   $userId = endpointUserId($pdo);
   if (!userHasPermsForUser($pdo, $userId, $perm, $permType)) {
+    // a refused request is worth knowing about
+    logWarning('A request was refused', [
+      'user' => $userId,
+      'permission' => $perm,
+      'scope' => $permType,
+      'script' => basename($_SERVER['SCRIPT_NAME'] ?? ''),
+    ]);
     http_response_code(403);
     echo json_encode(['error' => 'Not authorized.']);
     exit;

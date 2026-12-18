@@ -39,6 +39,5 @@ try {
 
   echo json_encode($userRoles);
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }

@@ -63,6 +63,18 @@ class BadRequestException extends ApiException
 function apiErrorResponse(Throwable $e): void
 {
   if ($e instanceof ApiException) {
+    // The level says how unusual the request was.
+    if ($e instanceof NotAuthorizedException) {
+      logWarning('A request was refused', [
+        'reason' => $e->getMessage(),
+        'script' => basename($_SERVER['SCRIPT_NAME'] ?? ''),
+      ]);
+    } elseif ($e instanceof NotLoggedInException) {
+      logInfo('A request came without a session', [
+        'script' => basename($_SERVER['SCRIPT_NAME'] ?? ''),
+      ]);
+    }
+    // A wrong request from the client is not worth a log entry.
     http_response_code($e->getStatus());
     echo json_encode(['error' => $e->getMessage()]);
     return;

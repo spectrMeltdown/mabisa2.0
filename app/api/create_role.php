@@ -97,7 +97,6 @@ try {
   $log->userLog('Created a New Role: '.$roleName);//logging
   // blank means everything went well
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }
 

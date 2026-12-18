@@ -191,7 +191,6 @@ JOIN permissions p ON urb.permission_id = p.id
   if ($pdo->inTransaction()) {
     $pdo->rollBack();
   }
-  logError($th);
   apiErrorResponse($th);
 }
 

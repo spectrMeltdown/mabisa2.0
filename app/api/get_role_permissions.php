@@ -74,6 +74,5 @@ try {
     'genPerms' => $genPerms,
   ]);
 } catch (\Throwable $th) {
-  logError($th);
   apiErrorResponse($th);
 }
