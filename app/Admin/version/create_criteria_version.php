@@ -38,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Criteria version created successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Failed to create criteria version: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The criteria version could not be created.";
     }
 
     header('Location: index.php');

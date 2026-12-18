@@ -46,6 +46,7 @@ $('.delete-user-btn').on('click', async e => {
         }
       },
       error: err => {
+        addAlert(apiErrorMessage(err, 'The user could not be deleted.'));
       },
     });
   }

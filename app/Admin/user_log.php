@@ -21,7 +21,7 @@ try {
     $stmt->execute($exec);
     $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo "<p class='text-danger'>Error fetching logs: " . $e->getMessage() . "</p>";
+    echo "<p class='text-danger'>The activity logs could not be loaded.</p>";
     $logs = [];
 }
 ?>

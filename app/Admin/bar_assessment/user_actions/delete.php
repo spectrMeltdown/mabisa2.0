@@ -46,13 +46,13 @@ try {
                 echo json_encode(['success' => false, 'message' => 'File deletion failed.']);
             }
         } catch (Exception $e) {
-            echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+            echo json_encode(['success' => false, 'message' => 'The file could not be deleted.']);
         }
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.', 'received_data' => $_POST]);
     }
 } catch (PDOException $e) {
     logError($e);
-    echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'The file could not be deleted.']);
     exit;
 }

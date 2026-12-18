@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/logger.php';
+
 /**
  * Shared error handling for the JSON endpoints.
  *
@@ -53,10 +55,20 @@ class BadRequestException extends ApiException
 
 /**
  * Answers a failed request with the matching status code and a JSON body.
+ *
+ * The messages of our own exceptions are meant for the user. The message of
+ * any other exception can hold details of the database or the file system,
+ * so the user gets a generic one and the details go to the log.
  */
 function apiErrorResponse(Throwable $e): void
 {
-  $status = $e instanceof ApiException ? $e->getStatus() : 500;
-  http_response_code($status);
-  echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+  if ($e instanceof ApiException) {
+    http_response_code($e->getStatus());
+    echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+    return;
+  }
+
+  logError($e);
+  http_response_code(500);
+  echo json_encode(['error' => 'Something went wrong. Please try again.'], JSON_PRETTY_PRINT);
 }

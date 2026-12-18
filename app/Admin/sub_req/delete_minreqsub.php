@@ -24,7 +24,8 @@ if (isset($_POST['keyctr'])) {
         $_SESSION['error'] = "Failed to delete: No matching record found.";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error deleting record: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The sub requirement could not be deleted.";
     }
 }
 

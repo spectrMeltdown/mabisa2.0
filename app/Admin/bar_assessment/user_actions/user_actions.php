@@ -47,7 +47,7 @@ class User_Actions
             $this->pdo->rollBack(); // Rollback only if transaction is active
         }
 
-        throw new Exception("Failed to upload file and update barangay_assessment: " . $e->getMessage());
+        throw new RuntimeException("Failed to upload file and update barangay_assessment: " . $e->getMessage());
     }
 }
 
@@ -101,7 +101,7 @@ public function deleteFile($file_id): bool
         if ($this->pdo->inTransaction()) {
             $this->pdo->rollBack();
         }
-        throw new Exception("Failed to delete file and update barangay_assessment: " . $e->getMessage());
+        throw new RuntimeException("Failed to delete file and update barangay_assessment: " . $e->getMessage());
     }
 }
 

@@ -26,7 +26,7 @@ try {
   // get perms
   $sql = "describe permissions;";
   $query = $pdo->query($sql);
-  if ($query->rowCount() <= 0) throw new Exception('describe permissions didn\'t return anything');
+  if ($query->rowCount() <= 0) throw new RuntimeException('describe permissions did not return anything');
   $perms = $query->fetchAll();
 
   $allPermissions = [];

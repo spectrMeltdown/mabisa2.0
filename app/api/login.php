@@ -35,7 +35,7 @@ try {
   $row = $stmt->fetch(PDO::FETCH_ASSOC);
   if (!$row) {
     writeLog('user not found!');
-    throw new Exception('This account doesn\'t exist.');
+    throw new RuntimeException('This account does not exist.');
   }
   if ((int)$row['is_disabled'] === 1) {
     writeLog('account is disabled');

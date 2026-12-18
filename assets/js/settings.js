@@ -370,6 +370,10 @@ function updateAccData(/** @type {FormData} */ formData) {
         location.reload();
       },
       error: err => {
+        $('#alert')
+          .text(apiErrorMessage(err, 'The profile could not be saved.'))
+          .removeClass('hide')
+          .addClass('show');
       },
     });
   } catch (error) {

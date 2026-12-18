@@ -38,7 +38,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add_minreq_sub'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "An error occurred: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The sub requirement could not be created.";
     }
 
     header("Location: index.php");

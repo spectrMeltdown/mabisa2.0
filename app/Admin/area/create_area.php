@@ -31,7 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_area'])) {
         $_SESSION['success'] = "Area created successfully!";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The area could not be created.";
     }
 
     header('Location: index.php');

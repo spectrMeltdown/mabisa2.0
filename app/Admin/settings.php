@@ -13,6 +13,7 @@ global $userData;
   <?php require_once 'common/head.php'; ?>
   <script src="../../assets/js/settings.js" defer></script>
   <script src="../../assets/js/util/confirmation.js" defer></script>
+  <script src="../../assets/js/util/alert.js" defer></script>
   <script src="../../assets/js/util/phone-prepend.js" defer></script>
   <script src="../../assets/js/util/file-link-exists.js" defer></script>
   <script src="../../assets/js/util/pass-eye-class.js" defer></script>

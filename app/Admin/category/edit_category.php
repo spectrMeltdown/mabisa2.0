@@ -42,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Category updated successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Failed to update category: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The category could not be loaded.";
     }
 
     header('Location: index.php');

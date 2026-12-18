@@ -18,5 +18,5 @@ try {
     header("Location: " . $file_path);
     exit;
 } catch (Exception $e) {
-    echo "Error: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
+    echo "The file could not be opened.";
 }

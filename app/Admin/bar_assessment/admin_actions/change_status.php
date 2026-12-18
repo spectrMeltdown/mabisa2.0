@@ -53,5 +53,5 @@ try {
         }
     }
 } catch (Exception $e) {
-    echo "Error: " . $e->getMessage();
+    echo "Something went wrong. Please try again.";
 }

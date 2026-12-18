@@ -34,7 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add_minreq'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The minimum requirement could not be created.";
     }
 
     header("Location: index.php");

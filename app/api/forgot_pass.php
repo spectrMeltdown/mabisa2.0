@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../core/db/db.php';
 require_once __DIR__ . '/../../core/common/session.php';
+require_once __DIR__ . '/../../core/common/api.php';
 require_once __DIR__ . '/../../core/common/mailer.php';
 require_once __DIR__ . '/../../core/common/paths.php';
 
@@ -172,8 +173,7 @@ try {
 
   throw new BadRequestException('Unknown action.');
 } catch (Exception $e) {
-  http_response_code(400);
-  echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+  apiErrorResponse($e);
 }
 
 /** The mail body of the recovery email. */

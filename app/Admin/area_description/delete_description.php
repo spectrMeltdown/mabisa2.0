@@ -22,7 +22,8 @@ if (isset($_POST['keyctr'])) {
         $_SESSION['success'] = "Description deleted successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error deleting description: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The description could not be deleted.";
     }
 
     header('Location: index.php');

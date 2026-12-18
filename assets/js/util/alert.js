@@ -11,6 +11,21 @@ function addAlert(msg, title = 'Error: ', id = 'alert') {
   );
 }
 
+/**
+ * The message of a failed request.
+ *
+ * The api answers with the reason in the body; when there is none, the
+ * fallback is used.
+ */
+function apiErrorMessage(err, fallback = 'Something went wrong.') {
+  return (
+    err?.responseJSON?.error ||
+    (typeof err?.responseText === 'string' && err.responseText.trim() !== ''
+      ? err.responseText.trim()
+      : fallback)
+  );
+}
+
 function resetAlert(id) {
   // $('.' + id).removeClass('show');
   $('#' + id).removeClass('show');

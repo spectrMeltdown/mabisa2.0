@@ -83,7 +83,7 @@ try {
   $stmt->execute([':image' => $storedPath, ':id' => $userId]);
 } catch (Exception $e) {
   http_response_code(500);
-  echo 'Database error: ' . $e->getMessage();
+  echo 'The picture could not be saved.';
   exit;
 }
 $log->userLog('Updated their Profile Picture'); //logging

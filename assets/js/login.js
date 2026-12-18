@@ -49,6 +49,9 @@ $('#loginBtn').on('click', e => {
       location.href = 'dashboard.php';
     },
     error: err => {
+      // the api answers with the reason in the body
+      addAlert(apiErrorMessage(err, 'Sorry, an unknown error occurred.'));
+      loading = false;
     }
   });
   loading = false;

@@ -68,7 +68,7 @@ if (isset($_POST['add_maintenance_criteria_setup'])) {
         echo "<script>alert('New record created successfully'); window.location.href = document.referrer;</script>";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        echo "Error: " . htmlspecialchars($e->getMessage());
+        echo "The criteria could not be saved.";
     }
 }
 
@@ -124,7 +124,7 @@ if (isset($_POST['update_maintenance_criteria_setup'])) {
         echo "<script>alert('Record updated successfully'); window.location.href = document.referrer;</script>";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        echo "Error: " . htmlspecialchars($e->getMessage());
+        echo "The criteria could not be saved.";
     }
 }
 
@@ -155,7 +155,7 @@ if (isset($_POST['edit_duration'])) {
         echo "<script>alert('Record updated successfully'); window.location.href = document.referrer;</script>";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        echo "Error: " . htmlspecialchars($e->getMessage());
+        echo "The criteria could not be deleted.";
     }
 }
 
@@ -187,7 +187,7 @@ if (isset($_POST['delete_id'])) {
         echo "<script>alert('Deleted successfully'); window.location.href = document.referrer;</script>";
     } catch (Exception $e) {
         $pdo->rollBack();
-        echo "Error: " . htmlspecialchars($e->getMessage());
+        echo "The data could not be loaded.";
     }
 }
 
@@ -219,6 +219,6 @@ if (isset($_GET['indicator_id'])) {
         echo json_encode(['data' => $data], JSON_PRETTY_PRINT);
     } catch (PDOException $e) {
         logError($e);
-        echo json_encode(['error' => htmlspecialchars($e->getMessage())]);
+        echo json_encode(['error' => 'The data could not be loaded.']);
     }
 }

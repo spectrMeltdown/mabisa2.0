@@ -26,7 +26,8 @@ if (isset($_POST['keyctr'])) {
         $_SESSION['success'] = "Area deleted successfully!";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The area could not be deleted.";
     }
 } else {
     $_SESSION['error'] = "Invalid request!";

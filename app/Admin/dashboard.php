@@ -228,7 +228,7 @@ foreach ($barangayData as $barangay) {
           $stmt->execute($exec);
           $logs = $stmt->fetchAll();
         } catch (PDOException $e) {
-          echo "<p class='text-danger'>Error fetching logs: " . $e->getMessage() . "</p>";
+          echo "<p class='text-danger'>The activity logs could not be loaded.</p>";
           $logs = [];
         }
         ?>

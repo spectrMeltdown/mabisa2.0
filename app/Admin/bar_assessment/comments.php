@@ -70,7 +70,7 @@ class Comments
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            return ['success' => false, 'message' => 'Database error: ' . $e->getMessage()];
+            return ['success' => false, 'message' => 'The comments could not be loaded.'];
         }
     }
 

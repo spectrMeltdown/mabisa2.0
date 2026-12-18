@@ -24,7 +24,8 @@ if (isset($_POST['keyctr'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error deleting record: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The minimum requirement could not be deleted.";
     }
 
     header("Location: index.php");

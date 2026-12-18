@@ -18,7 +18,7 @@ try {
     $maintenance_area_mininumreqs_result = $pdo->query("SELECT * FROM `maintenance_area_mininumreqs`")->fetchAll(PDO::FETCH_ASSOC);
     $maintenance_document_source_result = $pdo->query("SELECT * FROM `maintenance_document_source`")->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo "Database error: " . $e->getMessage();
+    echo "The criteria could not be loaded.";
     exit();
 }
 ?>

@@ -56,7 +56,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['success'] = "Minimum requirement updated successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error updating minimum requirement: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The minimum requirement could not be loaded.";
     }
 
     header("Location: index.php");

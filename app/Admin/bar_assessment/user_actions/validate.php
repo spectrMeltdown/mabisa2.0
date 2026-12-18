@@ -46,11 +46,12 @@ try {
                 echo json_encode(['success' => false, 'message' => $message]);
             }
         } catch (Exception $e) {
-            echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+            echo json_encode(['success' => false, 'message' => 'The submission could not be validated.']);
         }
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid request. Missing required parameters.', 'received_data' => $data]);
     }
 } catch (PDOException $e) {
-    echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]);
+    logError($e);
+    echo json_encode(['success' => false, 'message' => 'The submission could not be validated.']);
 }

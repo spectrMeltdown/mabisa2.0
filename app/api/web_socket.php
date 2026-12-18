@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../assets/vendor/autoload.php';
+require_once __DIR__ . '/../../core/common/logger.php';
 
 use Ratchet\MessageComponentInterface;
 use Ratchet\ConnectionInterface;
@@ -57,7 +58,7 @@ class PubSubServer implements MessageComponentInterface
 
   public function onError(ConnectionInterface $conn, \Exception $e)
   {
-    echo "An error has occurred: {$e->getMessage()}\n";
+    logError($e);
     $conn->close();
   }
 

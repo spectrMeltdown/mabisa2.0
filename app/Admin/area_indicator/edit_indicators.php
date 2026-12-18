@@ -64,7 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_indicator'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The indicator could not be loaded.";
     }
 }
 

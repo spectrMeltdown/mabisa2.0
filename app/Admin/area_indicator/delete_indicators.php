@@ -24,7 +24,8 @@ if (isset($_POST['keyctr'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "An error occurred: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The indicator could not be deleted.";
     }
 
     header("Location: index.php");

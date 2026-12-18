@@ -14,7 +14,8 @@ if (isset($_GET['keyctr'])) {
         $stmt->execute(['keyctr' => $keyctr]);
         $version = $stmt->fetch(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        die("Error fetching criteria version: " . $e->getMessage());
+        logError($e);
+        die("The criteria version could not be loaded.");
     }
 }
 
@@ -52,7 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Criteria version updated successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error updating criteria version: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The criteria version could not be loaded.";
     }
 
     header('Location: index.php');

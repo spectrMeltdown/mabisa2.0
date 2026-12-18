@@ -34,7 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_area'])) {
         $_SESSION['success'] = "Area updated successfully!";
     } catch (PDOException $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The area could not be loaded.";
     }
 
     header('Location: index.php');
@@ -58,7 +59,8 @@ try {
         die("Error: Area not found!");
     }
 } catch (PDOException $e) {
-    die("Database error: " . $e->getMessage());
+    logError($e);
+    die("The area could not be loaded.");
 }
 ?>
 

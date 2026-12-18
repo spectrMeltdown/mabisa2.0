@@ -13,7 +13,8 @@ try {
     $stmt->execute(['keyctr' => $keyctr]);
     $document_source = $stmt->fetch();
 } catch (Exception $e) {
-    die("Error fetching document source: " . $e->getMessage());
+    logError($e);
+    die("The document source could not be loaded.");
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -42,7 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['success'] = "Document Source modified successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error modifying document source: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The document source could not be loaded.";
     }
 
     header('Location: index.php');

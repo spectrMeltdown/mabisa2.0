@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit();
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Transaction failed: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The governance entry could not be loaded.";
         header('Location: index.php');
         exit();
     }

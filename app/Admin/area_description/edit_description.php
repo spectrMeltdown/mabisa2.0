@@ -14,7 +14,8 @@ if (isset($_GET['keyctr'])) {
         $stmt->execute(['keyctr' => $keyctr]);
         $description = $stmt->fetch(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        die("Error fetching description: " . $e->getMessage());
+        logError($e);
+        die("The description could not be loaded.");
     }
 }
 
@@ -37,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Description updated successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error updating description: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The description could not be loaded.";
     }
 
     header('Location: index.php');

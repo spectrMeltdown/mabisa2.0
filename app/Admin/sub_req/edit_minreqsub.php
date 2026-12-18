@@ -51,7 +51,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['success'] = "Sub Requirement updated successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error updating sub requirement: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The sub requirement could not be loaded.";
     }
 
     header("Location: index.php");

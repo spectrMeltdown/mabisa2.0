@@ -21,7 +21,8 @@ try {
     $_SESSION['success'] = "Document Source deleted successfully!";
 } catch (Exception $e) {
     $pdo->rollBack();
-    $_SESSION['error'] = "Error deleting document source: " . $e->getMessage();
+    logError($e);
+    $_SESSION['error'] = "The document source could not be deleted.";
 }
 
 header('Location: index.php');

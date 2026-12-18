@@ -23,7 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Description created successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error creating description: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The description could not be created.";
     }
 
     header('Location: index.php');

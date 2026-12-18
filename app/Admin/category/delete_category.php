@@ -26,7 +26,8 @@ if (isset($_POST['code'])) {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "An error occurred: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The category could not be deleted.";
     }
 
 

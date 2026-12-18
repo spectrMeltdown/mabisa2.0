@@ -29,7 +29,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['success'] = "Document Source created successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Error creating document source: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The document source could not be created.";
     }
 
     header('Location: index.php');

@@ -23,7 +23,8 @@ if (isset($_POST['keyctr'])) {
         exit();
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Transaction failed: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The governance entry could not be deleted.";
         header('Location: index.php');
         exit();
     }

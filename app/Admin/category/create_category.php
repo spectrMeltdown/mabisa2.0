@@ -31,7 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['success'] = "Category created successfully!";
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['error'] = "Failed to create category: " . $e->getMessage();
+        logError($e);
+        $_SESSION['error'] = "The category could not be created.";
     }
 
     header('Location: index.php');

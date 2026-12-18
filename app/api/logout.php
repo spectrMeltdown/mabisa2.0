@@ -16,7 +16,5 @@ try {
   $log->userLog('User Logged Out'); //logging
   writeLog('logout complete');
 } catch (Exception $e) {
-  http_response_code(500); // Set HTTP 500 response code
-  logError($e);
-  echo json_encode(['error' => $e->getMessage()], JSON_PRETTY_PRINT);
+  apiErrorResponse($e);
 }

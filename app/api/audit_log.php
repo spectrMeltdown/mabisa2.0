@@ -27,7 +27,7 @@ class Audit_log
             if ($user) {
                 $this->username = $user['username'];
             } else {
-                throw new Exception("User not found.");
+                throw new RuntimeException("User not found.");
             }
         } else {
             if (function_exists('writeLog')) {
@@ -54,7 +54,7 @@ class Audit_log
             ]);
             return true;
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            logError($e);
             return false;
         }
     }

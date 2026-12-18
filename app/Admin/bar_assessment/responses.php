@@ -80,7 +80,7 @@ class Responses
     
             return round($progress, 2); 
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            echo "The data could not be loaded.";
             return false;
         }
     }
@@ -110,7 +110,7 @@ class Responses
     
             return round($progress, 2); 
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            echo "The data could not be loaded.";
             return false;
         }
     }
@@ -138,7 +138,7 @@ class Responses
             
             return "$barangayCount/$totalRequirements";
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            echo "The data could not be loaded.";
             return false;
         }
     }
@@ -166,7 +166,7 @@ class Responses
             
             return "$barangayCount/$totalRequirements";
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            echo "The data could not be loaded.";
             return false;
         }
     }
