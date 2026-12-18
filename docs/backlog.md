@@ -35,25 +35,6 @@ Last reviewed: 2026-12-18
 
 ## Deployment
 
-### BL-027 — Containerize the app and split compose into dev / UAT / prod
-
-- **Status:** open
-- **Type:** chore
-- **Added:** 2026-12-18T16:30:00+08:00
-- **Notes:** The new server runs every stage containerized, so the single
-  docker-compose.yml becomes a base file with one overlay per stage. The
-  overlays keep the dev-only defaults (published port, sample seeds) away from
-  UAT and production.
-
-### BL-028 — Container data lifecycle: migrations, uploads, logs, backups
-
-- **Status:** open
-- **Type:** chore
-- **Added:** 2026-12-18T16:30:00+08:00
-- **Notes:** The follow-up work that makes the container deployment operable:
-  the migrations have to run on a deploy, the uploads and the log file need a
-  volume, and the database needs a backup that can be restored.
-
 ### BL-020 — Minify JS & PHP files
 
 - **Status:** open

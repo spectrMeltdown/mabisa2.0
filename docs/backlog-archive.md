@@ -8,6 +8,29 @@ longer story stays in the git history.
 
 ---
 
+### BL-028 — Container data lifecycle: migrations, uploads, logs, backups
+
+- **Type:** chore
+- **Closed:** 2026-12-18 · `7c01090`
+- **Outcome:** `tools/migrate.php` applies the migrations of
+  `database/migrations/` and tracks them in `schema_migrations` (the schema of
+  `database/schema.sql` already contains them, so a fresh database starts
+  with them applied). `tools/backup_db.sh` and `tools/restore_db.sh` dump and
+  restore the database of a stage; the restore takes a dump of the current
+  state first. The uploaded files and the log file live in volumes that
+  survive a restart of the containers.
+
+### BL-027 — Containerize the app and split compose into dev / UAT / prod
+
+- **Type:** chore
+- **Closed:** 2026-12-18 · `250cd8b`, `5dd263e`
+- **Outcome:** The app runs in an Apache/PHP image (`Dockerfile`,
+  `docker/apache-vhost.conf`) and `compose.yaml` is the base for the three
+  stages: `compose.dev.yaml` (the code is mounted, the ports are published),
+  `compose.uat.yaml` and `compose.prod.yaml` (their own project, database and
+  volumes, no published database, the secrets required from the environment
+  file of the stage). `docs/deployment.md` describes the procedure.
+
 ### BL-026 — Fix the DataTables core script path
 
 - **Type:** fix
