@@ -258,6 +258,22 @@ CREATE TABLE `password_resets` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Table structure for table `schema_migrations`
+--
+-- The migrations that were applied to this schema. The schema of this file is
+-- the result of every migration in database/migrations, so a fresh database
+-- starts with them all applied.
+--
+
+CREATE TABLE `schema_migrations` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `filename` varchar(255) NOT NULL,
+  `applied_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `filename` (`filename`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
 -- Table structure for table `user_sessions`
 --
 
@@ -611,6 +627,20 @@ ALTER TABLE `announcements`
 --
 ALTER TABLE `password_resets`
   ADD CONSTRAINT `password_resets_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+
+--
+-- The migrations this schema contains
+--
+
+INSERT INTO `schema_migrations` (`filename`, `applied_at`) VALUES
+('001_add_user_sessions.sql', NOW()),
+('002_add_password_resets.sql', NOW()),
+('003_add_announcements.sql', NOW()),
+('004_fix_profile_pic_paths.sql', NOW()),
+('005_align_schema_with_production.sql', NOW()),
+('006_rename_permission_tables.sql', NOW());
+
 
 COMMIT;
 
