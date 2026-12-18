@@ -21,6 +21,12 @@ if ($uri === '' || $uri === '/') {
     $uri = '/index.php';
 }
 
+// The browser asks for the favicon at the root of the host, the app keeps it
+// with the other images.
+if ($uri === '/favicon.ico') {
+    $uri = '/assets/img/favicon/favicon.ico';
+}
+
 $path = realpath($ROOT . $uri);
 
 // A directory is served with its index.php, the way Apache does it.
@@ -52,7 +58,35 @@ if (str_ends_with($path, '.php')) {
     return true;
 }
 
-$mime = mime_content_type($path) ?: 'application/octet-stream';
+// The content type of the assets. mime_content_type() reports "text/plain"
+// for css and js on some systems, and a browser refuses a stylesheet that is
+// not served as text/css.
+$mimeTypes = [
+    'css' => 'text/css',
+    'js' => 'text/javascript',
+    'mjs' => 'text/javascript',
+    'json' => 'application/json',
+    'map' => 'application/json',
+    'svg' => 'image/svg+xml',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'jpeg' => 'image/jpeg',
+    'gif' => 'image/gif',
+    'webp' => 'image/webp',
+    'ico' => 'image/x-icon',
+    'woff' => 'font/woff',
+    'woff2' => 'font/woff2',
+    'ttf' => 'font/ttf',
+    'eot' => 'application/vnd.ms-fontobject',
+    'txt' => 'text/plain',
+    'html' => 'text/html',
+    'xml' => 'application/xml',
+    'pdf' => 'application/pdf',
+    'zip' => 'application/zip',
+];
+
+$extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+$mime = $mimeTypes[$extension] ?? (mime_content_type($path) ?: 'application/octet-stream');
 header('Content-Type: ' . $mime);
 readfile($path);
 return true;
